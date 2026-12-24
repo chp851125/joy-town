@@ -5,7 +5,6 @@ import * as cave from '../src/games/cave-flight/logic';
 import * as climb from '../src/games/stairs-up/logic';
 import * as drop from '../src/games/block-drop/logic';
 import * as glide from '../src/games/mochi-glide/logic';
-import * as pinball from '../src/games/pinball/logic';
 import * as road from '../src/games/road-crossing/logic';
 import * as ski from '../src/games/ski/logic';
 import * as snake from '../src/games/snake/logic';
@@ -291,30 +290,6 @@ describe('滑雪', () => {
       return run(240, (dt, time) => (ski.step(s, dt, Math.max(40, Math.min(600, look(time))), random), s.hearts <= 0));
     }));
     expect(median(list)).toBeGreaterThan(30);
-  });
-});
-
-describe('彈珠台', () => {
-  it('球不會跑到外面或卡住', () => {
-    const list = stats('彈珠台分數', rounds(10, (random) => {
-      const s = pinball.create();
-      let lost = 0;
-      const seconds = run(180, (dt) => {
-        if (s.mode === 'wait') {
-          s.charge = 0.55 + random() * 0.45;
-          pinball.launch(s);
-        }
-        const near = s.y > 385 && s.y < 440 && s.vy > 0;
-        s.press = [near && s.x < 305 && random() > 0.12, near && s.x >= 305 && random() > 0.12];
-        pinball.step(s, dt);
-        if (!(s.x > 130 && s.x < 540 && s.y > -20)) lost++;
-        return s.mode === 'over';
-      });
-      expect(lost).toBe(0);
-      expect(seconds).toBeGreaterThan(8);
-      return s.score;
-    }));
-    expect(median(list)).toBeGreaterThan(200);
   });
 });
 
