@@ -24,11 +24,27 @@ npm run build    # 輸出到 dist/
 
 `<id>` 會變成網址，請用英文小寫加連字號，下面三個地方要一樣。
 
-1. `src/content/games/<id>.json`：名稱、介紹、分類、操作方式、玩法。`categories` 可以填好幾個，第一次有遊戲的分類會自動出現在側欄。
+1. `src/content/games/<id>.json`：名稱、介紹、分類、操作方式、玩法。`categories` 可以填好幾個，第一次有遊戲的分類會自動出現在側欄。`aliases` 填別的叫法，搜尋時也找得到。
 2. `src/games/<id>/index.ts`：遊戲本體，`export default` 一個 `CreateGame`（定義在 `src/game-kit/types.ts`）。分數、最高分、暫停、音效、觸控和縮放都由 `game-kit` 處理。建議把規則放在旁邊的 `logic.ts`，並在 `tests/` 補測試。
-3. `src/art/thumbs.ts`：縮圖，畫布 160×120。之後預定要做的遊戲，縮圖已經先畫好在裡面了。
+3. `src/art/thumbs*.ts`：縮圖，畫布 160×120。牌類和棋類放 `thumbs-table.ts`，其他新遊戲放 `thumbs-play.ts`。
 
-少了任何一個，`npm run build` 會直接失敗並說明缺什麼。
+少了任何一個，`npm run build` 會直接失敗並說明缺什麼。`tests/smoke.test.ts` 會自動把每款遊戲跑過一遍。
+
+`src/game-kit/` 裡有現成的積木：
+
+| 檔案 | 用途 |
+|---|---|
+| `pen` | 畫圖、按鈕、飄字、點心圖案 |
+| `random` | 可以重現的亂數、洗牌 |
+| `grid`、`sides` | 格子、方向 |
+| `cards`、`card-art` | 撲克牌和牌面 |
+| `patience`、`patience-ui` | 接龍類 |
+| `pick-cards`、`pick-cards-ui` | 金字塔、三峰、高爾夫 |
+| `tricks`、`trick-table` | 四人吃墩的牌局 |
+| `search`、`versus` | 棋類電腦的思考、選難度和悔棋 |
+| `wipe` | 擦、洗、刮 |
+
+難度用模擬調整：`tests/helpers/player.ts` 可以做出會失誤的普通玩家，加上環境變數 `STATS=1` 跑測試會印出數據。
 
 ### 放在其他網址的遊戲
 

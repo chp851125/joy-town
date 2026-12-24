@@ -5,7 +5,6 @@
 開始前先讀：
 - `docs/roadmap.md`：做到哪、接下來做什麼、還沒確認的事
 - `docs/design.md`：版面、畫風、角色、分類的已定案決定
-- `docs/night-market.md`：夜市系列的參考玩法
 - `README.md`：指令、資料夾、怎麼新增遊戲
 
 ## 工作方式
@@ -33,7 +32,7 @@
 - Astro + TypeScript，遊戲用 Canvas 2D。不用 React、遊戲引擎或 Tailwind；真的有很複雜的介面才單獨在那一頁加。
 - TypeScript 停在 6.x，因為 `@astrojs/check` 還不支援 7。
 - 規則寫在 `src/games/<id>/logic.ts`（不碰畫面，亂數用參數傳入），畫面寫在 `index.ts`。
-- 每款遊戲的規則都要有測試，包括「普通玩家玩得下去」的模擬。撈金魚第一版就是靠模擬才發現太難。
+- 每款遊戲的規則都要有測試，包括「普通玩家玩得下去」的模擬（工具在 `tests/helpers/player.ts`）。撈金魚第一版就是靠模擬才發現太難。
 - 站內連結和資源一律用 `src/lib/html.ts` 的 `link()`，因為網站在 `/joy-town/` 底下。
 
 ## 送出前
