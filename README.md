@@ -1,1 +1,67 @@
-# joy-town
+# 童樂町
+
+打開就能玩的網頁小遊戲站，不用安裝。所有遊戲的規則、角色、圖和音效都是自己做的。
+
+網站位置：<https://chp851125.github.io/joy-town/>
+
+## 開發
+
+需要 Node.js 22.12 以上。
+
+```sh
+npm install
+npm run dev      # 開發，http://localhost:4321/joy-town/
+npm run check    # 型別檢查
+npm test         # 遊戲規則、篩選和插圖的測試
+npm run build    # 輸出到 dist/
+```
+
+用的是 [Astro](https://astro.build) 和 TypeScript。頁面在建置時就產生好，遊戲畫在 Canvas 上，沒有用 React 或遊戲引擎。
+
+## 新增遊戲
+
+### 站內遊戲
+
+`<id>` 會變成網址，請用英文小寫加連字號，下面三個地方要一樣。
+
+1. `src/content/games/<id>.json`：名稱、介紹、分類、操作方式、玩法。`categories` 可以填好幾個，第一次有遊戲的分類會自動出現在側欄。
+2. `src/games/<id>/index.ts`：遊戲本體，`export default` 一個 `CreateGame`（定義在 `src/game-kit/types.ts`）。分數、最高分、暫停、音效、觸控和縮放都由 `game-kit` 處理。建議把規則放在旁邊的 `logic.ts`，並在 `tests/` 補測試。
+3. `src/art/thumbs.ts`：縮圖，畫布 160×120。之後預定要做的遊戲，縮圖已經先畫好在裡面了。
+
+少了任何一個，`npm run build` 會直接失敗並說明缺什麼。
+
+### 放在其他網址的遊戲
+
+例如自己另一個 GitHub Pages 專案，只要一個 JSON 和一張圖：
+
+```json
+{
+  "title": "遊戲名稱",
+  "description": "一句話介紹",
+  "categories": ["mayor"],
+  "controls": ["滑鼠"],
+  "length": "慢慢玩",
+  "added": "2026-12-24",
+  "url": "https://example.github.io/my-game/",
+  "image": "images/my-game.png"
+}
+```
+
+圖片放在 `public/images/my-game.png`，比例 4:3。`mayor` 是「町長自製」。
+
+## 資料夾
+
+| 位置 | 內容 |
+|---|---|
+| `src/content/games/` | 每款遊戲一個 JSON |
+| `src/games/` | 遊戲程式 |
+| `src/game-kit/` | 每款遊戲共用的外殼 |
+| `src/art/` | 角色、道具、縮圖（用程式畫的 SVG） |
+| `src/lib/` | 分類、角色系列、篩選、瀏覽器端的功能 |
+| `src/styles/themes.css` | 佈景主題配色 |
+
+## 部署
+
+合併到 `main` 之後，`.github/workflows/deploy.yml` 會自動測試並部署到 GitHub Pages。
+
+第一次要先到 GitHub 專案的 **Settings → Pages → Build and deployment**，把 **Source** 改成 **GitHub Actions**。

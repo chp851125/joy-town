@@ -1,0 +1,28 @@
+---
+import { card } from '../lib/html';
+import type { GameInfo } from '../lib/games';
+
+/**
+ * 可以篩選、排序、分頁的遊戲列表。
+ * 先輸出靜態的第一頁，瀏覽器載入後由 src/lib/client/list.ts 接手。
+ */
+interface Props {
+  heading: string;
+  games: GameInfo[];
+  /** 列表範圍：all、favorites、category:<slug>、series:<slug> */
+  scope: string;
+  empty: string;
+}
+const { heading, games, scope, empty } = Astro.props;
+---
+
+<section id="list" data-scope={scope} data-empty={empty}>
+  <div class="hd"><h1>{heading}</h1></div>
+  <div data-tools></div>
+  <div data-out aria-live="polite">
+    {games.length ? <ul class="grid" set:html={games.slice(0, 24).map((x) => card(x)).join('')} /> : <div class="none">{empty}</div>}
+  </div>
+</section>
+<script>
+  import '../lib/client/list';
+</script>

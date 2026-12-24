@@ -1,0 +1,78 @@
+---
+import { getEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { allGames } from '../../lib/catalog';
+import { categoryName } from '../../lib/categories';
+import { card, favButton, icon, icons, link } from '../../lib/html';
+import '../../styles/play.css';
+
+export async function getStaticPaths() {
+  const modules = Object.keys(import.meta.glob('../../games/*/index.ts'));
+  return (await allGames())
+    .filter((x) => !x.url)
+    .map((game) => {
+      if (!modules.includes(`../../games/${game.id}/index.ts`)) throw new Error(`找不到遊戲程式 src/games/${game.id}/index.ts`);
+      return { params: { id: game.id }, props: { game } };
+    });
+}
+const { game } = Astro.props;
+const { howTo } = (await getEntry('games', game.id))!.data;
+const others = (await allGames()).filter((x) => x.id !== game.id);
+const related = [...others.filter((x) => x.series && x.series === game.series), ...others.filter((x) => !x.series || x.series !== game.series)].slice(0, 6);
+---
+
+<Layout title={game.title} description={game.description} sidebar={false}>
+  <main class="playing">
+    <div class="title">
+      <h1 class="display">{game.title}</h1>
+      <Fragment set:html={favButton(game)} />
+      <p>{game.categories.map((x) => <a href={link(`category/${x}/`)}>{categoryName(x)}</a>)}</p>
+    </div>
+    <section id="stage" data-game={game.id} aria-label="遊戲畫面">
+      <div class="hud">
+        <p>分數 <b data-score>0</b></p>
+        <p data-status></p>
+        <p>最高 <b data-best>0</b></p>
+        <button type="button" data-mute aria-label="靜音"></button>
+        <button type="button" data-pause aria-label="暫停" disabled><Fragment set:html={icon(icons.pause)} /></button>
+      </div>
+      <div class="screen">
+        <canvas tabindex="0" width="640" height="480" aria-label={`${game.title}：${game.description}`}></canvas>
+        <div class="overlay" data-overlay>
+          <div>
+            <h2 class="display" data-title>{game.title}</h2>
+            <p data-message>{howTo[0] ?? game.description}</p>
+            <button class="pill" type="button" data-action disabled>載入中</button>
+          </div>
+        </div>
+      </div>
+      <noscript>這款遊戲需要開啟瀏覽器的 JavaScript。</noscript>
+    </section>
+    <section class="how">
+      <h2 class="display">怎麼玩</h2>
+      <ul>{howTo.map((x) => <li>{x}</li>)}<li>按 P 或 Esc 可以暫停。</li></ul>
+    </section>
+    {related.length > 0 && (
+      <section>
+        <div class="hd"><h2>再玩一款</h2></div>
+        <ul class="grid" set:html={related.map((x) => card(x)).join('')} />
+      </section>
+    )}
+  </main>
+</Layout>
+<script>
+  import { mountStage } from '../../game-kit/stage';
+  import type { CreateGame } from '../../game-kit/types';
+  import { recent } from '../../lib/store';
+
+  const games = import.meta.glob<{ default: CreateGame }>('../../games/*/index.ts');
+  const stage = document.querySelector<HTMLElement>('#stage')!;
+  const id = stage.dataset.game!;
+  games[`../../games/${id}/index.ts`]!()
+    .then((x) => mountStage(stage, id, x.default))
+    .then(() => recent.add(id))
+    .catch(() => {
+      stage.querySelector('[data-message]')!.textContent = '遊戲載入失敗，請重新整理再試一次。';
+      stage.querySelector('[data-action]')!.textContent = '無法開始';
+    });
+</script>

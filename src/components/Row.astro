@@ -1,0 +1,17 @@
+---
+import { card, link } from '../lib/html';
+import type { GameInfo } from '../lib/games';
+
+interface Props {
+  heading: string;
+  games: GameInfo[];
+  path: string;
+  empty?: string;
+}
+const { heading, games, path, empty } = Astro.props;
+---
+
+<section>
+  <div class="hd"><h2>{heading}</h2>{games.length > 0 && <a href={link(path)}>看全部 {games.length} 款</a>}</div>
+  {games.length ? <ul class="grid" data-one-row set:html={games.slice(0, 8).map((x) => card(x)).join('')} /> : <div class="none">{empty}</div>}
+</section>

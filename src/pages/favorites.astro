@@ -1,0 +1,8 @@
+---
+import GameList from '../components/GameList.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="我的收藏" current="favorites/">
+  <GameList heading="我的收藏" games={[]} scope="favorites" empty="還沒有收藏。點遊戲上的愛心就會放進來。" />
+</Layout>

@@ -1,0 +1,9 @@
+---
+import GameList from '../components/GameList.astro';
+import Layout from '../layouts/Layout.astro';
+import { allGames } from '../lib/catalog';
+---
+
+<Layout title="全部遊戲" current="all/">
+  <GameList heading="全部遊戲" games={await allGames()} scope="all" empty="還沒有遊戲。" />
+</Layout>
