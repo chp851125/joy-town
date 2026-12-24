@@ -19,3 +19,5 @@ export const seeded = (seed: number): Random => () => {
   t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
+/** 手抖：中間機率高、兩邊機率低，最多偏 size 的 1.5 倍 */
+export const shake = (random: Random, size: number) => (random() + random() + random() - 1.5) * size;

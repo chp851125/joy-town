@@ -3,7 +3,7 @@ import { tako } from '../../art/props';
 import type { CreateGame } from '../../game-kit/types';
 import * as rules from './logic';
 
-const holeAt = (i: number) => ({ x: 110 + (i % 4) * 140, y: 292 + Math.floor(i / 4) * 116 });
+const holeAt = (i: number) => ({ x: 170 + (i % 3) * 150, y: 274 + Math.floor(i / 3) * 76 });
 const seatAt = (i: number) => 120 + i * 200;
 const COUNTER = 206;
 interface Note { x: number; y: number; text: string; age: number }
@@ -13,7 +13,7 @@ const golden = '#f3c67a';
 
 const create: CreateGame = async (kit) => {
   const { ctx } = kit;
-  const S = 2.7;
+  const S = 2.05;
   const [batter, raw, cooking, turned, done, burnt, coin] = await Promise.all([
     kit.sprite(ci(0, 0, 15, pale), 20, S),
     kit.sprite(ci(0, 0, 15, pale) + c(0, 0, 5, '#ff8fa3', k), 20, S),
@@ -62,7 +62,7 @@ const create: CreateGame = async (kit) => {
   const drawHole = (hole: rules.Hole, i: number) => {
     const { x, y } = holeAt(i);
     ctx.beginPath();
-    ctx.arc(x, y, 46, 0, Math.PI * 2);
+    ctx.arc(x, y, 35, 0, Math.PI * 2);
     ctx.fillStyle = '#554450';
     ctx.fill();
     if (hole.stage === 'empty') return;
@@ -74,7 +74,7 @@ const create: CreateGame = async (kit) => {
     /* 外圈：熟之前是黃色進度，熟了之後變紅色倒數，跑滿就焦 */
     const amount = ready ? (hole.t - rules.SIDE) / rules.GRACE : hole.t / rules.SIDE;
     ctx.beginPath();
-    ctx.arc(x, y, 50, -Math.PI / 2, -Math.PI / 2 + amount * Math.PI * 2);
+    ctx.arc(x, y, 37, -Math.PI / 2, -Math.PI / 2 + amount * Math.PI * 2);
     ctx.lineWidth = 7;
     ctx.lineCap = 'round';
     ctx.strokeStyle = ready ? '#ff5d73' : '#ffd23f';
@@ -82,7 +82,7 @@ const create: CreateGame = async (kit) => {
     if (ready && hole.stage === 'first') {
       /* 翻面箭頭 */
       ctx.beginPath();
-      ctx.arc(x, y - hop, 20, Math.PI * 0.9, Math.PI * 2.1);
+      ctx.arc(x, y - hop, 17, Math.PI * 0.9, Math.PI * 2.1);
       for (const [width, color] of [[13, O], [6, '#fff']] as const) {
         ctx.lineWidth = width;
         ctx.strokeStyle = color;
@@ -160,16 +160,16 @@ const create: CreateGame = async (kit) => {
       ctx.fillRect(0, COUNTER, 640, 280);
       box(-10, COUNTER - 8, 660, 22, 8, '#e0a468');
       for (let i = 0; i < Math.min(s.stock, 6); i++) coin(40 + i * 24, COUNTER - 8, 0.75);
-      box(30, 230, 580, 238, 26, '#75606c');
+      box(80, 230, 480, 240, 26, '#75606c');
       s.holes.forEach(drawHole);
       for (const n of notes) text(n.text, n.x, n.y - n.age * 26, 28, true);
     },
     down(p) {
-      const i = s.holes.findIndex((_, n) => Math.hypot(p.x - holeAt(n).x, p.y - holeAt(n).y) < 57);
+      const i = s.holes.findIndex((_, n) => Math.hypot(p.x - holeAt(n).x, p.y - holeAt(n).y) < 44);
       if (i >= 0) press(i);
     },
     key(code) {
-      const digit = /^(?:Digit|Numpad)([1-8])$/.exec(code);
+      const digit = /^(?:Digit|Numpad)([1-9])$/.exec(code);
       if (!digit) return false;
       press(Number(digit[1]) - 1);
       return true;

@@ -3,7 +3,7 @@ export const ROUND = 90;
 /** 一面烤熟的秒數，以及熟了之後多久會焦 */
 export const SIDE = 3;
 export const GRACE = 5;
-export const HOLES = 8;
+export const HOLES = 9;
 export const QUEUE = 3;
 
 export type Stage = 'empty' | 'batter' | 'first' | 'second' | 'burnt';
