@@ -69,3 +69,10 @@ export const cardPainter = async (kit: Kit, p: Pen, w = 62, h = 86) => {
   };
 };
 export type CardPainter = Awaited<ReturnType<typeof cardPainter>>;
+
+/** 小張的牌：只有數字和花色，一次要擺很多張時用 */
+export const smallCard = (p: Pen, card: Card, x: number, y: number, w: number, h: number, fill = '#fffdf8') => {
+  p.box(x, y, w, h, 6, fill, 2.5);
+  p.text(rankName(card.rank), x + w / 2, y + h * 0.3, Math.min(w * 0.58, h * 0.4), isRed(card) ? RED : O);
+  suitMark(p, card.suit, x + w / 2, y + h * 0.7, Math.min(w * 0.26, h * 0.17));
+};
