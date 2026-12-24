@@ -5,6 +5,7 @@ import { seriesThumbs } from './thumbs-series';
 import { moreThumbs } from './thumbs-more';
 import { healingThumbs } from './thumbs-healing';
 import { matchThumbs } from './thumbs-match';
+import { arcadeThumbs } from './thumbs-arcade';
 import { tableThumbs } from './thumbs-table';
 import { apple, card, chick, cloud, fish, person, star, tako } from './props';
 
@@ -19,6 +20,7 @@ export const thumbs: Record<string, string> = {
   ...moreThumbs,
   ...healingThumbs,
   ...matchThumbs,
+  ...arcadeThumbs,
   /* 麻糬跳繩 */
   'mochi-jump-rope':
     r(0,0,160,120,'#bdeaff')+cloud(34,24,.9)+cloud(128,30,.7)+r(0,88,160,32,'#a5df94')+ln('M24 70Q80 134 136 70','#ff6f86',5)+chick(20,72)+chick(140,72)+at(80,56,1,mochi())+ln('M66 97H94','#7cbd6c',5),

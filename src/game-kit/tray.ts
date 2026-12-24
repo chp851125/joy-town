@@ -197,6 +197,10 @@ export const tray = <S extends Basic, K extends string = never>(rules: TrayRules
     key(code) {
       const n = Number(/^(?:Digit|Numpad)([1-9])$/.exec(code)?.[1] ?? 0);
       if (n) return choose(n - 1);
+      if (/0$/.test(code)) return choose(9);
+      /* 有打字按鈕的遊戲：退格是倒數第二個、Enter 是最後一個 */
+      const count = look.tools?.(s).length ?? 0;
+      if (count > 9 && (code === 'Backspace' || code.endsWith('Enter'))) return choose(count - (code === 'Backspace' ? 2 : 1));
       if (code === 'Space') {
         if (!s.over) show(rules.space ? rules.space(s, Math.random) : rules.down?.(s, { x: hand.x, y: hand.y }, Math.random));
         return true;
