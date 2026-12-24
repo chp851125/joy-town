@@ -60,3 +60,42 @@ export const late = (random: () => number, delay = 0.03) => {
     return (wait -= dt) < 0;
   };
 };
+
+/** 用 tray 外殼的遊戲：act 每格叫一次，用 hand 移動、按下、放開、選工具。回傳玩了幾秒 */
+interface Tray<S> {
+  create(random: () => number): S;
+  step(s: S, dt: number, random: () => number, hand: TrayHand): unknown;
+  down?(s: S, at: { x: number; y: number }, random: () => number): unknown;
+  up?(s: S, at: { x: number; y: number }, random: () => number): unknown;
+  choose?(s: S, tool: number, random: () => number): unknown;
+}
+interface TrayHand { x: number; y: number; fromX: number; fromY: number; hold: boolean; keys: -1 | 0 | 1; tilt: -1 | 0 | 1 }
+export const trayPlayer = <S extends { over: boolean }>(rules: Tray<S>, random: () => number) => {
+  const s = rules.create(random);
+  const hand: TrayHand = { x: 240, y: 240, fromX: 240, fromY: 240, hold: false, keys: 0, tilt: 0 };
+  let time = 0;
+  const tick = (seconds = 1 / 60) => {
+    for (let t = 0; t < seconds - 1e-9 && !s.over; t += 1 / 60) {
+      rules.step(s, 1 / 60, random, hand);
+      [hand.fromX, hand.fromY] = [hand.x, hand.y];
+      time += 1 / 60;
+    }
+  };
+  const down = (x: number, y: number) => {
+    Object.assign(hand, { x, y, fromX: x, fromY: y, hold: true });
+    if (!s.over) rules.down?.(s, { x, y }, random);
+  };
+  const up = () => {
+    hand.hold = false;
+    if (!s.over) rules.up?.(s, { x: hand.x, y: hand.y }, random);
+  };
+  const move = (x: number, y: number, speed = 900) => {
+    const [fx, fy] = [hand.x, hand.y];
+    const n = Math.max(1, Math.ceil((Math.hypot(x - fx, y - fy) / speed) * 60));
+    for (let i = 1; i <= n; i++) {
+      Object.assign(hand, { x: fx + ((x - fx) * i) / n, y: fy + ((y - fy) * i) / n });
+      tick();
+    }
+  };
+  return { s, hand, tick, down, up, move, time: () => time, choose: (i: number) => void (s.over || rules.choose?.(s, i, random)) };
+};
