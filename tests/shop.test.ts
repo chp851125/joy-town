@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import * as archery from '../src/games/archery/logic';
 import * as bath from '../src/games/bathhouse/logic';
-import * as burger from '../src/games/mochi-burger/logic';
+import * as burger from '../src/games/kongkong-burger/logic';
 import * as cake from '../src/games/curly-cake/logic';
 import * as claw from '../src/games/gem-claw/logic';
 import * as cork from '../src/games/cork-shooter/logic';
@@ -131,7 +131,7 @@ describe('捲捲美髮店', () => {
   });
 });
 
-describe('麻糬疊漢堡', () => {
+describe('空空疊漢堡', () => {
   it('普通玩家疊得到十層左右', () => {
     const list = stats('漢堡 層數', rounds(30, (random) => {
       const s = burger.create(random);

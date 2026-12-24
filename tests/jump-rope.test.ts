@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import * as rope from '../src/games/mochi-jump-rope/logic';
+import * as rope from '../src/games/kongkong-jump-rope/logic';
 
 const DT = 1 / 60;
 /** 在繩子到達前 lead 秒起跳，回傳最後跳過幾下 */

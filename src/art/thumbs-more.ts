@@ -1,5 +1,5 @@
 import { heads } from '../games/flavor-tower/art';
-import { curlyHead, mochi } from './characters';
+import { curlyHead, kongkongArt as kk } from './characters';
 import { O, at, bx, c, ci, el, k, ln, n, r, sh, t } from './draw';
 import { guests } from './guests';
 import { fish, star, tako } from './props';
@@ -9,7 +9,7 @@ const face = (x: number, y: number, s = 1) => at(x, y, s, c(-6, 0, 2.2, O) + c(6
 const awning = (color: string) => n(8, (i) => `<path d="M${i * 20} 0h20v12a10 9 0 0 1-20 0Z" fill="${i % 2 ? '#fff' : color}" ${k}/>`);
 const orbTints = ['#ff6b6b', '#5cb8f2', '#74cc78', '#ffd23f', '#b98af0', '#ffb3cc'];
 
-/** 夜市、療癒、麻糬運動會和益智第二批的縮圖 */
+/** 夜市、療癒、空空運動會和益智第二批的縮圖 */
 export const moreThumbs: Record<string, string> = {
   /* 轉珠爬塔 */
   'flavor-tower':
@@ -75,9 +75,9 @@ export const moreThumbs: Record<string, string> = {
   /* 轉盤陶藝 */
   pottery:
     bg('#efe2d0') + bx(68, 100, 24, 30, 4, '#8a93b0') + el(80, 98, 58, 11, '#a9b0c9', k) + sh('M62 16H98Q92 32 106 48Q122 72 98 96H62Q38 72 54 48Q68 32 62 16Z', '#d99a72') + el(80, 16, 18, 5, '#8a5a44', k) + ln('M50 62Q80 70 110 62M52 78Q80 86 108 78', '#b57850', 3) + sh('M0 56Q28 50 48 58Q52 66 42 70Q24 72 0 74Z', '#ffdcc2') + sh('M160 56Q132 50 112 58Q108 66 118 70Q136 72 160 74Z', '#ffdcc2') + ln('M34 104q10 8 24 8', '#fff', 3),
-  /* 麻糬運動會 */
-  'mochi-sports':
-    bg('#bfe6f7') + n(8, (i) => sh(`M${i * 20} 0h20l-10 13Z`, ['#ff7f96', '#ffd23f', '#7ddc9a', '#6fc9f5'][i % 4]!, 2)) + r(0, 92, 160, 28, '#a5dd8c') + bx(12, 76, 44, 44, 4, '#fff') + bx(56, 56, 48, 64, 4, '#ffd23f') + bx(104, 86, 44, 34, 4, '#fff') + t(80, 92, '1', O, 26) + t(34, 106, '2', O, 20) + t(126, 112, '3', O, 18) + at(80, 34, 0.78, mochi()) + at(34, 56, 0.66, mochi(true, '#ffc4d6')) + at(126, 68, 0.6, mochi(true, '#cfe8a9')) + ln('M104 36L112 8', O, 4) + sh('M112 8L134 14L109 22Z', '#ff5d5d', 2.5),
+  /* 空空運動會 */
+  'kongkong-sports':
+    bg('#bfe6f7') + n(8, (i) => sh(`M${i * 20} 0h20l-10 13Z`, ['#ff7f96', '#ffd23f', '#7ddc9a', '#6fc9f5'][i % 4]!, 2)) + r(0, 92, 160, 28, '#a5dd8c') + bx(12, 76, 44, 44, 4, '#fff') + bx(56, 56, 48, 64, 4, '#ffd23f') + bx(104, 86, 44, 34, 4, '#fff') + t(80, 92, '1', O, 26) + t(34, 106, '2', O, 20) + t(126, 112, '3', O, 18) + at(34, 48, 0.44, kk({}, '#ffc4d6')) + at(126, 60, 0.42, kk({}, '#cfe8a9')) + ln('M97 24V4', O, 4) + sh('M97 3L118 9L97 16Z', '#ff5d5d', 2.5) + at(78, 28, 0.46, kk({ a: [-34, -36], b: [40, -10] })),
   /* 隔牆丟西瓜 */
   'wall-toss':
     bg('#ffdfae') + r(0, 100, 160, 20, '#a5cf82') + n(5, (i) => bx(72 + (i % 2) * -2, 50 + i * 12, 18, 12, 1, i % 2 ? '#d98a6a' : '#e09a78')) + at(30, 84, 0.8, guests[1]!) + at(130, 86, 0.8, guests[4]!) + `<path d="M42 62Q78-22 116 44" stroke="#fff" stroke-width="4" fill="none" stroke-dasharray="3 9" stroke-linecap="round"/>` + at(88, 22, 1, el(0, 0, 18, 15, '#5fb865', k) + ln('M-9-12Q-2 0-9 12M2-15Q8 0 2 15', '#2f7a45', 3), 20),

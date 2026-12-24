@@ -1,5 +1,5 @@
 import { O, at, blush, bx, c, ci, el, k, ln, n, r, sh, t } from './draw';
-import { curly, curlyHead, mochi, plopHead, woolPile } from './characters';
+import { curly, curlyHead, kongkongArt as kk, plopHead, woolPile } from './characters';
 import { playThumbs } from './thumbs-play';
 import { seriesThumbs } from './thumbs-series';
 import { moreThumbs } from './thumbs-more';
@@ -12,7 +12,7 @@ import { apple, card, chick, cloud, fish, person, star, tako } from './props';
 
 /**
  * 遊戲縮圖，畫布 160×120，鍵值就是遊戲的檔名。
- * 牌類和棋類在 thumbs-table.ts，動作、益智和療癒在 thumbs-play.ts，麻糬和捲捲系列在 thumbs-series.ts。
+ * 牌類和棋類在 thumbs-table.ts，動作、益智和療癒在 thumbs-play.ts，空空和捲捲系列在 thumbs-series.ts。
  */
 export const thumbs: Record<string, string> = {
   ...tableThumbs,
@@ -23,9 +23,9 @@ export const thumbs: Record<string, string> = {
   ...matchThumbs,
   ...arcadeThumbs,
   ...littleThumbs,
-  /* 麻糬跳繩 */
-  'mochi-jump-rope':
-    r(0,0,160,120,'#bdeaff')+cloud(34,24,.9)+cloud(128,30,.7)+r(0,88,160,32,'#a5df94')+ln('M24 70Q80 134 136 70','#ff6f86',5)+chick(20,72)+chick(140,72)+at(80,56,1,mochi())+ln('M66 97H94','#7cbd6c',5),
+  /* 空空跳繩 */
+  'kongkong-jump-rope':
+    r(0,0,160,120,'#bdeaff')+cloud(34,24,.9)+cloud(128,30,.7)+r(0,88,160,32,'#a5df94')+ln('M24 70Q80 134 136 70','#ff6f86',5)+chick(20,72)+chick(140,72)+ln('M64 100H96','#7cbd6c',5)+at(80,50,.72,kk({a:[-37,-12],b:[37,-12],c:[-15,46],d:[15,46]})),
   /* 撈金魚 */
   'goldfish':
     r(0,0,160,120,'#8adcf2')+ln('M14 26q9-7 18 0t18 0M112 108q9-7 18 0M20 98q9-7 18 0','#fff',3)+fish(42,56,1.1,'#ff7a4d',-12)+fish(118,86,1.1,'#ffb03b',14)+fish(66,96,.8,'#fff')+fish(136,30,.8,'#ff7a4d',190)+ln('M112 66L148 104',O,11)+ln('M112 66L148 104','#ff8fa3',5)+c(94,48,25,'#ffffffb0',`stroke="${O}" stroke-width="9"`)+c(94,48,25,'none','stroke="#ff8fa3" stroke-width="4"')+fish(92,49,.9,'#ff7a4d',-20),
@@ -41,18 +41,18 @@ export const thumbs: Record<string, string> = {
   /* 捲捲煮泡麵 */
   'curly-ramen':
     r(0,0,160,120,'#ffe07d')+at(80,40,.95,curlyHead())+ln('M18 80H142',O,12)+ln('M18 80H142','#ff8a7a',6)+sh('M30 70H130V98Q130 114 112 114H48Q30 114 30 98Z','#ff6f61')+el(80,71,50,12,'#ffc06b',k)+ln('M42 70q8-7 16 0t16 0t16 0t16 0t14 0M50 76q8-6 16 0t16 0t16 0','#fff1b8',4)+el(66,69,11,6,'#fff')+el(66,68,5,3.5,'#ffb02e')+ln('M100 64l8 4M96 72l8-1','#5fb865',4),
-  /* 麻糬接蘋果 */
-  'mochi-apples':
-    r(0,0,160,120,'#c9efff')+r(0,98,160,22,'#a5df94')+[[14,8],[48,2],[84,10],[120,2],[152,10]].map(q=>c(q[0],q[1],25,'#74c46e')).join('')+apple(28,30,1)+apple(112,42,1.1)+apple(140,68,1)+apple(64,34,1)+at(76,84,.85,mochi())+sh('M50 54H102L95 72H57Z','#e0a468')+apple(68,51,.8)+apple(84,51,.8)+ln('M54 62H98','#b57a42',2),
+  /* 空空接蘋果 */
+  'kongkong-apples':
+    r(0,0,160,120,'#c9efff')+r(0,98,160,22,'#a5df94')+[[14,8],[48,2],[84,10],[120,2],[152,10]].map(q=>c(q[0],q[1],25,'#74c46e')).join('')+apple(28,30,1)+apple(112,42,1.1)+apple(140,68,1)+apple(64,34,1)+at(76,96,.66,kk({a:[-34,-40],b:[34,-40]}))+sh('M50 48H102L95 68H57Z','#e0a468')+apple(68,45,.8)+apple(84,45,.8)+ln('M54 58H98','#b57a42',2),
   /* 捲捲換裝 */
   'curly-dress-up':
     r(0,0,160,120,'#dcd0ff')+el(80,112,36,7,'#bba9ef')+at(80,50,1.02,curly(sh('M-14 22L-21 48Q0 56 21 48L14 22Z','#ff9fb8')+c(0,34,2.5,'#fff')+c(0,43,2.5,'#fff')))+([[26,'#8fd8c8'],[134,'#ffd23f']] as [number,string][]).map(q=>at(q[0],48,1,ln('M0-16V-22q6-2 4-7')+sh('M-9-12L-15 0L-9 3L-16 32H16L9 3L15 0L9-12Q0-6-9-12Z',q[1])+c(0,8,2,'#fff')+c(0,18,2,'#fff'))).join('')+star(48,18,1)+star(114,98,.9)+star(112,16,.7),
   /* 捲捲美髮店 */
   'curly-salon':
     r(0,0,160,120,'#aeeedd')+at(68,62,1,woolPile(47,14))+at(68,62,1.1,curlyHead())+at(138,40,.9,ln('M-6-24L6 8M6-24L-6 8',O,8)+ln('M-6-24L6 8M6-24L-6 8','#fff',3)+c(-8,15,7,'none','stroke="#ff6f86" stroke-width="5"')+c(8,15,7,'none','stroke="#ff6f86" stroke-width="5"'),24)+at(136,98,.5,woolPile(10,7))+at(146,78,.35,woolPile(10,7)),
-  /* 麻糬疊漢堡 */
-  'mochi-burger':
-    r(0,0,160,120,'#ff9f7a')+bx(38,98,84,14,7,'#f0b060')+bx(34,88,92,11,5,'#8a4f3a')+sh('M34 88q8-9 16 0t16 0t16 0t16 0t16 0t12 0V82H34Z','#8fd07a')+bx(42,70,84,11,5,'#ffd23f')+bx(36,60,88,11,5,'#8a4f3a')+at(78,38,.95,mochi(false))+ln('M20 20v12M140 14v14M28 40v8','#ffd8c6',4),
+  /* 空空疊漢堡 */
+  'kongkong-burger':
+    r(0,0,160,120,'#ff9f7a')+bx(38,98,84,14,7,'#f0b060')+bx(34,88,92,11,5,'#8a4f3a')+sh('M34 88q8-9 16 0t16 0t16 0t16 0t16 0t12 0V82H34Z','#8fd07a')+bx(42,70,84,11,5,'#ffd23f')+bx(36,60,88,11,5,'#8a4f3a')+at(80,32,.62,kk({a:[-36,-24],b:[36,-24],c:[-20,44],d:[20,44]}))+ln('M20 20v12M140 14v14M28 40v8','#ffd8c6',4),
   /* 捲捲做蛋糕 */
   'curly-cake':
     r(0,0,160,120,'#ffc2d6')+el(76,104,62,9,'#fff',k)+bx(24,64,104,40,8,'#fff4dc')+sh('M24 74V66Q24 58 34 58H118Q128 58 128 66V74q-6 10-13 0q-6 10-13 0q-6 10-13 0q-6 10-13 0q-6 10-13 0q-6 10-13 0q-6 10-13 0q-7 10-13 0Z','#ff8fab')+bx(44,32,64,27,7,'#fff4dc')+sh('M44 42V36Q44 30 52 30H100Q108 30 108 36V42q-6 8-11 0q-5 8-10 0q-5 8-11 0q-5 8-11 0q-5 8-10 0q-5 8-11 0Z','#fff')+[60,76,92].map(x=>sh(`M${x-7} 20Q${x} 14 ${x+7} 20Q${x+5} 31 ${x} 32Q${x-5} 31 ${x-7} 20Z`,'#ff5d6c')).join('')+c(62,86,2.4,O)+c(90,86,2.4,O)+ln('M72 88Q76 92 80 88',O,2.5)+star(142,30,1.2)+star(16,40,.9),

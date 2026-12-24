@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import * as apples from '../src/games/mochi-apples/logic';
+import * as apples from '../src/games/kongkong-apples/logic';
 import * as brick from '../src/games/brick-breaker/logic';
 import * as cave from '../src/games/cave-flight/logic';
 import * as climb from '../src/games/stairs-up/logic';
 import * as drop from '../src/games/block-drop/logic';
-import * as glide from '../src/games/mochi-glide/logic';
+import * as glide from '../src/games/kongkong-glide/logic';
 import * as road from '../src/games/road-crossing/logic';
 import * as ski from '../src/games/ski/logic';
 import * as snake from '../src/games/snake/logic';
@@ -257,7 +257,7 @@ describe('小雞飛山洞', () => {
   });
 });
 
-describe('麻糬披風滑翔', () => {
+describe('空空披風滑翔', () => {
   it('會抬頭比放著不管飛得遠', () => {
     const fly = (skill: boolean) => rounds(24, (random) => {
       const s = glide.create();
@@ -312,7 +312,7 @@ describe('桌球', () => {
   });
 });
 
-describe('麻糬接蘋果', () => {
+describe('空空接蘋果', () => {
   it('一次倒越多越划算', () => expect(apples.worth(10, 0)).toBeGreaterThan(apples.worth(5, 0) * 2));
   it('普通玩家能倒好幾籃', () => {
     const list = stats('接蘋果分數', rounds(20, (random) => {
