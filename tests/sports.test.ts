@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import * as sports from '../src/games/mochi-sports/logic';
+import * as sports from '../src/games/kongkong-sports/logic';
 import * as wall from '../src/games/wall-toss/logic';
 import * as knock from '../src/games/cake-knock/logic';
 import { seeded } from '../src/game-kit/random';
 import { median, play, shake } from './helpers/player';
 
-describe('麻糬運動會', () => {
+describe('空空運動會', () => {
   const player = (random: () => number, skill: number) => {
     let next = 0;
     let key = '';
@@ -45,7 +45,7 @@ describe('麻糬運動會', () => {
     };
   };
   it('普通玩家大多會贏，但不是每項都贏', () => {
-    const list = play('麻糬運動會', sports, 400, (random) => player(random, 0.88));
+    const list = play('空空運動會', sports, 400, (random) => player(random, 0.88));
     expect(median(list)).toBeGreaterThan(330);
     expect(median(list)).toBeLessThan(600);
   });

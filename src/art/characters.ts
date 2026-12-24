@@ -1,17 +1,61 @@
 import { O, at, blush, bx, c, ci, el, k, ln, n, r, sh, t } from './draw';
 
-/* 每個角色都以臉的中心為原點，約 60 單位寬。 */
+/* 每個角色都以臉的中心為原點，約 60 單位寬；空空例外，見下面。 */
 
-/** 麻糬：永遠面無表情的糰子。color 用來畫其他口味的麻糬朋友 */
-export const mochi = (feet = true, color = '#fffdf8')=>(feet?el(-11,24,7,5,color,k)+el(11,24,7,5,color,k):'')+sh('M-31 12C-34-12-17-27 0-27S34-12 31 12C29 25-29 25-31 12Z',color)+sh('M0-27C-5-40 8-45 19-40C16-29 8-26 0-27Z','#8fd07a')+c(-11,-2,3.4,O)+c(11,-2,3.4,O)+ln('M-5 8H5')+blush(21,6);
-
-/** 麻糬失敗時攤平的樣子 */
-export const mochiFlat = () =>
-  sh('M-46 24C-44 8-24 4 0 4S44 8 46 24C44 31-44 31-46 24Z', '#fffdf8') +
-  sh('M2 4C2-9 14-12 24-6C20 3 11 6 2 4Z', '#8fd07a') +
-  ln('M-17 11l7 7M-10 11l-7 7M10 11l7 7M17 11l-7 7') +
-  ln('M-4 22H4') +
-  blush(28, 20);
+/**
+ * 空空和朋友：有手有腳的竹輪。身體、手腳分開，姿勢由四個點決定。
+ * 遊戲裡用 src/game-kit/doll.ts 每一格重畫手腳，縮圖用下面的 kongkongArt 畫成一張圖。
+ */
+export type Point = readonly [x: number, y: number, bend?: number];
+/** a、b 是左右手掌，c、d 是左右腳掌。第三個數字是手肘或膝蓋往外彎多少（手往下放時） */
+export interface Pose { a: Point; b: Point; c: Point; d: Point }
+export const stand: Pose = { a: [-31, 26], b: [31, 26], c: [-12, 56], d: [12, 56] };
+/** 每個肢體從哪裡長出來、平常往哪邊彎、多粗 */
+export const joints = {
+  a: { from: [-20, 6], out: 1, bend: -8, width: 6 },
+  b: { from: [20, 6], out: -1, bend: 8, width: 6 },
+  c: { from: [-9, 33], out: 1, bend: 4, width: 7 },
+  d: { from: [9, 33], out: -1, bend: -4, width: 7 },
+} as const;
+/** 肢體是一條彎線，回傳中間的控制點 */
+export const elbow = (part: keyof Pose, to: Point): [x: number, y: number] => {
+  const { from: [x, y], bend, out } = joints[part];
+  const [dx, dy] = [to[0] - x, to[1] - y];
+  const long = Math.hypot(dx, dy) || 1;
+  const side = to[2] === undefined ? bend : out * to[2];
+  return [x + dx / 2 - (dy / long) * side, y + dy / 2 + (dx / long) * side];
+};
+/** 圓筒身體的圖，原點在身體中間；dizzy 是頭昏的臉 */
+export interface Look { skin: string; body: string; dizzy: string }
+const PLAIN = '#fff3dc';
+export const kongkong = (skin = PLAIN): Look => {
+  const [band, rim] = skin === PLAIN ? ['#d99a55', '#ecc083'] : ['#5b3a4838', '#ffffff70'];
+  const tube =
+    sh('M-22-34V28Q-22 38 0 38T22 28V-34Z', skin) +
+    `<path d="M-20.5-14H20.5V8H-20.5Z" fill="${band}"/><path d="M-20.5-14q10 5 20 0t21 0v-4h-41ZM-20.5 8q10-5 20 0t21 0v5h-41Z" fill="${rim}"/>` +
+    ln('M-22-34V28M22-34V28') + el(0, -34, 22, 9, skin, k) + el(0, -34, 11, 4.2, '#8a5a48', k);
+  const cheeks = el(-17, 3, 4.4, 2.8, '#ff9fb0') + el(17, 3, 4.4, 2.8, '#ff9fb0');
+  return {
+    skin,
+    body: tube + el(-9, -3, 3, 3.4, O) + el(9, -3, 3, 3.4, O) + ln('M-4 5H4', O, 2.6) + cheeks,
+    dizzy: tube + ln('M-13-7l7 7M-6-7l-7 7M6-7l7 7M13-7l-7 7', O, 2.6) + ln('M-5 6q2.5-3 5 0t5 0', O, 2.4) + cheeks,
+  };
+};
+/** 縮圖用：擺好姿勢的一整隻，原點在身體中間，腳底在 y=62。hold 畫在手掌下面 */
+export const kongkongArt = (pose: Partial<Pose> = {}, skin?: string, hold = '', dizzy = false) => {
+  const look = kongkong(skin);
+  const all = { ...stand, ...pose };
+  const limb = (part: keyof Pose) => {
+    const { from, width } = joints[part];
+    const d = `M${from[0]} ${from[1]}Q${elbow(part, all[part]).map((v) => v.toFixed(1)).join(' ')} ${all[part][0]} ${all[part][1]}`;
+    return ln(d, O, width + 6) + ln(d, look.skin, width);
+  };
+  const foot = (x: number, y: number) => el(x + Math.sign(x) * 3, y + 2, 8.5, 5, look.skin, k);
+  return limb('c') + limb('d') + foot(all.c[0], all.c[1]) + foot(all.d[0], all.d[1]) + limb('a') + limb('b') + (dizzy ? look.dizzy : look.body) + hold + ci(all.a[0], all.a[1], 6, look.skin) + ci(all.b[0], all.b[1], 6, look.skin);
+};
+/** 別的口味的竹輪朋友：草莓、抹茶、花生、芋頭、檸檬 */
+export const flavors = ['#ffc4d6', '#cfe8a9', '#e3bd93', '#d9c4f0', '#fff0a8'] as const;
+export const friends = flavors.map((color) => kongkong(color));
 
 const WOOL = '#fffdf8';
 const FACE = '#ffdcc2';
@@ -70,6 +114,3 @@ export const plop = ()=>el(-13,75,11,5.5,'#ffb02e',k)+el(13,75,11,5.5,'#ffb02e',
 
 /** 町長：身分保密，只有剪影 */
 export const mayor=()=>el(0,52,34,28,'#4a3f55')+c(0,4,30,'#4a3f55')+r(-34,-20,68,8,'#4a3f55','rx="4"')+r(-21,-50,42,34,'#4a3f55','rx="6"')+t(0,17,'？','#ffd23f',34);
-
-/** 其他口味的麻糬朋友：草莓、抹茶、花生、芋頭、檸檬 */
-export const friends = ['#ffc4d6', '#cfe8a9', '#e3bd93', '#d9c4f0', '#fff0a8'].map((color) => mochi(true, color));

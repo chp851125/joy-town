@@ -1,3 +1,5 @@
+import type { Look as Figure } from '../art/characters';
+import { dolls, type Doll } from './doll';
 import type { Random } from './random';
 import { clamp, effects, inside, pen, type Pen, type Rect } from './pen';
 import type { CreateGame, Sound, Sprite } from './types';
@@ -30,13 +32,15 @@ export interface Rules<S extends Basic> {
   digit?(s: S, n: number, random: Random): Cue[];
 }
 export type Art<K extends string> = Record<K, Sprite>;
-export interface Look<S, K extends string> {
+export interface Look<S, K extends string, D extends string> {
+  /** 有手有腳的角色 */
+  cast?: Record<D, Figure>;
   /** 每張圖的原點在中間，half 是原點到邊界的距離 */
   art?: Record<K, string>;
   half?: number;
   status(s: S): string;
   end(s: S): [title: string, message: string];
-  draw(p: Pen, s: S, art: Art<K>, clock: number, input: Input): void;
+  draw(p: Pen, s: S, art: Art<K> & Record<D, Doll>, clock: number, input: Input): void;
 }
 /** 跟著滑鼠或方向鍵左右移動時的目標位置 */
 export const goal = (x: number, input: Input, reach = 70) => (input.keys ? x + input.keys * reach : input.x);
@@ -48,12 +52,15 @@ export const hurt = (s: Basic & { hearts: number }) => {
 };
 export const heartText = (count: number, total = 3) => '♥'.repeat(Math.max(0, count)) + '♡'.repeat(Math.max(0, total - Math.max(0, count)));
 
-export const quick = <S extends Basic, K extends string = never>(rules: Rules<S>, look: Look<S, K>): CreateGame => async (kit) => {
+export const quick = <S extends Basic, K extends string = never, D extends string = never>(rules: Rules<S>, look: Look<S, K, D>): CreateGame => async (kit) => {
   const p = pen(kit.ctx);
   const fx = effects(p);
   const names = Object.keys(look.art ?? {}) as K[];
-  const sprites = await Promise.all(names.map((name) => kit.sprite(look.art![name], look.half ?? 62, 1.5)));
-  const art = Object.fromEntries(names.map((name, i) => [name, sprites[i]!])) as Art<K>;
+  const [sprites, cast] = await Promise.all([
+    Promise.all(names.map((name) => kit.sprite(look.art![name], look.half ?? 62, 1.5))),
+    dolls(kit, look.cast ?? ({} as Record<D, Figure>)),
+  ]);
+  const art = { ...cast, ...(Object.fromEntries(names.map((name, i) => [name, sprites[i]!])) as Art<K>) };
   const input: Input = { x: 320, y: 240, hold: false, way: 0, keys: 0 };
   let s = rules.create(Math.random);
   let clock = 0;

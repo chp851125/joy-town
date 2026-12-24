@@ -13,9 +13,11 @@ const write = (key: string, value: unknown) => {
     /* 存不了就算了 */
   }
 };
+/** 麻糬系列換成空空以前存的收藏和最近玩過，換成新的名字 */
+const renamed = (id: string) => id.replace(/^mochi-/, 'kongkong-');
 const readIds = (key: string) => {
   const value = read<unknown>(key, []);
-  return Array.isArray(value) ? value.filter((x): x is string => typeof x === 'string') : [];
+  return Array.isArray(value) ? [...new Set(value.filter((x): x is string => typeof x === 'string').map(renamed))] : [];
 };
 
 export const favorites = {
@@ -33,8 +35,9 @@ export const recent = {
 };
 export const best = {
   get(id: string) {
-    const value = read<unknown>(`joytown-best-${id}`, 0);
-    return typeof value === 'number' ? value : 0;
+    /* 換名字以前的最高分也算 */
+    const scores = [id, id.replace(/^kongkong-/, 'mochi-')].map((x) => read<unknown>(`joytown-best-${x}`, 0));
+    return Math.max(...scores.map((x) => (typeof x === 'number' ? x : 0)));
   },
   set: (id: string, score: number) => write(`joytown-best-${id}`, score),
 };

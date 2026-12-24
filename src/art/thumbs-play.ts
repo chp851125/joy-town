@@ -1,5 +1,5 @@
 import { O, at, blush, bx, c, ci, el, k, ln, n, r, sh, t } from './draw';
-import { mochi } from './characters';
+import { kongkongArt as kk } from './characters';
 import { guests } from './guests';
 import { apple, card, chick, cloud, fish, lamp, person, star } from './props';
 
@@ -30,8 +30,8 @@ export const playThumbs: Record<string, string> = {
     r(0,0,160,120,'#7bd3ee')+r(0,0,160,30,'#c4f1ea')+bx(62,4,36,22,7,'#ff8f7a')+bx(69,9,22,9,3,'#dff3ff')+ln('M80 34L112 78',O,4)+ln('M112 78q-10 2-10 12M112 78q12-2 14 8',O,5)+sh('M104 92L112 82H124L132 92L118 108Z','#c9a0f5')+ln('M104 92H132',O,2.5)+sh('M30 100L38 86H56L64 100L47 116Z','#ffd23f')+el(78,108,12,8,'#a9a4b8',k)+sh('M140 114L146 102L156 104L160 116Z','#a9a4b8')+c(24,60,4,'#fff')+c(48,48,3,'#fff')+c(140,54,4,'#fff'),
   'tower-defense':
     r(0,0,160,120,'#a5df94')+ln('M0 34H60V88H124V40',O,26)+ln('M0 34H60V88H124V40','#f3dfb0',20)+[[18,34],[42,34],[60,62]].map(q=>at(q[0]!,q[1]!,1,ci(-6,0,5,'#7d4f5a')+ci(3,0,6,'#7d4f5a')+c(5,-1,1.5,'#fff'))).join('')+at(94,50,1,bx(-14,2,28,20,5,'#fff6e6')+ci(0,-6,13,'#ff8f7a')+ln('M-4-8L-24-12',O,9)+c(5,-8,2,O))+c(78,34,4,O)+at(26,88,1,bx(-14,2,28,20,5,'#fff6e6')+ci(0,-6,13,'#6fc9f5')+face(0,-8,.6))+at(130,26,1,bx(-22,2,44,8,3,'#c98b4c')+ci(-9,-7,8,'#ffb3c8')+ci(9,-7,8,'#ffe27a')),
-  'mochi-glide':
-    r(0,0,160,120,'#bdeaff')+cloud(30,24,.8)+cloud(130,34,.9)+sh('M0 66Q30 72 40 98L36 120H0Z','#ff8fab')+ln('M0 74Q24 82 30 114','#7bd3ee',6)+r(0,108,160,12,'#7bd3ee')+ln('M36 92Q60 62 74 60','#fff',4)+at(102,58,.8,sh('M-10 2L10 2L26 44L9 38L0 46L-9 38L-26 44Z','#ff6f86')+mochi(),62)+star(146,72,.9,'#ffd23f')+ln('M58 50h12M50 64h10','#fff',3),
+  'kongkong-glide':
+    r(0,0,160,120,'#bdeaff')+cloud(30,24,.8)+cloud(130,34,.9)+sh('M0 66Q30 72 40 98L36 120H0Z','#ff8fab')+ln('M0 74Q24 82 30 114','#7bd3ee',6)+r(0,108,160,12,'#7bd3ee')+ln('M36 92Q60 62 74 60','#fff',4)+at(102,58,.8,sh('M-14-10H14L32 46L12 38L0 48L-12 38L-32 46Z','#ff6f86')+at(0,0,.8,kk({a:[-13,-52],b:[13,-52],c:[-9,62],d:[9,62]})),62)+star(146,72,.9,'#ffd23f')+ln('M58 50h12M50 64h10','#fff',3),
   'cave-flight':
     r(0,0,160,120,'#ffd9a0')+sh('M-4-4V30Q20 44 44 26T92 30T164 22V-4Z','#8a6f86')+sh('M-4 124V92Q26 78 54 94T112 86T164 96V124Z','#8a6f86')+ln('M8 74Q26 74 36 62','#fff',4)+chick(60,56,1.15)+ln('M50 60l-10-8',O,3)+ci(100,58,5,'#ffd23f')+ci(120,54,5,'#ffd23f')+ci(140,56,5,'#ffd23f'),
   'archery':
