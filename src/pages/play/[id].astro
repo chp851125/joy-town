@@ -18,7 +18,10 @@ export async function getStaticPaths() {
 const { game } = Astro.props;
 const { howTo } = (await getEntry('games', game.id))!.data;
 const others = (await allGames()).filter((x) => x.id !== game.id);
-const related = [...others.filter((x) => x.series && x.series === game.series), ...others.filter((x) => !x.series || x.series !== game.series)].slice(0, 6);
+/* 同系列、共同分類越多的排越前面 */
+const closeness = (x: (typeof others)[number]) =>
+  x.categories.filter((c) => game.categories.includes(c)).length * 2 + (x.series && x.series === game.series ? 1 : 0);
+const related = others.sort((a, b) => closeness(b) - closeness(a)).slice(0, 6);
 ---
 
 <Layout title={game.title} description={game.description} sidebar={false}>
@@ -42,7 +45,7 @@ const related = [...others.filter((x) => x.series && x.series === game.series), 
           <div>
             <h2 class="display" data-title>{game.title}</h2>
             <p data-message>{howTo[0] ?? game.description}</p>
-            <button class="pill" type="button" data-action disabled>載入中</button>
+            <p class="acts"><button class="pill" type="button" data-action disabled>載入中</button><button class="pill" type="button" data-restart hidden>重新開始</button></p>
           </div>
         </div>
       </div>

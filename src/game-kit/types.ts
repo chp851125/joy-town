@@ -10,7 +10,7 @@ export interface Point {
 }
 /** 畫一張預先處理好的圖。scale 是相對原圖的倍率，sx、sy 用來壓扁或拉長。 */
 export type Sprite = (x: number, y: number, scale?: number, angle?: number, sx?: number, sy?: number) => void;
-export type Sound = 'tap' | 'jump' | 'good' | 'great' | 'bad' | 'over';
+export type Sound = 'tap' | 'jump' | 'good' | 'great' | 'bad' | 'over' | 'pop' | 'splash';
 
 export interface Kit {
   ctx: CanvasRenderingContext2D;
@@ -20,6 +20,10 @@ export interface Kit {
    */
   sprite(svg: string, half: number, scale: number): Promise<Sprite>;
   sound(name: Sound): void;
+  /** 目前按住的按鍵（KeyboardEvent.code），適合需要按住移動的遊戲 */
+  held: ReadonlySet<string>;
+  /** 這款遊戲的最高分 */
+  best(): number;
   /** 更新上方的分數和狀態文字 */
   hud(score: number, status: string): void;
   /** 結束這一局並顯示結果 */
@@ -34,6 +38,8 @@ export interface Game {
   down?(p: Point): void;
   move?(p: Point): void;
   up?(p: Point): void;
+  /** 滑鼠右鍵 */
+  alt?(p: Point): void;
   /** key 是 KeyboardEvent.code；有處理就回傳 true */
   key?(code: string): boolean;
 }

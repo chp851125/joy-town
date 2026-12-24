@@ -22,15 +22,19 @@ export const mountStage = async (root: HTMLElement, id: string, create: CreateGa
   const overlay = find('overlay');
   const [title, message, action] = [find('title'), find('message'), find<HTMLButtonElement>('action')];
   const [scoreText, statusText, bestText] = [find('score'), find('status'), find('best')];
+  const restart = find<HTMLButtonElement>('restart');
   const [pauseButton, muteButton] = [find<HTMLButtonElement>('pause'), find<HTMLButtonElement>('mute')];
 
   let state: 'ready' | 'playing' | 'paused' | 'over' = 'ready';
+  const held = new Set<string>();
   const showBest = () => (bestText.textContent = String(best.get(id)));
   const showOverlay = (heading: string, text: string, label: string) => {
     title.textContent = heading;
     message.textContent = text;
     action.textContent = label;
     overlay.hidden = false;
+    held.clear();
+    restart.hidden = state !== 'paused';
     pauseButton.disabled = true;
     /* 先鎖一下，避免連點或連按空白鍵不小心直接跳過結果 */
     action.disabled = true;
@@ -62,6 +66,8 @@ export const mountStage = async (root: HTMLElement, id: string, create: CreateGa
       return draw;
     },
     sound: playSound,
+    held,
+    best: () => best.get(id),
     hud(score, status) {
       scoreText.textContent = String(score);
       statusText.textContent = status;
@@ -89,6 +95,10 @@ export const mountStage = async (root: HTMLElement, id: string, create: CreateGa
     showOverlay('暫停中', '準備好再繼續。', '繼續');
   };
   action.addEventListener('click', play);
+  restart.addEventListener('click', () => {
+    state = 'ready';
+    play();
+  });
   pauseButton.addEventListener('click', pause);
   document.addEventListener('visibilitychange', () => document.hidden && pause());
 
@@ -114,7 +124,9 @@ export const mountStage = async (root: HTMLElement, id: string, create: CreateGa
     };
   };
   canvas.addEventListener('pointerdown', (event) => {
-    if (state !== 'playing' || !event.isPrimary || event.button) return;
+    if (state !== 'playing' || !event.isPrimary) return;
+    if (event.button === 2) game.alt?.(point(event));
+    if (event.button) return;
     canvas.setPointerCapture(event.pointerId);
     game.down?.(point(event));
   });
@@ -132,8 +144,14 @@ export const mountStage = async (root: HTMLElement, id: string, create: CreateGa
     if (state !== 'playing' || event.ctrlKey || event.metaKey || event.altKey) return;
     if ((event.target as Element).closest('button, a, input, select')) return;
     if (event.code === 'KeyP' || event.code === 'Escape') pause();
-    else if (event.repeat ? event.code === 'Space' : game.key?.(event.code)) event.preventDefault();
+    else {
+      held.add(event.code);
+      /* 按住不放時遊戲只收到一次，但仍要擋住方向鍵和空白鍵捲動頁面 */
+      if ((!event.repeat && game.key?.(event.code)) || /^(Arrow|Space)/.test(event.code)) event.preventDefault();
+    }
   });
+  document.addEventListener('keyup', (event) => held.delete(event.code));
+  addEventListener('blur', () => held.clear());
 
   const resize = () => {
     const width = Math.round(canvas.clientWidth * Math.min(devicePixelRatio || 1, 2));

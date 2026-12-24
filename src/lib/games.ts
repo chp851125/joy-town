@@ -4,6 +4,8 @@ import { categoryName } from './categories';
 export interface GameInfo {
   id: string;
   title: string;
+  /** 只用來搜尋的其他叫法 */
+  aliases?: string[];
   description: string;
   categories: string[];
   controls: string[];
@@ -44,7 +46,7 @@ export const countTags = (games: GameInfo[], picked: Picked, group: TagGroup): [
 export const search = (games: GameInfo[], query: string) => {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   return games.filter((game) => {
-    const text = [game.title, game.description, ...tagGroups.flatMap((group) => tagsOf(game, group))].join(' ').toLowerCase();
+    const text = [game.title, ...(game.aliases ?? []), game.description, ...tagGroups.flatMap((group) => tagsOf(game, group))].join(' ').toLowerCase();
     return words.every((word) => text.includes(word));
   });
 };
