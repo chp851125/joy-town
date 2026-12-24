@@ -10,6 +10,8 @@ export default defineConfig({
   trailingSlash: 'always',
   /* 改過網址的遊戲 */
   redirects: {
+    /* 噗通不再是系列，只剩澡堂一款 */
+    '/series/plop': '/joy-town/play/bathhouse/',
     '/series/mochi': '/joy-town/series/kongkong/',
     ...Object.fromEntries(
       [

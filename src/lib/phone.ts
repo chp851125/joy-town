@@ -54,6 +54,8 @@ export const phone: Record<string, Layout> = {
   'mask-match': [35, 0, 570, 480],
   'match-three': [20, 0, 540, 480],
   'merge-numbers': [[5, 10, 452, 460], [[465, 60, 165, 250], [465, 400, 165, 70]]],
+  'kongkong-hula': [20, 0, 600, 480],
+  'kongkong-weights': [10, 0, 620, 480],
   'kongkong-burger': [[40, 0, 560, 480], [480, 410, 160, 60]],
   'kongkong-carrot': [45, 0, 550, 480],
   'kongkong-colors': [[80, 60, 480, 260], [45, 330, 275, 135], [320, 330, 275, 135]],

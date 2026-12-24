@@ -1,0 +1,22 @@
+{
+  "title": "星煉工坊",
+  "aliases": [
+    "Star Forge",
+    "衝裝",
+    "武器強化",
+    "洗詞條"
+  ],
+  "description": "替一把劍衝星、洗詞條。再衝一次就好，真的只要再一次。",
+  "categories": [
+    "mayor",
+    "strategy"
+  ],
+  "controls": [
+    "滑鼠",
+    "觸控"
+  ],
+  "length": "5 到 10 分鐘",
+  "added": "2026-12-24",
+  "url": "https://chp851125.github.io/star-forge/",
+  "image": "thumbs/star-forge.svg"
+}

@@ -1,0 +1,23 @@
+{
+  "title": "MULTIBALLBRICK",
+  "aliases": [
+    "Multi Ball Brick",
+    "彈珠打磚塊",
+    "BBTAN",
+    "打方塊"
+  ],
+  "description": "瞄準，發射一整排球，把越來越近的數字方塊打碎。",
+  "categories": [
+    "mayor",
+    "shooting",
+    "action"
+  ],
+  "controls": [
+    "滑鼠",
+    "觸控"
+  ],
+  "length": "5 到 10 分鐘",
+  "added": "2026-12-24",
+  "url": "https://chp851125.github.io/multi-ball-brick/",
+  "image": "thumbs/multi-ball-brick.svg"
+}

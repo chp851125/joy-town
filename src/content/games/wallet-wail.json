@@ -1,0 +1,24 @@
+{
+  "title": "錢包哭哭庫",
+  "aliases": [
+    "WalletWail",
+    "Steam 特賣",
+    "購物模擬",
+    "史低"
+  ],
+  "description": "逛商城、等特賣、看史低。遊戲不一定會玩，但真的很便宜。",
+  "categories": [
+    "mayor",
+    "shop",
+    "strategy"
+  ],
+  "controls": [
+    "滑鼠",
+    "鍵盤",
+    "觸控"
+  ],
+  "length": "慢慢玩",
+  "added": "2026-12-24",
+  "url": "https://chp851125.github.io/WalletWail/",
+  "image": "thumbs/wallet-wail.svg"
+}
