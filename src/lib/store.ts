@@ -46,3 +46,8 @@ export const look = {
   get: () => ({ mode: 'auto', style: 'std', ...read<{ mode?: string; style?: string }>('joytown-look', {}) }),
   set: (value: { mode: string; style: string }) => write('joytown-look', value),
 };
+/** 要玩很久的遊戲用來存進度。讀出來的東西要自己檢查格式。 */
+export const progress = {
+  get: (id: string) => read<unknown>(`joytown-save-${id}`, undefined),
+  set: (id: string, value: unknown) => write(`joytown-save-${id}`, value),
+};

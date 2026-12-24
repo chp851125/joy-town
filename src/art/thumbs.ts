@@ -2,6 +2,7 @@ import { O, at, blush, bx, c, ci, el, k, ln, n, r, sh, t } from './draw';
 import { curly, curlyHead, mochi, plopHead, woolPile } from './characters';
 import { playThumbs } from './thumbs-play';
 import { seriesThumbs } from './thumbs-series';
+import { moreThumbs } from './thumbs-more';
 import { tableThumbs } from './thumbs-table';
 import { apple, card, chick, cloud, fish, person, star, tako } from './props';
 
@@ -13,6 +14,7 @@ export const thumbs: Record<string, string> = {
   ...tableThumbs,
   ...playThumbs,
   ...seriesThumbs,
+  ...moreThumbs,
   /* 麻糬跳繩 */
   'mochi-jump-rope':
     r(0,0,160,120,'#bdeaff')+cloud(34,24,.9)+cloud(128,30,.7)+r(0,88,160,32,'#a5df94')+ln('M24 70Q80 134 136 70','#ff6f86',5)+chick(20,72)+chick(140,72)+at(80,56,1,mochi())+ln('M66 97H94','#7cbd6c',5),
