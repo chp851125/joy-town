@@ -1,0 +1,14 @@
+---
+import GameList from '../../components/GameList.astro';
+import Layout from '../../layouts/Layout.astro';
+import { allGames, shownCategories } from '../../lib/catalog';
+
+export async function getStaticPaths() {
+  return shownCategories(await allGames()).map((category) => ({ params: { slug: category.slug }, props: { category } }));
+}
+const { category } = Astro.props;
+---
+
+<Layout title={category.name} current={`category/${category.slug}/`}>
+  <GameList heading={category.name} games={category.games} scope={`category:${category.slug}`} empty="準備開張，自製遊戲之後會放在這裡。" />
+</Layout>

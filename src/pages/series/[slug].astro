@@ -1,0 +1,19 @@
+---
+import GameList from '../../components/GameList.astro';
+import Layout from '../../layouts/Layout.astro';
+import { allGames } from '../../lib/catalog';
+import { series } from '../../lib/series';
+
+export async function getStaticPaths() {
+  const all = await allGames();
+  return series
+    .map((x) => ({ x, games: all.filter((g) => g.series === x.slug) }))
+    .filter(({ games }) => games.length)
+    .map(({ x, games }) => ({ params: { slug: x.slug }, props: { slug: x.slug, name: x.name, intro: x.intro, games } }));
+}
+const { slug, name, intro, games } = Astro.props;
+---
+
+<Layout title={`${name}系列`} description={intro}>
+  <GameList heading={`${name}系列`} games={games} scope={`series:${slug}`} empty="遊戲準備中。" />
+</Layout>

@@ -1,0 +1,60 @@
+---
+import { hero } from '../art/thumbs';
+import { svg } from '../art/draw';
+import Layout from '../layouts/Layout.astro';
+import Row from '../components/Row.astro';
+import { allGames, shownCategories } from '../lib/catalog';
+import { card, link } from '../lib/html';
+import { mystery, series } from '../lib/series';
+
+/** 首頁主打的遊戲 */
+const FEATURED = 'takoyaki';
+
+const games = await allGames();
+const lead = games.find((x) => x.id === FEATURED)!;
+const side = games.filter((x) => x !== lead).slice(0, 4);
+const heroImage = `data:image/svg+xml,${encodeURIComponent(svg(160, 120, hero))}`;
+const cast = series.map((x) => ({ ...x, count: games.filter((g) => g.series === x.slug).length }));
+---
+
+<Layout current="">
+  <div class:list={['hero', { few: side.length < 4 }]}>
+    <div class="lead">
+      <div class="tx">
+        <h1 class="display">{lead.title}</h1>
+        <p>{lead.description}</p>
+        <a class="pill" href={link(`play/${lead.id}/`)} target="_blank" rel="noopener">開始玩</a>
+      </div>
+      <div class="art"><img src={heroImage} alt="" /></div>
+    </div>
+    <ul class="four" style="margin:0;padding:0;list-style:none" set:html={side.map((x) => card(x)).join('')} />
+  </div>
+
+  <section>
+    <div class="hd"><h2>角色系列</h2></div>
+    <div class="chs">
+      {cast.map((x) => {
+        const Tag = x.count ? 'a' : 'div';
+        return (
+          <Tag class="ch" href={x.count ? link(`series/${x.slug}/`) : undefined}>
+            <span style={`background:${x.bg}`}><svg viewBox="0 0 120 120" aria-hidden="true" set:html={x.art} /></span>
+            <b class="display">{x.name}</b>
+            <small>{x.intro}{!x.count && '遊戲準備中。'}</small>
+          </Tag>
+        );
+      })}
+      <div class="ch">
+        <span style={`background:${mystery.bg}`}><svg viewBox="0 0 120 120" aria-hidden="true" set:html={mystery.art} /></span>
+        <b class="display">{mystery.name}</b>
+        <small>{mystery.intro}</small>
+      </div>
+    </div>
+  </section>
+
+  <section id="recent" hidden>
+    <div class="hd"><h2>最近玩過</h2></div>
+    <ul class="grid" data-one-row></ul>
+  </section>
+
+  {shownCategories(games).map((x) => <Row heading={x.name} games={x.games} path={`category/${x.slug}/`} empty="準備開張，自製遊戲之後會放在這裡。" />)}
+</Layout>

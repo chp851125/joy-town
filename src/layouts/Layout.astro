@@ -1,0 +1,102 @@
+---
+import '../styles/themes.css';
+import '../styles/site.css';
+import Wordmark from '../components/Wordmark.astro';
+import { allGames, shownCategories } from '../lib/catalog';
+import { icon, icons, link } from '../lib/html';
+import { themes } from '../lib/look';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** 目前頁面在側欄的路徑，例如 category/reflex/ */
+  current?: string;
+  /** 遊戲頁不需要側欄 */
+  sidebar?: boolean;
+  image?: string;
+}
+const { title, description = '童樂町是免安裝的網頁小遊戲站，打開就能玩。', current, sidebar = true, image } = Astro.props;
+const games = await allGames();
+const nav = [
+  { path: '', label: '首頁', icon: icons.home },
+  { path: 'all/', label: '全部遊戲', icon: icons.all, count: games.length },
+  { path: 'favorites/', label: '我的收藏', icon: icons.heart, count: 0 },
+];
+const cats = shownCategories(games).map((x) => ({ path: `category/${x.slug}/`, label: x.name, icon: x.icon, count: x.games.length }));
+const fullTitle = title ? `${title}｜童樂町` : '童樂町：打開就能玩的小遊戲';
+---
+
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    <link rel="icon" type="image/svg+xml" href={link('favicon.svg')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" />
+    <script is:inline>
+      // 在畫面出現前套用佈景，避免閃一下
+      try {
+        const look = JSON.parse(localStorage.getItem('joytown-look') || '{}');
+        if (look.style) document.documentElement.dataset.style = look.style;
+        if (look.mode && look.mode !== 'auto') document.documentElement.dataset.mode = look.mode;
+      } catch {}
+    </script>
+  </head>
+  <body data-games={link('games.json')}>
+    <header class="top">
+      <a class="logo" href={link()} aria-label="童樂町首頁"><Wordmark /></a>
+      <form class="find" action={link('all/')} role="search">
+        <Fragment set:html={icon(icons.search)} />
+        <input id="q" name="q" type="search" placeholder="搜尋遊戲" aria-label="搜尋遊戲" autocomplete="off" />
+      </form>
+      <button class="pill" id="random" type="button" aria-label="隨機玩"><Fragment set:html={icon(icons.shuffle)} />隨機玩</button>
+      <div class="look">
+        <button id="look" type="button" aria-expanded="false" aria-controls="menu" aria-label="外觀"><Fragment set:html={icon(icons.palette)} />外觀</button>
+        <div id="menu" hidden>
+          <p>亮度</p>
+          <div class="seg">
+            <button type="button" data-mode="light">淺色</button>
+            <button type="button" data-mode="dark">深色</button>
+            <button type="button" data-mode="auto">跟系統</button>
+          </div>
+          <p>佈景顏色</p>
+          <div class="sty">
+            {themes.map((x) => (
+              <button type="button" data-style={x.id}><i>{x.colors.map((color) => <u style={`background:${color}`} />)}</i>{x.name}</button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </header>
+    {sidebar ? (
+      <div class="shell">
+        <nav class="side" aria-label="遊戲分類">
+          {nav.map((x) => (
+            <a href={link(x.path)} aria-current={current === x.path ? 'page' : undefined}>
+              <Fragment set:html={icon(x.icon)} />{x.label}{x.count !== undefined && <small data-fav-count={x.path === 'favorites/' ? '' : undefined}>{x.count}</small>}
+            </a>
+          ))}
+          <hr />
+          {cats.map((x) => (
+            <a href={link(x.path)} aria-current={current === x.path ? 'page' : undefined}>
+              <Fragment set:html={icon(x.icon)} />{x.label}<small>{x.count}</small>
+            </a>
+          ))}
+        </nav>
+        <main><slot /></main>
+      </div>
+    ) : (
+      <slot />
+    )}
+    <script>
+      import '../lib/client/site';
+    </script>
+  </body>
+</html>

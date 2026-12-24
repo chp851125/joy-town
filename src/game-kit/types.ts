@@ -1,0 +1,41 @@
+/** 所有遊戲的畫布都是 640×480，畫面縮放由 stage 處理 */
+export const W = 640;
+export const H = 480;
+
+export interface Point {
+  x: number;
+  y: number;
+  /** 手指操作時為 true，可以把東西畫在手指上方 */
+  touch: boolean;
+}
+/** 畫一張預先處理好的圖。scale 是相對原圖的倍率，sx、sy 用來壓扁或拉長。 */
+export type Sprite = (x: number, y: number, scale?: number, angle?: number, sx?: number, sy?: number) => void;
+export type Sound = 'tap' | 'jump' | 'good' | 'great' | 'bad' | 'over';
+
+export interface Kit {
+  ctx: CanvasRenderingContext2D;
+  /**
+   * 把 SVG 片段變成可以快速重畫的圖。
+   * half 是原點到邊界的距離，scale 是遊戲裡最大會用到的倍率。
+   */
+  sprite(svg: string, half: number, scale: number): Promise<Sprite>;
+  sound(name: Sound): void;
+  /** 更新上方的分數和狀態文字 */
+  hud(score: number, status: string): void;
+  /** 結束這一局並顯示結果 */
+  end(score: number, title: string, message: string): void;
+}
+
+export interface Game {
+  /** 開新的一局 */
+  start(): void;
+  update(dt: number): void;
+  draw(): void;
+  down?(p: Point): void;
+  move?(p: Point): void;
+  up?(p: Point): void;
+  /** key 是 KeyboardEvent.code；有處理就回傳 true */
+  key?(code: string): boolean;
+}
+/** 每款遊戲的 src/games/<id>/index.ts 都 default export 這個函式 */
+export type CreateGame = (kit: Kit) => Promise<Game>;

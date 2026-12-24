@@ -1,0 +1,76 @@
+/* 佈景主題：只換顏色，不動版面。新增主題時，也要加進 src/lib/look.ts */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #17181c);
+  --ink: light-dark(#191b20, #f3f3f5);
+  --mut: light-dark(#5d616b, #a9adb8);
+  --soft: light-dark(#f2f2f4, #26282e);
+  --line: light-dark(#e4e4e8, #30333a);
+  --red: light-dark(#dc2a41, #e8334a);
+  --onred: #fff;
+  --sel: light-dark(#ffe4e7, #4a1f28);
+  --selink: light-dark(#b0142b, #ffb3bd);
+  --lead: #ffd23f;
+}
+:root[data-mode='light'] { color-scheme: light; }
+:root[data-mode='dark'] { color-scheme: dark; }
+:root[data-style="candy"]{
+  --bg:light-dark(#fff5f9,#2e1427);
+  --ink:light-dark(#451236,#ffeaf4);
+  --mut:light-dark(#7d4569,#e0abc9);
+  --soft:light-dark(#ffe1ec,#4a2140);
+  --line:light-dark(#f7c6d9,#6b3259);
+  --red:light-dark(#d4266f,#ff8fbd);
+  --onred:light-dark(#fff,#3a1730);
+  --sel:light-dark(#ffd3e3,#6b2f57);
+  --selink:light-dark(#a8154f,#ffc4dc);
+  --lead:#9be3d0;
+}
+:root[data-style="lake"]{
+  --bg:light-dark(#f3fbf9,#0d2b2b);
+  --ink:light-dark(#0d2f2e,#eaf7f5);
+  --mut:light-dark(#47696a,#9fc6c3);
+  --soft:light-dark(#dcf1ed,#174242);
+  --line:light-dark(#bfe0da,#265c5b);
+  --red:light-dark(#08776b,#4fd6c2);
+  --onred:light-dark(#fff,#0d2b2b);
+  --sel:light-dark(#c5ebe3,#1f5a57);
+  --selink:light-dark(#065c53,#a5f0e4);
+  --lead:#ffc53d;
+}
+:root[data-style="royal"]{
+  --bg:light-dark(#fff,#101a3a);
+  --ink:light-dark(#101a3a,#eef1ff);
+  --mut:light-dark(#566080,#a9b4dc);
+  --soft:light-dark(#eaeffd,#1d2a57);
+  --line:light-dark(#d3dcf7,#33427a);
+  --red:light-dark(#1f4fe0,#8fb0ff);
+  --onred:light-dark(#fff,#101a3a);
+  --sel:light-dark(#d6e1ff,#2a3f86);
+  --selink:light-dark(#1a3fb5,#c6d6ff);
+  --lead:#ffd84d;
+}
+:root[data-style="orange"]{
+  --bg:light-dark(#fffaf3,#2b1c10);
+  --ink:light-dark(#33200f,#fff1e2);
+  --mut:light-dark(#77593d,#d8b797);
+  --soft:light-dark(#ffeed8,#452e1b);
+  --line:light-dark(#f5d6b0,#644427);
+  --red:light-dark(#c94f00,#ffa552);
+  --onred:light-dark(#fff,#2b1c10);
+  --sel:light-dark(#ffdcb5,#6b4320);
+  --selink:light-dark(#9c3d00,#ffd0a3);
+  --lead:#8fd8f2;
+}
+:root[data-style="mono"]{
+  --bg:light-dark(#fff,#000);
+  --ink:light-dark(#000,#fff);
+  --mut:light-dark(#595959,#b5b5b5);
+  --soft:light-dark(#efefef,#222);
+  --line:light-dark(#d5d5d5,#444);
+  --red:light-dark(#000,#fff);
+  --onred:light-dark(#fff,#000);
+  --sel:light-dark(#dedede,#3a3a3a);
+  --selink:light-dark(#000,#fff);
+  --lead:#e6e6e6;
+}
