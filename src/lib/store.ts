@@ -33,13 +33,19 @@ export const recent = {
   all: () => readIds('joytown-recent'),
   add: (id: string) => write('joytown-recent', [id, ...readIds('joytown-recent').filter((x) => x !== id)].slice(0, 12)),
 };
+/** 最高分不存進瀏覽器，只記這次瀏覽的，重新整理就歸零 */
+const scores = new Map<string, number>();
 export const best = {
-  get(id: string) {
-    /* 換名字以前的最高分也算 */
-    const scores = [id, id.replace(/^kongkong-/, 'mochi-')].map((x) => read<unknown>(`joytown-best-${x}`, 0));
-    return Math.max(...scores.map((x) => (typeof x === 'number' ? x : 0)));
-  },
-  set: (id: string, score: number) => write(`joytown-best-${id}`, score),
+  get: (id: string) => scores.get(id) ?? 0,
+  set: (id: string, score: number) => void scores.set(id, score),
+};
+/** 以前最高分存在瀏覽器裡，把留下來的清掉還給玩家 */
+export const clearOldBest = () => {
+  try {
+    for (const key of Object.keys(localStorage)) if (key.startsWith('joytown-best-')) localStorage.removeItem(key);
+  } catch {
+    /* 讀不到就算了 */
+  }
 };
 export const muted = {
   get: () => read<unknown>('joytown-muted', false) === true,
