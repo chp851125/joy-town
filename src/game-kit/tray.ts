@@ -58,13 +58,15 @@ export interface TrayLook<S, K extends string> {
 }
 
 /** 工具按鈕的位置：電腦直的排一排（超過五個變兩排），手機橫的排 */
-export const toolSpots = (count: number, tall: boolean, top: number): Button[] =>
+export const toolSpots = (count: number, tall: boolean, top: number, wide = 464): Button[] =>
   Array.from({ length: count }, (_, i) => {
     if (tall) {
       const cols = count > 5 ? Math.ceil(count / 2) : count;
       const rows = Math.ceil(count / cols);
-      const [w, h] = [(464 - (cols - 1) * 8) / cols, (704 - top - (rows - 1) * 8) / rows];
-      return { id: '', label: '', x: 8 + (i % cols) * (w + 8), y: top + Math.floor(i / cols) * (h + 8), w, h };
+      /* 按鈕太少時不要拉得太寬 */
+      const [w, h] = [Math.min(220, (wide - (cols - 1) * 8) / cols), (704 - top - (rows - 1) * 8) / rows];
+      const left = 8 + (wide - w * cols - (cols - 1) * 8) / 2;
+      return { id: '', label: '', x: left + (i % cols) * (w + 8), y: top + Math.floor(i / cols) * (h + 8), w, h };
     }
     const cols = count > 5 ? 2 : 1;
     const rows = Math.ceil(count / cols);
@@ -94,7 +96,7 @@ export const tray = <S extends Basic, K extends string = never>(rules: TrayRules
   const infoTop = kit.tall ? 488 : 10;
   const barTop = () => (kit.tall ? 526 : infoTop + 8 + look.info(s).length * 30);
   const toolTop = () => (look.bar ? barTop() + 24 : kit.tall ? 530 : barTop() + 8);
-  const spots = () => toolSpots(look.tools?.(s).length ?? 0, kit.tall, toolTop());
+  const spots = () => toolSpots(look.tools?.(s).length ?? 0, kit.tall, toolTop(), look.extra ? 290 : 464);
   const choose = (i: number) => {
     const tool = look.tools?.(s)[i];
     if (!tool || tool.off || s.over) return false;
@@ -142,7 +144,10 @@ export const tray = <S extends Basic, K extends string = never>(rules: TrayRules
       }
       kit.ctx.globalAlpha = 1;
     });
-    if (look.extra) p.at(kit.tall ? 240 : 560, kit.tall ? toolTop() + (712 - toolTop()) / 2 : toolTop() + (472 - toolTop()) / 2, () => look.extra!(p, s, art), kit.tall ? 1.05 : 0.95);
+    /* 有按鈕的時候，自己畫的那塊放在按鈕旁邊（手機）或下面（電腦） */
+    const last = spots().at(-1);
+    const free = !kit.tall && last ? last.y + last.h + 8 : toolTop();
+    if (look.extra) p.at(kit.tall ? (last ? 388 : 240) : 560, kit.tall ? toolTop() + (712 - toolTop()) / 2 : free + (472 - free) / 2, () => look.extra!(p, s, art), kit.tall ? 1.05 : 0.95);
   };
   const place = (at: Spot) => Object.assign(hand, point(at));
   const release = () => void (s.over || show(rules.up?.(s, { x: hand.x, y: hand.y }, Math.random)));
