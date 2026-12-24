@@ -1,0 +1,21 @@
+{
+  "title": "企鵝法師",
+  "aliases": [
+    "Penguin Mage",
+    "瑪利歐醫生",
+    "像素消除"
+  ],
+  "description": "怪物闖進結界，企鵝用火、光、水的元素珠一隻一隻消掉。要用鍵盤玩。",
+  "categories": [
+    "mayor",
+    "match",
+    "classic"
+  ],
+  "controls": [
+    "鍵盤"
+  ],
+  "length": "5 到 10 分鐘",
+  "added": "2026-12-24",
+  "url": "https://chp851125.github.io/penguin-mage/",
+  "image": "thumbs/penguin-mage.svg"
+}

@@ -7,6 +7,7 @@ import { healingThumbs } from './thumbs-healing';
 import { matchThumbs } from './thumbs-match';
 import { arcadeThumbs } from './thumbs-arcade';
 import { littleThumbs } from './thumbs-little';
+import { mayorThumbs } from './thumbs-mayor';
 import { tableThumbs } from './thumbs-table';
 import { apple, card, chick, cloud, fish, person, star, tako } from './props';
 
@@ -23,6 +24,7 @@ export const thumbs: Record<string, string> = {
   ...matchThumbs,
   ...arcadeThumbs,
   ...littleThumbs,
+  ...mayorThumbs,
   /* 空空跳繩 */
   'kongkong-jump-rope':
     r(0,0,160,120,'#bdeaff')+cloud(34,24,.9)+cloud(128,30,.7)+r(0,88,160,32,'#a5df94')+ln('M24 70Q80 134 136 70','#ff6f86',5)+chick(20,72)+chick(140,72)+ln('M64 100H96','#7cbd6c',5)+at(80,50,.72,kk({a:[-37,-12],b:[37,-12],c:[-15,46],d:[15,46]})),

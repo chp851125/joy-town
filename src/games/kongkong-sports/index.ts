@@ -28,7 +28,6 @@ export default quick(rules, {
     for (let i = 0; i < 16; i++) p.poly([i * 42, 0, i * 42 + 38, 0, i * 42 + 19, 26], ['#ff7f96', '#ffd23f', '#7ddc9a', '#6fc9f5'][i % 4]!, 2.5);
     p.box(-10, 330, 660, 170, 0, '#a5dd8c', 4);
     const ev = s.event;
-    const bob = (n: number) => Math.abs(Math.sin(clock * 12 + n)) * 6;
     if (ev === 0) {
       const now = s.phase === 'play' && s.turn > 0;
       for (const [x, who, ans] of [[170, 'me', s.answer], [470, 'foe', s.left < 0.5 || s.pause > 0 ? s.foeAnswer : 0]] as const) {

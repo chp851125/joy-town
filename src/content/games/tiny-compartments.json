@@ -1,0 +1,24 @@
+{
+  "title": "方寸之間",
+  "aliases": [
+    "背包整理",
+    "守城",
+    "Tiny Compartments",
+    "背包亂鬥"
+  ],
+  "description": "把兵器塞進行囊，擊鼓迎敵，守住城牆。塞不下的只好忍痛丟掉。",
+  "categories": [
+    "mayor",
+    "strategy",
+    "puzzle"
+  ],
+  "controls": [
+    "滑鼠",
+    "鍵盤",
+    "觸控"
+  ],
+  "length": "慢慢玩",
+  "added": "2026-12-24",
+  "url": "https://chp851125.github.io/tiny-compartments/",
+  "image": "thumbs/tiny-compartments.svg"
+}

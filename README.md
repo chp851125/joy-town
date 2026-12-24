@@ -26,17 +26,17 @@ npm run build    # 輸出到 dist/
 
 1. `src/content/games/<id>.json`：名稱、介紹、分類、操作方式、玩法。`categories` 可以填好幾個，第一次有遊戲的分類會自動出現在側欄。`aliases` 填別的叫法，搜尋時也找得到。
 2. `src/games/<id>/index.ts`：遊戲本體，`export default` 一個 `CreateGame`（定義在 `src/game-kit/types.ts`）。分數、最高分、暫停、音效、觸控和縮放都由 `game-kit` 處理。建議把規則放在旁邊的 `logic.ts`，並在 `tests/` 補測試。
-3. `src/art/thumbs*.ts`：縮圖，畫布 160×120。牌類和棋類放 `thumbs-table.ts`，空空和捲捲系列放 `thumbs-series.ts`，之後新增的依類型放 `thumbs-healing.ts`（療癒）、`thumbs-match.ts`（消除）、`thumbs-arcade.ts`（經典和動作）、`thumbs-little.ts`（桌遊、記憶、小品）、`thumbs-more.ts`（`thumbs-play.ts` 是早一批的）。
+3. `src/art/thumbs*.ts`：縮圖，畫布 160×120。牌類和棋類放 `thumbs-table.ts`，空空和捲捲系列放 `thumbs-series.ts`，之後新增的依類型放 `thumbs-healing.ts`（療癒）、`thumbs-match.ts`（消除）、`thumbs-arcade.ts`（經典和動作）、`thumbs-little.ts`（桌遊、記憶、小品）、`thumbs-more.ts`、`thumbs-mayor.ts`（町長自製和最新一批；`thumbs-play.ts` 是早一批的）。
 
 少了任何一個，`npm run build` 會直接失敗並說明缺什麼。`tests/smoke.test.ts` 會自動把每款遊戲跑過一遍。
 
 `src/game-kit/` 裡有現成的積木：
 
-- `doll.ts`：有手有腳的角色（空空），手腳照姿勢每一格重畫，跑步、歡呼、坐下等常用動作都在裡面。
 | 檔案 | 用途 |
 |---|---|
 | `pen` | 畫圖、按鈕、飄字、點心圖案 |
 | `quick` | 一兩個按鍵就能玩的短遊戲外殼，只要寫規則和畫面 |
+| `doll` | 有手有腳的角色（空空），手腳照姿勢每一格重畫，跑步、歡呼、坐下等常用動作都在裡面 |
 | `tray` | 480×480 場地加一塊工具面板，電腦放右邊、手機放下面，自動支援直式。新遊戲優先用這個 |
 | `care` | 清潔類：一樣一樣換工具，刷、噴、拔、按、轉 |
 | `stack` | 往下掉、相連就消的格子和操控 |
@@ -64,11 +64,11 @@ npm run build    # 輸出到 dist/
   "length": "慢慢玩",
   "added": "2026-12-24",
   "url": "https://example.github.io/my-game/",
-  "image": "images/my-game.png"
+  "image": "thumbs/my-game.svg"
 }
 ```
 
-圖片放在 `public/images/my-game.png`，比例 4:3。`mayor` 是「町長自製」。
+`image` 寫成 `thumbs/<id>.svg` 就會用 `src/art/thumbs-mayor.ts` 裡畫的圖；要用圖檔就放在 `public/images/`，比例 4:3。`mayor` 是「町長自製」。
 
 ## 資料夾
 

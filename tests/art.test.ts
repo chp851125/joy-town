@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { curly, kongkongArt, mayor, plop, plopHead } from '../src/art/characters';
+import { curly, kongkongArt, mayor, plopHead } from '../src/art/characters';
 import { hero, thumbs } from '../src/art/thumbs';
 
-const drawings = { ...thumbs, hero, kongkong: kongkongArt(), kongkongDizzy: kongkongArt({ a: [-23, 27, 20] }, '#ffc4d6', '', true), curly: curly(), plop: plop(), plopHead: plopHead(false), mayor: mayor() };
+const drawings = { ...thumbs, hero, kongkong: kongkongArt(), kongkongDizzy: kongkongArt({ a: [-23, 27, 20] }, '#ffc4d6', '', true), curly: curly(), plopHead: plopHead(false), mayor: mayor() };
 
 /* 縮圖是獨立的 SVG 檔，屬性重複或標籤沒關，整張圖就會消失 */
 describe.each(Object.entries(drawings))('插圖 %s', (_, svg) => {

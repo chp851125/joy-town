@@ -10,8 +10,10 @@
 ## 工作方式
 
 - **先討論再動工。** 新方向、版面、畫風、角色造型或名字的改動，先給圖或預覽，等站長明確說可以才做。`docs/roadmap.md` 裡標「已確認」的項目可以直接做。
-- 流程是 branch → commit → push → PR。PR 要附 title 和 description，**merge 由站長自己處理**，不要代為合併，也不要直接推 `main`。
-- 這台電腦沒有 `gh`。push 後給站長建立 PR 的連結，以及可以直接貼上的 title 和 description。
+- 流程是 branch → commit → push → PR → 等檢查通過 → **自己合併 → 刪掉分支**，整套做完，不要留給站長。不要直接推 `main`。
+- 用 `gh`：`gh pr create`（要有 title 和 description）、`gh pr checks --watch`、`gh pr merge --merge --delete-branch`。檢查沒過就先修好，不要硬合併。
+- 合併後回到 `main` 並 `git pull`，確認部署成功、網站打得開。
+- 換電腦或開新工作前先 `git fetch`，從最新的 `origin/main` 開分支。電腦上沒有 `gh` 時，才改成給站長 PR 連結和可以貼上的 title、description。
 - 每做完一批，更新 `docs/roadmap.md`；有新決定就寫進 `docs/design.md`。
 - repo 是公開的，不要寫進個人資料、信箱或本機路徑。
 

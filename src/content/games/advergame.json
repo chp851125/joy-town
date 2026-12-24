@@ -1,0 +1,24 @@
+{
+  "title": "那些廣告遊戲",
+  "aliases": [
+    "Ad Games",
+    "廣告小遊戲",
+    "拔針救人",
+    "停車場",
+    "水排序"
+  ],
+  "description": "廣告裡那些看了很想自己玩的遊戲，一共十三款，這次是真的能玩。",
+  "categories": [
+    "mayor",
+    "puzzle",
+    "action"
+  ],
+  "controls": [
+    "滑鼠",
+    "觸控"
+  ],
+  "length": "慢慢玩",
+  "added": "2026-12-24",
+  "url": "https://chp851125.github.io/advergame/",
+  "image": "thumbs/advergame.svg"
+}

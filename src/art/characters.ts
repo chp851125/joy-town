@@ -105,12 +105,9 @@ export const curly = (outfit = '') =>
 export const woolPile = (radius: number, bump: number) => wl(13, radius, bump);
 
 const BLUE = '#5b7fc7';
-/** 噗通的頭，towel 為 false 時頭頂是呆毛 */
+/** 澡堂的企鵝老闆，towel 為 false 時頭頂是呆毛 */
 export const plopHead = (towel = true) =>
   el(0,0,31,28,BLUE,k)+el(-10,4,14,16,'#fff')+el(10,4,14,16,'#fff')+el(0,11,19,13,'#fff')+c(-12,1,3.4,O)+c(12,1,3.4,O)+c(-13,0,1.2,'#fff')+c(11,0,1.2,'#fff')+sh('M-7 7Q0 2 7 7Q0 15-7 7Z','#ffb02e',2.5)+blush(18,10)+(towel?bx(-15,-37,30,12,5,'#fff')+ln('M-8-36V-26M8-36V-26','#ff8fa3',3):sh('M0-28Q-8-38-3-41Q0-37 1-34Q5-40 9-37Q8-31 0-28Z',BLUE));
-
-/** 噗通：怕冷的企鵝，全身 */
-export const plop = ()=>el(-13,75,11,5.5,'#ffb02e',k)+el(13,75,11,5.5,'#ffb02e',k)+sh('M-26 36Q-44 48-39 60Q-30 60-24 52Z',BLUE)+sh('M26 36Q44 48 39 60Q30 60 24 52Z',BLUE)+el(0,48,31,27,BLUE,k)+el(0,52,21,21,'#fff')+plopHead()+sh('M-23 23Q0 37 23 23L25 31Q0 45-25 31Z','#ff6f61')+sh('M10 35L20 32L23 49L13 51Z','#ff6f61');
 
 /** 町長：身分保密，只有剪影 */
 export const mayor=()=>el(0,52,34,28,'#4a3f55')+c(0,4,30,'#4a3f55')+r(-34,-20,68,8,'#4a3f55','rx="4"')+r(-21,-50,42,34,'#4a3f55','rx="6"')+t(0,17,'？','#ffd23f',34);
