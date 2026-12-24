@@ -1,12 +1,16 @@
 import { O, at, blush, bx, c, ci, el, k, ln, n, r, sh, t } from './draw';
 import { curly, curlyHead, mochi, plopHead, woolPile } from './characters';
+import { playThumbs } from './thumbs-play';
+import { tableThumbs } from './thumbs-table';
 import { apple, card, chick, cloud, fish, lamp, star, tako } from './props';
 
 /**
  * 遊戲縮圖，畫布 160×120，鍵值就是遊戲的檔名。
- * 後面幾款是先畫好、遊戲還沒做的，不會出現在網站上。
+ * 牌類和棋類在 thumbs-table.ts，動作、益智和療癒在 thumbs-play.ts。
  */
 export const thumbs: Record<string, string> = {
+  ...tableThumbs,
+  ...playThumbs,
   /* 麻糬跳繩 */
   'mochi-jump-rope':
     r(0,0,160,120,'#bdeaff')+cloud(34,24,.9)+cloud(128,30,.7)+r(0,88,160,32,'#a5df94')+ln('M24 70Q80 134 136 70','#ff6f86',5)+chick(20,72)+chick(140,72)+at(80,56,1,mochi())+ln('M66 97H94','#7cbd6c',5),

@@ -1,0 +1,11 @@
+{
+  "title": "麻糬推箱子",
+  "aliases": ["倉庫番", "Sokoban"],
+  "description": "只能推不能拉，推錯了就請它再來一次。",
+  "categories": ["classic", "puzzle"],
+  "controls": ["滑鼠", "鍵盤", "觸控"],
+  "length": "慢慢玩",
+  "series": "mochi",
+  "added": "2026-12-24",
+  "howTo": ["把每個箱子推到愛心上。", "推進角落就拿不出來了，可以退一步或重來。", "一共 15 關，卡住可以先跳到下一關。"]
+}

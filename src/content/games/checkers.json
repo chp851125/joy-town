@@ -1,0 +1,10 @@
+{
+  "title": "跳棋",
+  "aliases": ["Checkers", "西洋跳棋", "Draughts"],
+  "description": "斜著走、跳過去就吃掉，走到底變成王。",
+  "categories": ["windows", "classic", "board", "strategy"],
+  "controls": ["滑鼠", "觸控"],
+  "length": "5 到 10 分鐘",
+  "added": "2026-12-24",
+  "howTo": ["棋子只能往前斜走，跳過對手就能吃掉。", "能吃就一定要吃，還能連跳。", "走到最後一排會變王，可以往回走。"]
+}

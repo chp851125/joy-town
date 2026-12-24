@@ -13,19 +13,19 @@ const names = (list: GameInfo[]) => list.map((x) => x.id);
 
 describe('篩選', () => {
   it('一款遊戲可以同時屬於好幾個分類', () => {
-    expect(names(games.filter((x) => matches(x, { 類型: ['棋牌'] })))).toEqual(['接龍']);
+    expect(names(games.filter((x) => matches(x, { 類型: ['撲克牌'] })))).toEqual(['接龍']);
     expect(names(games.filter((x) => matches(x, { 類型: ['復古 Windows'] })))).toEqual(['接龍', '踩地雷']);
   });
   it('同一組任一符合，不同組要同時符合', () => {
-    expect(names(games.filter((x) => matches(x, { 類型: ['棋牌', '經典遊戲'] })))).toEqual(['接龍', '貪食蛇']);
-    expect(names(games.filter((x) => matches(x, { 類型: ['棋牌', '經典遊戲'], 操作: ['鍵盤'] })))).toEqual(['貪食蛇']);
+    expect(names(games.filter((x) => matches(x, { 類型: ['撲克牌', '經典遊戲'] })))).toEqual(['接龍', '貪食蛇']);
+    expect(names(games.filter((x) => matches(x, { 類型: ['撲克牌', '經典遊戲'], 操作: ['鍵盤'] })))).toEqual(['貪食蛇']);
   });
   it('數量不受同組已選的標籤影響，但會受其他組影響', () => {
-    const counts = Object.fromEntries(countTags(games, { 類型: ['棋牌'], 操作: ['滑鼠'] }, '類型'));
-    expect(counts).toEqual({ 棋牌: 1, '復古 Windows': 2, 益智解謎: 1 });
+    const counts = Object.fromEntries(countTags(games, { 類型: ['撲克牌'], 操作: ['滑鼠'] }, '類型'));
+    expect(counts).toEqual({ 撲克牌: 1, '復古 Windows': 2, 益智解謎: 1 });
   });
   it('已選的標籤變成 0 款時還是要列出來，才能取消', () => {
-    expect(countTags(games, { 類型: ['棋牌'], 操作: ['鍵盤'] }, '類型')).toContainEqual(['棋牌', 0]);
+    expect(countTags(games, { 類型: ['撲克牌'], 操作: ['鍵盤'] }, '類型')).toContainEqual(['撲克牌', 0]);
   });
 });
 

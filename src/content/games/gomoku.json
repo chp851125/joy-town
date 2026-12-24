@@ -1,0 +1,10 @@
+{
+  "title": "五子棋",
+  "aliases": ["五目", "Gomoku"],
+  "description": "先連成五顆的贏。電腦會擋，你也要。",
+  "categories": ["classic", "board", "strategy"],
+  "controls": ["滑鼠", "觸控"],
+  "length": "3 分鐘內",
+  "added": "2026-12-24",
+  "howTo": ["點交叉點下棋，橫、直、斜先連成五顆就贏。", "贏越多局，分數越高。"]
+}

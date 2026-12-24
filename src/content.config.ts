@@ -10,6 +10,8 @@ const games = defineCollection({
   schema: z
     .object({
       title: z.string().min(1),
+      /** 只用來搜尋的其他叫法 */
+      aliases: z.array(z.string()).optional(),
       description: z.string().min(1),
       categories: z.array(z.enum(categorySlugs)).min(1),
       controls: z.array(z.enum(['鍵盤', '滑鼠', '觸控'])).min(1),

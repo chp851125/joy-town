@@ -1,0 +1,11 @@
+{
+  "title": "剃羊毛",
+  "aliases": ["剪羊毛"],
+  "description": "捲捲的四位親戚排隊中，毛已經看不到腳了。",
+  "categories": ["healing"],
+  "controls": ["滑鼠", "觸控"],
+  "length": "3 分鐘內",
+  "series": "curly",
+  "added": "2026-12-24",
+  "howTo": ["按住剃刀滑過去，毛會一撮一撮掉下來。", "毛有兩層，要剃兩次才會乾淨。"]
+}

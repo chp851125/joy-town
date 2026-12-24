@@ -1,0 +1,10 @@
+{
+  "title": "麻將連連看",
+  "aliases": ["Mahjong", "上海麻將", "麻將方塊", "麻雀"],
+  "description": "疊成一堆的麻將，一對一對拆光。",
+  "categories": ["windows", "classic", "board", "match", "memory"],
+  "controls": ["滑鼠", "觸控"],
+  "length": "5 到 10 分鐘",
+  "added": "2026-12-24",
+  "howTo": ["點兩張一樣的牌拿走。", "牌的左邊或右邊要有一邊空著，上面也不能壓著東西。", "拿不動時可以重洗，次數有限。"]
+}

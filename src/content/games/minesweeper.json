@@ -1,0 +1,10 @@
+{
+  "title": "踩地雷",
+  "aliases": ["Minesweeper", "採地雷", "掃雷"],
+  "description": "看數字猜哪裡有地雷，把安全的格子全部打開。",
+  "categories": ["windows", "classic", "puzzle", "number"],
+  "controls": ["滑鼠", "鍵盤", "觸控"],
+  "length": "5 到 10 分鐘",
+  "added": "2026-12-24",
+  "howTo": ["數字是周圍八格裡的地雷數。第一下一定安全。", "按右鍵、長按或切到旗子模式可以插旗。", "旗子插夠了，再點一次數字會一口氣打開周圍。"]
+}

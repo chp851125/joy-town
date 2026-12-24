@@ -1,0 +1,10 @@
+{
+  "title": "接龍",
+  "aliases": ["Solitaire", "撲克牌接龍", "踩地雷旁邊那個"],
+  "description": "紅黑交錯往下排，把四種花色從 A 收到 K。",
+  "categories": ["windows", "classic", "cards", "puzzle"],
+  "controls": ["滑鼠", "觸控"],
+  "length": "5 到 10 分鐘",
+  "added": "2026-12-24",
+  "howTo": ["把牌拖到數字大一、顏色不同的牌上，點兩下可以直接收走。", "空的欄位只能放 K。", "左上角的發牌堆點一下翻牌，發完會重新開始。"]
+}

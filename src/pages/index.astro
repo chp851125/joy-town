@@ -9,10 +9,12 @@ import { mystery, series } from '../lib/series';
 
 /** 首頁主打的遊戲 */
 const FEATURED = 'takoyaki';
+/** 主打下面的四款，挑不同類型的 */
+const SIDE = ['mochi-stairs', 'match-three', 'pressure-washer', 'curly-ramen'];
 
 const games = await allGames();
 const lead = games.find((x) => x.id === FEATURED)!;
-const side = games.filter((x) => x !== lead).slice(0, 4);
+const side = SIDE.flatMap((id) => games.find((x) => x.id === id) ?? []);
 const heroImage = `data:image/svg+xml,${encodeURIComponent(svg(160, 120, hero))}`;
 const cast = series.map((x) => ({ ...x, count: games.filter((g) => g.series === x.slug).length }));
 ---
