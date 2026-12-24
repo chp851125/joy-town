@@ -151,6 +151,10 @@ describe('收拾房間', () => {
       for (const item of s.items) {
         const free = s.items.filter((q) => !q.done && q.kind === item.kind).at(-1)!;
         Object.assign(item, { x: free.home.x + 10, y: free.home.y });
+        if (tidy.rooms[room]!.turn) {
+          expect(tidy.drop(s, item)).toBe(false);
+          for (let n = 0; n < 4 && Math.abs(Math.sin(item.a / 2)) > 0.01; n++) tidy.rotate(item);
+        }
         expect(tidy.drop(s, item)).toBe(true);
       }
       expect(tidy.isClear(s)).toBe(true);
