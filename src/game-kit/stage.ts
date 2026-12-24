@@ -125,7 +125,9 @@ export const mountStage = async (root: HTMLElement, id: string, create: CreateGa
     canvas.addEventListener(type, (event) => {
       if (state === 'playing' && event.isPrimary) game.up?.(point(event));
     });
-  canvas.addEventListener('contextmenu', (event) => event.preventDefault());
+  /* 整個遊戲視窗都不跳右鍵選單、不反白、不能拖曳，玩到一半才不會被打斷 */
+  for (const type of ['contextmenu', 'selectstart', 'dragstart'])
+    root.addEventListener(type, (event) => event.preventDefault());
   document.addEventListener('keydown', (event) => {
     if (state !== 'playing' || event.ctrlKey || event.metaKey || event.altKey) return;
     if ((event.target as Element).closest('button, a, input, select')) return;
