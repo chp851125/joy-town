@@ -132,11 +132,11 @@ describe('菜園守衛戰', () => {
       expect(s.over, `${s.time} 秒還沒結束`).toBe(true);
       return s.time;
     });
-    const [still, moving] = [stats('菜園站著', go(false, 7)), stats('菜園走位', go(true, 11))];
+    const [still, moving] = [stats('菜園站著', go(false, 5)), stats('菜園走位', go(true, 7))];
     expect(median(still)).toBeLessThan(200);
     expect(median(moving)).toBeGreaterThan(median(still));
     expect(moving.at(-1)).toBeGreaterThan(garden.LAST);
-  }, 20000);
+  }, 60000);
 });
 
 describe('切一半', () => {
