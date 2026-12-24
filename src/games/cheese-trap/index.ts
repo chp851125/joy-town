@@ -1,4 +1,3 @@
-import { mochi } from '../../art/characters';
 import { O } from '../../art/draw';
 import { directionOf, effects, pen, swiper, type Direction } from '../../game-kit/pen';
 import type { CreateGame } from '../../game-kit/types';
@@ -8,7 +7,6 @@ const [C, X, Y] = [36, 14, 24];
 const create: CreateGame = async (kit) => {
   const p = pen(kit.ctx);
   const fx = effects(p);
-  const hero = await kit.sprite(mochi(false), 48, 0.6);
   let s = rules.create(Math.random);
   let clear = 0;
   let repeat = 0;
@@ -63,7 +61,7 @@ const create: CreateGame = async (kit) => {
         }
       }
       hud();
-      if (s.hearts <= 0) kit.end(s.score, '被貓包圍了', `走到第 ${s.level} 關。麻糬變成貓的坐墊，很暖。`);
+      if (s.hearts <= 0) kit.end(s.score, '被貓包圍了', `走到第 ${s.level} 關。老鼠變成貓的坐墊，很暖。`);
     },
     draw() {
       p.bg('#ffe9b8');
@@ -87,7 +85,12 @@ const create: CreateGame = async (kit) => {
         } else p.face(x, y - 2, 0.7, 'flat');
       }
       const [x, y] = center(s.me);
-      if (!s.safe || Math.floor(s.safe * 8) % 2 === 0) hero(x, y + 2, 0.5);
+      if (!s.safe || Math.floor(s.safe * 8) % 2 === 0) {
+        p.line([x + 10, y + 8, x + 18, y + 4, x + 16, y - 4], '#a79bb0', 3);
+        for (const d of [-1, 1]) p.ball(x + d * 9, y - 9, 6, '#c4c1d6', 2.5);
+        p.oval(x, y + 2, 13, 11, '#c4c1d6', 2.5);
+        p.face(x, y, 0.6, 'smile');
+      }
       fx.draw();
     },
     down: swipe.down,

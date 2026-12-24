@@ -1,4 +1,3 @@
-import { plopHead } from '../../art/characters';
 import { cardPainter } from '../../game-kit/card-art';
 import type { Card } from '../../game-kit/cards';
 import { inside, pen, type Button } from '../../game-kit/pen';
@@ -8,7 +7,7 @@ import * as rules from './logic';
 const words = { win: '你贏了', lose: '莊家贏', push: '平手', blackjack: '剛好 21 點！' };
 const create: CreateGame = async (kit) => {
   const p = pen(kit.ctx);
-  const [art, dealer] = await Promise.all([cardPainter(kit, p, 74, 102), kit.sprite(plopHead(), 48, 1)]);
+  const art = await cardPainter(kit, p, 74, 102);
   let s = rules.create();
   let wait = 0;
   const row = (labels: [string, string][]): Button[] => labels.map(([id, label], i) => ({ id, label, x: 320 - labels.length * 66 + i * 132 + 6, y: 418, w: 120, h: 48 }));
@@ -24,7 +23,7 @@ const create: CreateGame = async (kit) => {
   const act = (id: string) => {
     if (off(id)) return kit.sound('bad');
     if (id === 'next') {
-      if (rules.isOver(s)) return kit.end(s.chips, s.chips < rules.BETS[0]! ? '籌碼用完了' : '收桌了', `最後剩 ${s.chips} 個籌碼。${s.chips > rules.START ? '噗通默默把毛巾擰乾。' : '還好都是假的。'}`);
+      if (rules.isOver(s)) return kit.end(s.chips, s.chips < rules.BETS[0]! ? '籌碼用完了' : '收桌了', `最後剩 ${s.chips} 個籌碼。${s.chips > rules.START ? '莊家默默把牌收好。' : '還好都是假的。'}`);
       rules.next(s);
     } else if (id === 'hit') rules.hit(s);
     else if (id === 'stand') rules.stand(s);
@@ -55,12 +54,11 @@ const create: CreateGame = async (kit) => {
     draw() {
       p.bg('#6cb98a');
       p.oval(320, 40, 420, 380, '#7fcf9a', 0);
-      dealer(70, 90, 1);
       const hide = s.phase === 'player';
       hand(s.dealer, 40, hide);
       hand(s.player, 268, false);
       if (s.player.length) {
-        p.label(hide ? '莊家 ？' : `莊家 ${rules.total(s.dealer)}`, 70, 158, 22);
+        p.label(hide ? '莊家 ？' : `莊家 ${rules.total(s.dealer)}`, 70, 92, 22);
         p.label(`你 ${rules.total(s.player)}`, 70, 318, 26);
       } else p.label('這局要押多少？', 320, 210, 34);
       if (s.bet && s.player.length) {

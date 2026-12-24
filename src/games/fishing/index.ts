@@ -1,5 +1,4 @@
-import { plop } from '../../art/characters';
-import { fish } from '../../art/props';
+import { fish, person } from '../../art/props';
 import { O } from '../../art/draw';
 import { effects, pen } from '../../game-kit/pen';
 import type { CreateGame } from '../../game-kit/types';
@@ -8,7 +7,7 @@ import * as rules from './logic';
 const create: CreateGame = async (kit) => {
   const p = pen(kit.ctx);
   const fx = effects(p);
-  const hero = await kit.sprite(plop(), 90, 1);
+  const hero = await kit.sprite(person('sit'), 40, 1.8);
   const art = await Promise.all(rules.fishes.map((f) => kit.sprite(fish(0, 0, 1, f.color), 30, f.size * 1.3)));
   let s = rules.create();
   let hold = false;
@@ -55,7 +54,7 @@ const create: CreateGame = async (kit) => {
         show = { fish: s.fish, t: 1.4 };
       }
       hud();
-      if (!s.time && s.mode !== 'reel') kit.end(s.score, '收竿了', s.caught.length ? `釣到 ${s.caught.length} 條，拿到 ${s.score} 分。噗通說晚餐有了。` : '一條都沒釣到。噗通說本來就是來發呆的。');
+      if (!s.time && s.mode !== 'reel') kit.end(s.score, '收竿了', s.caught.length ? `釣到 ${s.caught.length} 條，拿到 ${s.score} 分。晚餐有了。` : '一條都沒釣到。本來就是來發呆的。');
     },
     draw() {
       p.bg('#ffe0c4');
@@ -68,7 +67,7 @@ const create: CreateGame = async (kit) => {
       }
       p.box(-20, 330, 180, 26, 6, '#c98f60', 4);
       for (const x of [30, 120]) p.box(x, 352, 16, 140, 4, '#b57a42');
-      hero(74, 256, 0.92);
+      hero(92, 296, 1.75);
       const swing = s.mode === 'cast' ? -s.charge * 0.8 : 0;
       const tip = { x: 116 + Math.cos(-0.9 + swing) * 110, y: 290 + Math.sin(-0.9 + swing) * 110 };
       p.line([112, 296, tip.x, tip.y], O, 8);

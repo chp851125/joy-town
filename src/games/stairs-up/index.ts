@@ -1,5 +1,4 @@
-import { mochi } from '../../art/characters';
-import { cloud } from '../../art/props';
+import { cloud, person } from '../../art/props';
 import { effects, pen } from '../../game-kit/pen';
 import { sides } from '../../game-kit/sides';
 import type { CreateGame } from '../../game-kit/types';
@@ -10,7 +9,7 @@ const create: CreateGame = async (kit) => {
   const p = pen(kit.ctx);
   const fx = effects(p);
   const control = sides(kit);
-  const [body, sky] = await Promise.all([kit.sprite(mochi(), 52, 0.8), kit.sprite(cloud(0, 0, 1), 32, 2)]);
+  const [body, sky] = await Promise.all([kit.sprite(person('jump'), 40, 1), kit.sprite(cloud(0, 0, 1), 32, 2)]);
   let s = rules.create(Math.random);
   let over = 0;
   const hud = () => kit.hud(s.floor, `${s.floor} 樓`);
@@ -25,7 +24,7 @@ const create: CreateGame = async (kit) => {
     update(dt) {
       fx.update(dt);
       if (s.over) {
-        if ((over += dt) > 0.6) kit.end(s.floor, '掉下去了', `爬到 ${s.floor} 樓。${s.floor < 25 ? '電梯其實就在旁邊。' : s.floor < 80 ? '麻糬有點喘，但不承認。' : '這裡的雲嚐起來像棉花糖。'}`);
+        if ((over += dt) > 0.6) kit.end(s.floor, '掉下去了', `爬到 ${s.floor} 樓。${s.floor < 25 ? '電梯其實就在旁邊。' : s.floor < 80 ? '有點喘，但不承認。' : '這裡的雲嚐起來像棉花糖。'}`);
         return;
       }
       for (const e of rules.step(s, dt, control.get(), Math.random)) {
@@ -50,7 +49,7 @@ const create: CreateGame = async (kit) => {
       }
       const stretch = 1 + Math.max(-0.1, Math.min(0.14, s.vy / 4500));
       for (const x of s.x > 590 ? [s.x, s.x - 640] : s.x < 50 ? [s.x, s.x + 640] : [s.x]) body(x, at(s.y), 0.7, s.vx / 2600, 1 / stretch, stretch);
-      if (!s.floor) p.label('左右移動，麻糬會自己跳', 320, 220, 24);
+      if (!s.floor) p.label('左右移動，會自己跳', 320, 220, 24);
       fx.draw();
     },
     down: control.down,

@@ -1,4 +1,3 @@
-import { plopHead } from '../../art/characters';
 import { chick } from '../../art/props';
 import { O } from '../../art/draw';
 import { clamp, effects, pen, type Pen } from '../../game-kit/pen';
@@ -27,7 +26,7 @@ const toy = (p: Pen, kind: number) => {
 const create: CreateGame = async (kit) => {
   const p = pen(kit.ctx);
   const fx = effects(p);
-  const [bird, head] = await Promise.all([kit.sprite(chick(0, 0, 1.5), 26, 1), kit.sprite(plopHead(), 48, 1)]);
+  const bird = await kit.sprite(chick(0, 0, 1.5), 26, 1);
   let s = rules.create(Math.random);
   let aim = { x: 320, y: 220 };
   let over = 0;
@@ -75,8 +74,7 @@ const create: CreateGame = async (kit) => {
       kit.ctx.restore();
       for (let i = 0; i < 8; i++) p.poly([i * 80, 0, i * 80 + 80, 0, i * 80 + 70, 24, i * 80 + 10, 24], i % 2 ? '#fff' : '#ff6f61');
       p.box(-10, 366, 660, 130, 0, '#ff8a7a', 4);
-      head(76, 410, 0.9);
-      for (let i = 0; i < s.shots; i++) p.box(150 + (i % 8) * 16, 446 - Math.floor(i / 8) * 20, 11, 14, 4, '#e8c08a', 2);
+      for (let i = 0; i < s.shots; i++) p.box(40 + (i % 8) * 16, 446 - Math.floor(i / 8) * 20, 11, 14, 4, '#e8c08a', 2);
       /* 長槍跟著準心轉 */
       const x = 320 + (aim.x - 320) * 0.35;
       const angle = Math.atan2(aim.y - 480, aim.x - x) + Math.PI / 2;

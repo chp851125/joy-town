@@ -18,7 +18,7 @@ export default versusGame('#a5df94', ({ kit, p }) => {
     mine: () => s.turn === 1,
     reply: (i) => void rules.play(s, rules.think(s, i, Math.random)),
     result() {
-      if (s.line.length) return s.turn === -1 ? { score: Math.max(20, 200 - count * 2) + level * 100, title: '五子連線', text: '五顆麻糬手牽手，非常和諧。' } : { score: count, title: '被連成五顆了', text: '對面排得比較整齊。' };
+      if (s.line.length) return s.turn === -1 ? { score: Math.max(20, 200 - count * 2) + level * 100, title: '五子連線', text: '五顆棋子手牽手，非常和諧。' } : { score: count, title: '被連成五顆了', text: '對面排得比較整齊。' };
       return rules.isFull(s) ? { score: 50, title: '下滿了，平手', text: '棋盤說它撐不下了。' } : undefined;
     },
     hud: () => [count, s.turn === 1 ? '輪到你（白色），連成五顆就贏' : '電腦思考中'],
@@ -42,7 +42,6 @@ export default versusGame('#a5df94', ({ kit, p }) => {
         const [cx, cy] = spot(i);
         const hop = s.line.includes(i) ? Math.abs(Math.sin(clock * 6)) * 5 : 0;
         p.ball(cx, cy - hop, 15, x > 0 ? '#fffdf8' : '#6b5570');
-        if (x > 0) p.face(cx, cy - hop - 2, 0.55, 'flat');
         if (i === s.last) p.ball(cx, cy - hop - 20, 3.5, '#ff6f86', 0);
       });
     },

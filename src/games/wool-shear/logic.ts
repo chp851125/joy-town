@@ -1,6 +1,6 @@
 import type { Point } from '../../game-kit/wipe';
 
-/** 幫捲捲的親戚剃毛。一撮一撮的毛，剃刀碰到就掉。 */
+/** 幫綿羊剃毛。一撮一撮的毛，剃刀碰到就掉。 */
 export const guests = [{ name: '白綿羊', color: '#fffdf8', skin: '#ffd9c4' }, { name: '草莓綿羊', color: '#ffc4d6', skin: '#fff0e6' }, { name: '薄荷綿羊', color: '#bff0da', skin: '#ffe3cc' }, { name: '夜色綿羊', color: '#8a86c9', skin: '#e6d9f5' }];
 export interface Tuft { x: number; y: number; r: number; layer: number; off: boolean }
 export interface State { guest: number; tufts: Tuft[]; score: number; total: number }

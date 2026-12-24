@@ -1,11 +1,10 @@
 {
-  "title": "麻糬下樓梯",
-  "aliases": ["小朋友下樓梯", "NS-SHAFT", "下樓梯"],
-  "description": "樓梯一直往上跑，麻糬只好一直往下走。",
+  "title": "下樓梯",
+  "aliases": ["小朋友下樓梯", "麻糬下樓梯", "NS-SHAFT"],
+  "description": "樓梯一直往上跑，只好一直往下走。",
   "categories": ["classic", "reflex", "action"],
   "controls": ["滑鼠", "鍵盤", "觸控"],
   "length": "3 分鐘內",
-  "series": "mochi",
   "added": "2026-12-24",
   "howTo": ["左右移動，踩著平台往下掉，別被頂端的尖刺碰到。", "有的平台會彈、有的會滑、有的踩一下就塌，尖刺的會痛。", "分數就是地下幾樓。"]
 }

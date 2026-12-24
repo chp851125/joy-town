@@ -6,7 +6,7 @@ const [X, Y, C] = [96, 16, 56];
 const disc = (p: Pen, x: number, y: number, value: number) => {
   p.ball(x, y + 4, 21, value > 0 ? '#d94f66' : '#4f6db3');
   p.ball(x, y - 1, 21, value > 0 ? '#ff7f96' : '#7ea6ef');
-  p.face(x, y - 2, 0.8, 'flat');
+  p.ball(x, y - 1, 11, '#ffffff45', 0);
   if (Math.abs(value) === 2) p.poly([x - 11, y - 15, x - 13, y - 27, x - 5, y - 21, x, y - 29, x + 5, y - 21, x + 13, y - 27, x + 11, y - 15], '#ffd23f', 2.5);
 };
 export default versusGame('#c9efff', ({ kit, p, fx }) => {

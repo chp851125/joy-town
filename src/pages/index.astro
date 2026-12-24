@@ -10,7 +10,7 @@ import { mystery, series } from '../lib/series';
 /** 首頁主打的遊戲 */
 const FEATURED = 'takoyaki';
 /** 主打下面的四款，挑不同類型的 */
-const SIDE = ['mochi-stairs', 'match-three', 'pressure-washer', 'curly-ramen'];
+const SIDE = ['stairs-down', 'match-three', 'pressure-washer', 'curly-ramen'];
 
 const games = await allGames();
 const lead = games.find((x) => x.id === FEATURED)!;

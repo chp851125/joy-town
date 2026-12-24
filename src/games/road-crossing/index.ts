@@ -1,4 +1,4 @@
-import { curlyHead, mochiFlat } from '../../art/characters';
+import { chick } from '../../art/props';
 import { O } from '../../art/draw';
 import { directionOf, effects, pen, swiper, type Direction } from '../../game-kit/pen';
 import type { CreateGame } from '../../game-kit/types';
@@ -6,11 +6,11 @@ import * as rules from './logic';
 
 const { C } = rules;
 const paint = ['#ff7f96', '#ffd23f', '#6fc9f5', '#c9a0f5'];
-const texts = { car: ['被撞到了', '司機下車道歉，捲捲說毛很厚沒事。'], water: ['掉進水裡了', '濕掉的羊毛，重量是原本的三倍。'], late: ['被掃街車掃走了', '掃街車說這是它掃過最蓬的東西。'], '': ['', ''] };
+const texts = { car: ['被撞到了', '司機下車道歉，小雞說牠只是比較扁。'], water: ['掉進水裡了', '小雞這才想起自己不是小鴨。'], late: ['被掃街車掃走了', '掃街車說這是它掃過最黃的東西。'], '': ['', ''] };
 const create: CreateGame = async (kit) => {
   const p = pen(kit.ctx);
   const fx = effects(p);
-  const [hero, flat] = await Promise.all([kit.sprite(curlyHead(), 48, 0.7), kit.sprite(mochiFlat(), 52, 0.6)]);
+  const hero = await kit.sprite(chick(0, 0), 18, 1.5);
   let s = rules.create(Math.random);
   let jump = { x: 0, row: 0, t: 1 };
   let over = 0;
@@ -83,10 +83,10 @@ const create: CreateGame = async (kit) => {
           const t = jump.t;
           const x = jump.t < 1 ? jump.x + (s.x - jump.x) * t : s.x;
           const at = yOf(jump.t < 1 ? jump.row + (s.row - jump.row) * t : s.row);
-          if (s.over === 'car') flat(x, at, 0.5);
+          if (s.over === 'car') hero(x, at + 10, 1.3, 0, 1.4, 0.35);
           else if (s.over !== 'water') {
             p.oval(x, at + 18, 17, 5, '#00000020', 0);
-            hero(x, at - 6 - Math.sin(t * Math.PI) * 16, 0.6);
+            hero(x, at - Math.sin(t * Math.PI) * 16, 1.3);
           }
         }
       }

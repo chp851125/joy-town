@@ -1,11 +1,10 @@
 {
-  "title": "麻糬桌球",
-  "aliases": ["乒乓球", "桌球"],
-  "description": "對面是噗通，先拿七分的贏。",
+  "title": "桌球",
+  "aliases": ["乒乓球", "麻糬桌球"],
+  "description": "對面是電腦，先拿七分的贏。",
   "categories": ["sports", "reflex"],
   "controls": ["滑鼠", "鍵盤", "觸控"],
   "length": "3 分鐘內",
-  "series": "mochi",
   "added": "2026-12-24",
   "howTo": ["移動球拍去接球，越靠邊打回去的角度越斜。", "跟電腦比賽，先拿 7 分獲勝。"]
 }

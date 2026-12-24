@@ -1,4 +1,4 @@
-import { curlyHead, mochi, plopHead } from '../art/characters';
+import { guests } from '../art/guests';
 import { O } from '../art/draw';
 import { isRed, rankName, type Card } from './cards';
 import type { Pen } from './pen';
@@ -37,14 +37,14 @@ export const suitMark = (p: Pen, suit: number, x: number, y: number, s: number) 
   }
 };
 
-/** J、Q、K 是麻糬、捲捲、噗通 */
+/** J、Q、K 是貓、兔子、熊 */
 export const cardPainter = async (kit: Kit, p: Pen, w = 62, h = 86) => {
-  const heads = await Promise.all([kit.sprite(mochi(false), 48, 0.8), kit.sprite(curlyHead(), 48, 0.8), kit.sprite(plopHead(false), 48, 0.8)]);
+  const heads = await Promise.all(guests.slice(0, 3).map((x) => kit.sprite(x, 54, 0.8)));
   const back = (x: number, y: number) => {
     p.box(x, y, w, h, 8, '#fff');
     p.box(x + 5, y + 5, w - 10, h - 10, 5, '#ff9fb8', 0);
     p.ball(x + w / 2, y + h / 2, w * 0.2, '#fff', 0);
-    p.face(x + w / 2, y + h / 2 - 2, w / 90, 'flat');
+    p.star(x + w / 2, y + h / 2, w * 0.13, '#ffd23f', 2);
   };
   return {
     w,

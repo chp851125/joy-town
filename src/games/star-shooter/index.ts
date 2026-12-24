@@ -1,4 +1,3 @@
-import { plopHead } from '../../art/characters';
 import { O } from '../../art/draw';
 import { clamp, effects, pen } from '../../game-kit/pen';
 import type { CreateGame } from '../../game-kit/types';
@@ -8,7 +7,6 @@ const colors: Record<rules.Kind, string> = { puff: '#c9a0f5', dart: '#ffa95c', s
 const create: CreateGame = async (kit) => {
   const p = pen(kit.ctx);
   const fx = effects(p);
-  const hero = await kit.sprite(plopHead(), 48, 0.7);
   let s = rules.create(Math.random);
   let target = { x: 320, y: 400 };
   let clock = 0;
@@ -27,7 +25,7 @@ const create: CreateGame = async (kit) => {
       clock += dt;
       fx.update(dt);
       if (s.hearts <= 0) {
-        if ((over += dt) > 0.9) kit.end(s.score, '噗通睡著了', `撐到第 ${s.wave} 波，趕走 ${s.downed} 隻瞌睡蟲。明天還要早起開澡堂。`);
+        if ((over += dt) > 0.9) kit.end(s.score, '火箭睡著了', `撐到第 ${s.wave} 波，趕走 ${s.downed} 隻瞌睡蟲。今晚就到這裡。`);
         return;
       }
       const [dx, dy] = [Number(kit.held.has('ArrowRight')) - Number(kit.held.has('ArrowLeft')), Number(kit.held.has('ArrowDown')) - Number(kit.held.has('ArrowUp'))];
@@ -63,10 +61,11 @@ const create: CreateGame = async (kit) => {
       }
       for (const b of s.bullets) p.ball(b.x, b.y, 7, '#ff8fab', 2.5);
       if (!s.safe || Math.floor(clock * 12) % 2) {
-        hero(s.x, s.y - 12, 0.62);
-        p.box(s.x - 23, s.y + 2, 46, 24, 8, '#e0a468');
-        p.line([s.x - 22, s.y + 14, s.x + 22, s.y + 14], '#b57a42', 3);
-        p.oval(s.x, s.y + 33 + Math.sin(clock * 30) * 3, 9, 7, '#ffb35c', 0);
+        p.oval(s.x, s.y + 30 + Math.sin(clock * 30) * 3, 8, 11, '#ffb35c', 0);
+        p.poly([s.x - 13, s.y + 6, s.x - 28, s.y + 24, s.x - 11, s.y + 20], '#ff7f96');
+        p.poly([s.x + 13, s.y + 6, s.x + 28, s.y + 24, s.x + 11, s.y + 20], '#ff7f96');
+        p.oval(s.x, s.y - 2, 15, 27, '#fffdf8');
+        p.ball(s.x, s.y - 8, 7, '#6fc9f5');
       }
       fx.draw();
     },

@@ -1,23 +1,20 @@
-import { curlyHead, mochi, plopHead } from '../../art/characters';
-import { O, c, ci, el, k, ln, sh } from '../../art/draw';
-import { chick, lamp, tako } from '../../art/props';
+import { O, c, ci, el, k, ln } from '../../art/draw';
+import { tako } from '../../art/props';
 import type { CreateGame } from '../../game-kit/types';
 import * as rules from './logic';
 
 const holeAt = (i: number) => ({ x: 110 + (i % 4) * 140, y: 292 + Math.floor(i / 4) * 116 });
-const seatAt = (i: number) => 240 + i * 150;
+const seatAt = (i: number) => 120 + i * 200;
 const COUNTER = 206;
 interface Note { x: number; y: number; text: string; age: number }
 
-const band = sh('M-24-24Q0-36 24-24L20-18Q0-26-20-18Z', '#fff') + c(0, -26, 4, '#ff6f61');
 const pale = '#fff0bd';
 const golden = '#f3c67a';
 
 const create: CreateGame = async (kit) => {
   const { ctx } = kit;
   const S = 2.7;
-  const [cook, batter, raw, cooking, turned, done, burnt, coin, light, ...guests] = await Promise.all([
-    kit.sprite(plopHead(false) + band, 46, 1.5),
+  const [batter, raw, cooking, turned, done, burnt, coin] = await Promise.all([
     kit.sprite(ci(0, 0, 15, pale), 20, S),
     kit.sprite(ci(0, 0, 15, pale) + c(0, 0, 5, '#ff8fa3', k), 20, S),
     kit.sprite(ci(0, 0, 15, golden) + el(0, 0, 11, 10, pale) + c(0, 0, 5, '#ff8fa3', k), 20, S),
@@ -25,10 +22,6 @@ const create: CreateGame = async (kit) => {
     kit.sprite(tako(0, 0, 1, true), 20, S),
     kit.sprite(ci(0, 0, 15, '#4d3b42') + ln('M-8-1l5 5M-3-1l-5 5M3-1l5 5M8-1l-5 5M-3 9H3', '#cbb9bf', 2), 20, S),
     kit.sprite(tako(0, 0), 20, 0.8),
-    kit.sprite(lamp(0, 0), 18, 1.6),
-    kit.sprite(mochi(false), 46, 1.4),
-    kit.sprite(curlyHead(), 46, 1.4),
-    kit.sprite(chick(0, 0, 2), 46, 1.4),
   ]);
   let s = rules.create();
   let clock = 0;
@@ -111,12 +104,17 @@ const create: CreateGame = async (kit) => {
   const drawCustomer = (x: number, customer: rules.Customer) => {
     const left = Math.max(0, customer.patience / customer.maxPatience);
     const shake = left < 0.3 ? Math.sin(clock * 40) * 2 : 0;
-    guests[customer.who]!(x + shake, 164 + Math.sin(clock * 3 + customer.id) * 2, 1.35);
-    box(x - 48, 48, 96, 54, 14, '#fff');
-    coin(x - 20, 68, 0.75);
-    text(`×${customer.order - customer.got}`, x + 18, 77, 24);
-    box(x - 38, 87, 76, 7, 3.5, '#e4dce0', false);
-    if (left > 0.05) box(x - 38, 87, 76 * left, 7, 3.5, left < 0.3 ? '#ff5d73' : '#6cc46a', false);
+    /* 夾在橫桿上的點單 */
+    box(x - 78 + shake, 52, 156, 128, 8, '#fffdf8');
+    box(x - 14 + shake, 40, 28, 24, 6, '#ffd23f');
+    for (let i = 0; i < customer.order; i++) {
+      ctx.globalAlpha = i < customer.got ? 1 : 0.3;
+      coin(x + shake + (i - (customer.order - 1) / 2) * 27, 98, 0.8);
+    }
+    ctx.globalAlpha = 1;
+    text(`還要 ${customer.order - customer.got} 顆`, x + shake, 144, 22);
+    box(x - 62 + shake, 158, 124, 9, 4.5, '#e4dce0', false);
+    if (left > 0.05) box(x - 62 + shake, 158, 124 * left, 9, 4.5, left < 0.3 ? '#ff5d73' : '#6cc46a', false);
   };
 
   return {
@@ -147,9 +145,8 @@ const create: CreateGame = async (kit) => {
     draw() {
       ctx.fillStyle = '#4b4a8f';
       ctx.fillRect(0, 0, 640, 480);
-      for (const x of [165, 315, 465, 615]) light(x, 66, 1.4);
+      box(-10, 42, 660, 10, 5, '#e0a468');
       s.customers.forEach((customer, i) => drawCustomer(seatAt(i), customer));
-      cook(78, 156, 1.5);
       for (let i = 0; i < 10; i++) {
         ctx.beginPath();
         ctx.roundRect(i * 64, -10, 64, 44, [0, 0, 30, 30]);

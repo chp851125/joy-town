@@ -1,5 +1,5 @@
-import { plop } from '../../art/characters';
-import { cloud, fish } from '../../art/props';
+import { mochi } from '../../art/characters';
+import { apple, cloud } from '../../art/props';
 import { O } from '../../art/draw';
 import { effects, pen } from '../../game-kit/pen';
 import type { CreateGame } from '../../game-kit/types';
@@ -8,11 +8,11 @@ import * as rules from './logic';
 const create: CreateGame = async (kit) => {
   const p = pen(kit.ctx);
   const fx = effects(p);
-  const [hero, puff, food] = await Promise.all([kit.sprite(plop(), 90, 0.6), kit.sprite(cloud(0, 0, 1), 32, 2), kit.sprite(fish(0, 0, 1, '#ff7a4d'), 30, 1.3)]);
+  const [hero, puff, food] = await Promise.all([kit.sprite(mochi(), 52, 0.9), kit.sprite(cloud(0, 0, 1), 32, 2), kit.sprite(apple(0, 0), 18, 1.7)]);
   let s = rules.create();
   let hold = false;
   let over = 0;
-  const hud = () => kit.hud(rules.score(s), s.mode === 'angle' ? '點一下決定角度' : s.mode === 'power' ? '再點一下決定力道' : `飛了 ${rules.meters(s)} 公尺，吃了 ${s.fish} 條魚`);
+  const hud = () => kit.hud(rules.score(s), s.mode === 'angle' ? '點一下決定角度' : s.mode === 'power' ? '再點一下決定力道' : `飛了 ${rules.meters(s)} 公尺，吃了 ${s.fish} 顆蘋果`);
   const press = () => {
     if (rules.press(s)) kit.sound(s.mode === 'fly' ? 'great' : 'tap');
     hud();
@@ -30,10 +30,10 @@ const create: CreateGame = async (kit) => {
       for (const e of rules.step(s, dt, hold || kit.held.has('Space'), Math.random)) {
         kit.sound(e === 'fish' ? 'good' : e === 'land' ? 'tap' : 'jump');
         if (e === 'kite') fx.say(220, 180, '順風！');
-        if (e === 'spring') fx.say(220, 300, '噗通！');
+        if (e === 'spring') fx.say(220, 300, '彈起來！');
       }
       hud();
-      if (s.mode === 'over' && (over += dt) > 1) kit.end(rules.score(s), '降落了', `飛了 ${rules.meters(s)} 公尺，吃了 ${s.fish} 條魚。${rules.meters(s) > 250 ? '企鵝不會飛，這只是滑倒得比較遠。' : '噗通拍拍屁股，假裝目的地就是這裡。'}`);
+      if (s.mode === 'over' && (over += dt) > 1) kit.end(rules.score(s), '降落了', `飛了 ${rules.meters(s)} 公尺，吃了 ${s.fish} 顆蘋果。${rules.meters(s) > 250 ? '麻糬不會飛，這只是掉得比較慢。' : '麻糬拍拍披風，假裝目的地就是這裡。'}`);
     },
     draw() {
       const up = Math.max(0, s.y - 230);
@@ -51,7 +51,7 @@ const create: CreateGame = async (kit) => {
       for (const t of s.things) {
         const [x, y] = [t.x - cx, gy - 34 - t.y];
         if (t.used && t.kind !== 'spring') continue;
-        if (t.kind === 'fish') food(x, y, 1.2);
+        if (t.kind === 'fish') food(x, y, 1.6);
         if (t.kind === 'cloud') {
           p.oval(x, y, 38, 20, '#fff');
           p.face(x, y - 3, 1, 'smile');
@@ -66,7 +66,10 @@ const create: CreateGame = async (kit) => {
         }
       }
       const [hx, hy] = [s.x - cx, gy - 34 - s.y];
-      hero(hx, hy - 6, 0.52, s.mode === 'fly' ? Math.PI / 2 - Math.atan2(s.vy, s.vx) * 0.5 - s.tilt * 0.4 : 0);
+      p.at(hx, hy - 6, () => {
+        p.poly([-10, 2, 10, 2, 26, 44, 9, 38, 0, 46, -9, 38, -26, 44], '#ff6f86');
+        hero(0, 0, 0.7);
+      }, 1, s.mode === 'fly' ? Math.PI / 2 - Math.atan2(s.vy, s.vx) * 0.5 - s.tilt * 0.4 : 0);
       if (s.mode === 'angle' || s.mode === 'power') {
         p.line([hx, hy, hx + Math.cos(s.angle) * 90, hy - Math.sin(s.angle) * 90], '#ff6f61', 7);
         p.box(230, 440, 300, 24, 12, '#fff');

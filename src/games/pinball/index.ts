@@ -65,7 +65,7 @@ const create: CreateGame = async (kit) => {
       trail = [s.x, s.y, ...trail].slice(0, 16);
       fx.update(dt);
       hud();
-      if (s.mode === 'over' && (over += dt) > 0.8) kit.end(s.score, '球都掉光了', `拿到 ${s.score} 分。麻糬滾完全程，臉不紅。`);
+      if (s.mode === 'over' && (over += dt) > 0.8) kit.end(s.score, '球都掉光了', `拿到 ${s.score} 分。彈珠滾完全程，有點暈。`);
     },
     draw() {
       p.bg('#6f63b8');

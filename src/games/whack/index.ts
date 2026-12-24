@@ -1,4 +1,4 @@
-import { mochi } from '../../art/characters';
+import { guests } from '../../art/guests';
 import { O } from '../../art/draw';
 import { effects, pen } from '../../game-kit/pen';
 import type { CreateGame } from '../../game-kit/types';
@@ -8,7 +8,7 @@ const spot = (i: number) => ({ x: 130 + (i % 3) * 190, y: 160 + Math.floor(i / 3
 const create: CreateGame = async (kit) => {
   const p = pen(kit.ctx);
   const fx = effects(p);
-  const friend = await kit.sprite(mochi(false), 48, 1.2);
+  const friend = await kit.sprite(guests[1]!, 56, 1.1);
   let s = rules.create();
   let hammer = { x: 320, y: 240, t: 0 };
   const hud = () => kit.hud(s.score, `剩 ${Math.ceil(s.time)} 秒，連擊 ${s.combo}`);
@@ -32,8 +32,8 @@ const create: CreateGame = async (kit) => {
     hammer = { x, y: y - 30, t: 0.18 };
     const r = rules.whack(s, i);
     if (!r) return kit.sound('tap');
-    kit.sound(r.kind === 'mochi' ? 'bad' : r.kind === 'gold' ? 'great' : 'good');
-    fx.say(x, y - 70, r.kind === 'mochi' ? '是麻糬！-30' : r.points ? `+${r.points}` : '帽子掉了');
+    kit.sound(r.kind === 'rabbit' ? 'bad' : r.kind === 'gold' ? 'great' : 'good');
+    fx.say(x, y - 70, r.kind === 'rabbit' ? '是兔子！-30' : r.points ? `+${r.points}` : '帽子掉了');
     fx.pop(x, y - 40, '#ffd23f');
     hud();
   };
@@ -62,7 +62,7 @@ const create: CreateGame = async (kit) => {
         kit.ctx.ellipse(x, y + 14, 64, 20, 0, 0, Math.PI);
         kit.ctx.clip();
         const up = rules.height(h);
-        if (h.kind) p.at(x, y + 66 - up * 78, () => (h.kind === 'mochi' ? friend(0, 0, 1.1) : mole(h.kind!, h.hits, h.bonk > 0)));
+        if (h.kind) p.at(x, y + 66 - up * 78, () => (h.kind === 'rabbit' ? friend(0, 6, 0.95) : mole(h.kind!, h.hits, h.bonk > 0)));
         kit.ctx.restore();
         p.arc(x, y - 10, 72, 0.6, Math.PI - 0.6, '#8fcf7e', 9);
         p.text(i + 1, x + 78, y + 16, 15, '#6fae5f');

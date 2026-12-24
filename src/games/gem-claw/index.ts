@@ -1,4 +1,3 @@
-import { plopHead } from '../../art/characters';
 import { O } from '../../art/draw';
 import { effects, pen, type Pen } from '../../game-kit/pen';
 import type { CreateGame } from '../../game-kit/types';
@@ -16,7 +15,6 @@ const things: Record<rules.Kind, (p: Pen) => void> = {
 const create: CreateGame = async (kit) => {
   const p = pen(kit.ctx);
   const fx = effects(p);
-  const hero = await kit.sprite(plopHead(), 48, 1);
   let s = rules.create(Math.random);
   let wait = 0;
   let clock = 0;
@@ -44,7 +42,7 @@ const create: CreateGame = async (kit) => {
       if (!wait) kit.sound(s.phase === 'clear' ? 'great' : 'bad');
       if ((wait += dt) < 1.5) return;
       wait = 0;
-      if (s.phase === 'over') kit.end(s.money, '沒撈到目標', `到第 ${s.level} 關，總共撈了 ${s.money} 元。噗通決定親自跳下去找。`);
+      if (s.phase === 'over') kit.end(s.money, '沒撈到目標', `到第 ${s.level} 關，總共撈了 ${s.money} 元。剩下的留給明天的水位。`);
       else s = rules.create(Math.random, s.level + 1, s.money);
     },
     draw() {
@@ -58,7 +56,9 @@ const create: CreateGame = async (kit) => {
       }
       p.poly([0, 480, 0, 462, 110, 452, 260, 464, 420, 454, 640, 466, 640, 480], '#f3d79a', 3);
       p.box(214, 88, 212, 18, 8, '#e0a468');
-      hero(320, 46, 0.86);
+      p.box(282, 34, 76, 56, 14, '#ff8f7a', 4);
+      p.box(294, 46, 52, 20, 7, '#dff3ff');
+      for (const x of [292, 348]) p.ball(x, 88, 9, '#8a6f86');
       for (const t of s.things) p.at(t.x, t.y, () => {
         if (t.kind === 'duck' && t.vx < 0) kit.ctx.scale(-1, 1);
         things[t.kind](p);

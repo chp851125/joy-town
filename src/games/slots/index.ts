@@ -1,5 +1,4 @@
-import { mochi } from '../../art/characters';
-import { apple, chick, fish, tako } from '../../art/props';
+import { apple, chick, fish, star, tako } from '../../art/props';
 import { effects, inside, pen, type Button } from '../../game-kit/pen';
 import type { CreateGame } from '../../game-kit/types';
 import * as rules from './logic';
@@ -7,7 +6,7 @@ import * as rules from './logic';
 const create: CreateGame = async (kit) => {
   const p = pen(kit.ctx);
   const fx = effects(p);
-  const art = await Promise.all([tako(0, 0, 2, true), apple(0, 0, 2.6), chick(0, 0, 2.2), fish(0, 0, 1.7, '#ff7a4d'), mochi(false)].map((x) => kit.sprite(x, 50, 1)));
+  const art = await Promise.all([tako(0, 0, 2, true), apple(0, 0, 2.6), chick(0, 0, 2.2), fish(0, 0, 1.7, '#ff7a4d'), star(0, 0, 4.6, '#ffd23f')].map((x) => kit.sprite(x, 50, 1)));
   let s = rules.create(Math.random);
   let wait = 0;
   const X = [150, 320, 490];
@@ -61,7 +60,7 @@ const create: CreateGame = async (kit) => {
       p.box(66, TOP + CELL - 1, 508, CELL + 2, 12, '#ffd23f30', 4);
       p.button(go, true, s.phase !== 'idle' || rules.isOver(s));
       p.text('三個一樣：章魚燒 5 倍', 110, 440, 14);
-      p.text('麻糬 30 倍', 540, 440, 14);
+      p.text('星星 30 倍', 540, 440, 14);
       fx.draw();
     },
     down(at) {

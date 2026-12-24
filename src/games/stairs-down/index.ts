@@ -1,4 +1,4 @@
-import { mochi, mochiFlat } from '../../art/characters';
+import { person } from '../../art/props';
 import { O } from '../../art/draw';
 import { effects, pen } from '../../game-kit/pen';
 import { sides } from '../../game-kit/sides';
@@ -10,7 +10,7 @@ const create: CreateGame = async (kit) => {
   const p = pen(kit.ctx);
   const fx = effects(p);
   const control = sides(kit);
-  const [body, flat] = await Promise.all([kit.sprite(mochi(), 52, 0.8), kit.sprite(mochiFlat(), 52, 0.8)]);
+  const [body, flat] = await Promise.all([kit.sprite(person(), 40, 1), kit.sprite(person('jump'), 40, 1)]);
   let s = rules.create(Math.random);
   let clock = 0;
   let squash = 0;
@@ -31,7 +31,7 @@ const create: CreateGame = async (kit) => {
       hurt = Math.max(0, hurt - dt);
       fx.update(dt);
       if (s.over) {
-        if ((over += dt) > 0.7) kit.end(s.floor, s.over === 'fell' ? '踩空了' : '麻糬扁了', `走到地下 ${s.floor} 樓。${s.floor < 20 ? '麻糬覺得一樓其實也不錯。' : s.floor < 60 ? '這裡已經沒有手機訊號了。' : '再往下可能會挖到恐龍。'}`);
+        if ((over += dt) > 0.7) kit.end(s.floor, s.over === 'fell' ? '踩空了' : '體力用完了', `走到地下 ${s.floor} 樓。${s.floor < 20 ? '一樓其實也不錯。' : s.floor < 60 ? '這裡已經沒有手機訊號了。' : '再往下可能會挖到恐龍。'}`);
         return;
       }
       for (const e of rules.step(s, dt, control.get(), Math.random)) {
@@ -65,7 +65,7 @@ const create: CreateGame = async (kit) => {
         if (q.kind === 'spring') p.line([q.x + 12, q.y + 8, q.x + q.w - 12, q.y + 8], '#ff9a4a', 4);
       }
       for (let x = 0; x < 640; x += 24) p.poly([x, 0, x + 24, 0, x + 12, rules.TOP], '#e9e6ff', 2.5);
-      if (s.over) flat(s.x, Math.min(440, s.y), 0.7);
+      if (s.over) flat(s.x, Math.min(440, s.y), 0.75, Math.PI / 2);
       else if (!s.safe || Math.floor(clock * 16) % 2) body(s.x, s.y - 1 + squash * 3, 0.7, 0, 1 + squash * 0.12, 1 - squash * 0.14);
       p.box(16, 440, 188, 26, 13, '#fffdf8');
       p.box(20, 444, 18 * Math.max(0, s.life), 18, 9, hurt ? '#fff' : s.life > 4 ? '#7ddc9a' : '#ff6f86', 0);

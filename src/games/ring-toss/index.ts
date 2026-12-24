@@ -1,4 +1,3 @@
-import { plop } from '../../art/characters';
 import { O } from '../../art/draw';
 import { clamp, effects, pen } from '../../game-kit/pen';
 import type { CreateGame } from '../../game-kit/types';
@@ -11,7 +10,6 @@ const spot = (x: number, z: number) => {
 const create: CreateGame = async (kit) => {
   const p = pen(kit.ctx);
   const fx = effects(p);
-  const hero = await kit.sprite(plop(), 90, 0.9);
   let s = rules.create();
   let aim = 0;
   let over = 0;
@@ -47,7 +45,7 @@ const create: CreateGame = async (kit) => {
         kit.sound(r.peg.points > 20 ? 'great' : 'good');
       } else if (r.missed) kit.sound('bad');
       hud();
-      if (rules.isOver(s) && (over += dt) > 0.9) kit.end(s.score, '圈圈丟完了', `拿到 ${s.score} 分。${s.score > 200 ? '噗通建議你去套獎品。' : '草地上多了幾個漂亮的圈圈。'}`);
+      if (rules.isOver(s) && (over += dt) > 0.9) kit.end(s.score, '圈圈丟完了', `拿到 ${s.score} 分。${s.score > 200 ? '攤位老闆請你留一點給別人。' : '草地上多了幾個漂亮的圈圈。'}`);
     },
     draw() {
       p.bg('#ffd3e2');
@@ -62,7 +60,6 @@ const create: CreateGame = async (kit) => {
         p.text(peg.points, q.x, q.y - 83 * q.s, 17 * q.s);
         for (let i = 0; i < Math.min(5, peg.count); i++) ring(q.x, q.y - (6 + i * 9) * q.s, q.s * 0.8);
       }
-      hero(80, 394, 0.8);
       const from = { x: 320 + aim * 150, y: 420 };
       if (s.ring) {
         const q = spot(s.ring.x, s.ring.z);

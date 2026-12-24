@@ -1,4 +1,3 @@
-import { mochi, plopHead } from '../../art/characters';
 import { O } from '../../art/draw';
 import { clamp, effects, pen } from '../../game-kit/pen';
 import type { CreateGame } from '../../game-kit/types';
@@ -12,11 +11,10 @@ const spot = (x: number, z: number) => {
 const create: CreateGame = async (kit) => {
   const p = pen(kit.ctx);
   const fx = effects(p);
-  const [me, foe] = await Promise.all([kit.sprite(mochi(false), 48, 1.2), kit.sprite(plopHead(), 48, 1)]);
   let s = rules.create();
   let goal = 0;
   let over = 0;
-  const hud = () => kit.hud(rules.finalScore(s), `你 ${s.score[0]}：${s.score[1]} 噗通，先拿 ${rules.WIN} 分`);
+  const hud = () => kit.hud(rules.finalScore(s), `你 ${s.score[0]}：${s.score[1]} 電腦，先拿 ${rules.WIN} 分`);
   const racket = (x: number, y: number, size: number, color: string, swing: number, side: number) =>
     p.at(x, y, () => {
       p.box(-6, 20, 12, 30, 5, '#e0a468');
@@ -33,7 +31,7 @@ const create: CreateGame = async (kit) => {
       fx.update(dt);
       if (rules.isOver(s)) {
         const won = s.score[0] >= rules.WIN;
-        if ((over += dt) > 1) kit.end(rules.finalScore(s), won ? '你贏了' : '噗通贏了', `${s.score[0]} 比 ${s.score[1]}，總共打回去 ${s.total} 球。${won ? '麻糬的表情一如往常。' : '噗通說是毛巾幫了大忙。'}`);
+        if ((over += dt) > 1) kit.end(rules.finalScore(s), won ? '你贏了' : '電腦贏了', `${s.score[0]} 比 ${s.score[1]}，總共打回去 ${s.total} 球。${won ? '對面說下次要換球拍。' : '對面的球拍看起來很得意。'}`);
         return;
       }
       if (kit.held.has('ArrowLeft')) goal = clamp(goal - dt * 2.4, -1, 1);
@@ -50,7 +48,6 @@ const create: CreateGame = async (kit) => {
       p.bg('#ffd9a0');
       p.box(-10, 60, 660, 96, 0, '#f7c27f', 0);
       const f = spot(s.foe, 1.06);
-      foe(f.x + 34, f.y - 42, 0.95);
       racket(f.x, f.y - 20, 0.6, '#5aa9f0', s.swing[1], 1);
       const corner = [spot(-1.05, 1), spot(1.05, 1), spot(1.05, 0), spot(-1.05, 0)];
       p.poly(corner.flatMap((c) => [c.x, c.y]), '#4fb99f', 4);
@@ -73,9 +70,8 @@ const create: CreateGame = async (kit) => {
         ball();
       }
       const m = spot(s.me, 0);
-      me(m.x + 66, 446, 1.15);
       racket(m.x, 420, 1.1, '#ff6f61', s.swing[0], -1);
-      if (s.wait > 0 && !rules.isOver(s)) p.label(s.server === 1 ? '你發球' : '噗通發球', 320, 40, 26);
+      if (s.wait > 0 && !rules.isOver(s)) p.label(s.server === 1 ? '你發球' : '電腦發球', 320, 40, 26);
       p.text('用球拍邊緣打，球會更斜更快', 320, 470, 15, O);
       fx.draw();
     },

@@ -1,4 +1,3 @@
-import { mochi } from '../../art/characters';
 import { candy, effects, inside, pen } from '../../game-kit/pen';
 import type { CreateGame } from '../../game-kit/types';
 import * as rules from './logic';
@@ -6,7 +5,6 @@ import * as rules from './logic';
 const create: CreateGame = async (kit) => {
   const p = pen(kit.ctx);
   const fx = effects(p);
-  const hero = await kit.sprite(mochi(false), 48, 1);
   let s = rules.create(Math.random);
   let angle = -Math.PI / 2;
   let fly: { path: number[]; cell: number; far: number; total: number } | undefined;
@@ -49,7 +47,7 @@ const create: CreateGame = async (kit) => {
     update(dt) {
       fx.update(dt);
       if (over) {
-        if ((over += dt) > 1) kit.end(s.score, '泡泡滿出來了', `打到第 ${s.level} 關。麻糬被泡泡包圍，看起來還挺享受。`);
+        if ((over += dt) > 1) kit.end(s.score, '泡泡滿出來了', `打到第 ${s.level} 關。再多一顆都放不下了。`);
         return;
       }
       if (kit.held.has('ArrowLeft')) angle = Math.max(-Math.PI + 0.18, angle - dt * 1.5);
@@ -84,7 +82,6 @@ const create: CreateGame = async (kit) => {
         for (let i = 2; i < path.length; i += 2) total += Math.hypot(path[i]! - path[i - 2]!, path[i + 1]! - path[i - 1]!);
         for (let far = 34; far < total; far += 20) p.ball(...along(path, far), 3, '#ffffffd0', 0);
       }
-      hero(ox - 74, oy + 6, 0.8);
       p.ball(ox, oy, rules.R + 7, '#fff');
       fly ? bubble(s.now, ...along(fly.path, fly.far)) : bubble(s.now, ox, oy);
       bubble(s.next, ox + 70, oy + 10, 13);
