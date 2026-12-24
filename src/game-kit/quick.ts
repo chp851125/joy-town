@@ -1,5 +1,5 @@
 import type { Random } from './random';
-import { clamp, effects, pen, type Pen } from './pen';
+import { clamp, effects, inside, pen, type Pen, type Rect } from './pen';
 import type { CreateGame, Sound, Sprite } from './types';
 
 /**
@@ -114,3 +114,10 @@ export const quick = <S extends Basic, K extends string = never>(rules: Rules<S>
     },
   };
 };
+
+/** 一排等寬的按鈕，點到第幾個用 hitAt 查（沒點到是 -1） */
+export const row = (count: number, y: number, h: number, left = 20, right = 620, gap = 10): Rect[] => {
+  const w = (right - left - gap * (count - 1)) / count;
+  return Array.from({ length: count }, (_, i) => ({ x: left + i * (w + gap), y, w, h }));
+};
+export const hitAt = (list: Rect[], at?: Spot, pad = 4) => (at ? list.findIndex((b) => inside(b, at, pad)) : -1);
