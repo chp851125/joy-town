@@ -111,4 +111,22 @@ export const moreThumbs: Record<string, string> = {
   /* 捲捲玫瑰農場 */
   'curly-roses':
     bg('#c9ecd0') + r(0, 76, 160, 44, '#b3de9b') + [['#ff5d73', 28, 44], ['#ffcf3f', 68, 34], ['#fffaf6', 108, 46]].map(([f, x, y]) => el(x as number, 104, 21, 8, '#8a5a42', k) + ln(`M${x} 102V${y}`, '#4f9e55', 5) + el((x as number) - 8, 80, 8, 4, '#6cc46a', k) + el((x as number) + 8, 72, 8, 4, '#6cc46a', k) + at(x as number, y as number, 1.15, n(5, (i) => ci(Math.cos(i * 1.257 - 1.57) * 8, Math.sin(i * 1.257 - 1.57) * 8, 8, f as string)) + c(0, 0, 8.5, f as string) + ln('M-5 2A5 5 0 1 1 3 4', '#00000040', 2.2))).join('') + at(138, 82, 0.6, curlyHead()),
+  /* 數織 */
+  nonogram:
+    bg('#cfe8f5') + bx(48, 26, 90, 90, 4, '#fff') + n(25, (i) => { const [x, y] = [i % 5, Math.floor(i / 5)]; const on = ['.#.#.', '#####', '#####', '.###.', '..#..'][y]![x] === '#'; return r(49.5 + x * 17.6, 27.5 + y * 17.6, 16.4, 16.4, on ? '#ff7f96' : '#f1edf4'); }) + ['2', '4', '4', '4', '2'].map((x, i) => t(58 + i * 17.6, 20, x, O, 14)).join('') + ['1 1', '5', '5', '3', '1'].map((x, i) => t(26, 41 + i * 17.6, x, O, 14)).join(''),
+  /* 藥水分類 */
+  'potion-sort':
+    bg('#5a4f86') + bx(6, 104, 148, 10, 4, '#b57a42') + [[['#ff6f86', '#ff6f86', '#ff6f86'], 34, 46, 0], [['#5cb8f2', '#ffd23f'], 74, 46, 0], [['#ffd23f', '#5cb8f2', '#ffd23f'], 118, 34, -38]].map(([list, x, y, a]) => at(x as number, y as number, 1, r(-12, -8, 24, 66, '#ffffff40', 'rx="11"') + (list as string[]).map((f, i) => r(-11, 38 - i * 15, 22, i ? 15.5 : 18, f, i ? '' : 'rx="9"')).join('') + `<rect x="-12" y="-8" width="24" height="66" rx="11" fill="none" ${k}/>` + bx(-15, -12, 30, 8, 4, '#e6e0f2'), a as number)).join('') + ln('M92 30Q78 26 75 40V58', '#ffd23f', 6) + star(34, 22, 1.1, '#ffd23f'),
+  /* 塞車上公車 */
+  'bus-jam':
+    bg('#cfe3ee') + r(0, 0, 160, 62, '#8d88a3') + bx(28, 10, 108, 44, 9, '#ffb35c') + [38, 64, 90].map((x) => bx(x, 17, 21, 18, 4, '#e9f6fd')).join('') + bx(117, 17, 13, 30, 3, '#e9f6fd') + at(48, 27, 0.3, guests[0]!) + at(74, 27, 0.3, guests[0]!) + ci(52, 55, 8, '#4a4358') + ci(112, 55, 8, '#4a4358') + bx(12, 72, 136, 60, 10, '#f7e6c8') + [0, 3, 4, 1].map((g, i) => at(32 + i * 32, 98, 0.56, guests[g]!)).join('') + ln('M32 78V68M26 73l6-6l6 6', '#ff5d73', 4),
+  /* 大老二 */
+  'big-two':
+    bg('#7fbf9a') + el(80, 60, 74, 48, '#93cfab', k) + [['3', '#5b3a48', '♣'], ['A', '#e8506a', '♥'], ['2', '#5b3a48', '♠']].map(([x, f, u], i) => at(42 + i * 38, 64 - (i === 2 ? 8 : 0), i === 2 ? 1.2 : 1, bx(-19, -28, 38, 56, 5, '#fffdf8') + t(0, 2, x!, f!, 26) + t(0, 23, u!, f!, 20), (i - 1) * 12)).join('') + star(146, 22, 1.4, '#ffd23f'),
+  /* 暗棋 */
+  'dark-chess':
+    bg('#8fc7b0') + bx(8, 12, 144, 96, 8, '#e0a468') + n(6, (i) => { const [x, y] = [34 + (i % 3) * 46, 36 + Math.floor(i / 3) * 47]; const word = ['帥', '', '卒', '', '馬', ''][i]!; return r(x - 22, y - 22, 44, 45, '#ffe6bd', 'rx="4"') + c(x, y + 2, 18, '#c98f5a') + ci(x, y, 18, word ? '#fffaf0' : '#d9a86a') + (word ? t(x, y + 8, word, i ? O : '#d93a52', 22) : star(x, y, 0.9, '#efcf9e')); }),
+  /* 象棋 */
+  'chinese-chess':
+    bg('#a9d9c4') + bx(10, 8, 140, 104, 6, '#ffe0ae') + ln('M22 22H138M22 46H138M22 74H138M22 98H138M22 22V46M22 74V98M51 22V46M51 74V98M80 22V46M80 74V98M109 22V46M109 74V98M138 22V46M138 74V98M51 74L109 98M109 74L51 98', '#b57a52', 2) + t(80, 65, '楚 河 漢 界', '#b57a52', 13) + [['將', 80, 24, O], ['包', 109, 46, O], ['帥', 80, 97, '#d93a52'], ['俥', 34, 76, '#d93a52']].map(([w, x, y, f]) => ci(x as number, y as number, 16, '#fffaf0') + t(x as number, (y as number) + 7, w as string, f as string, 20)).join(''),
 };
