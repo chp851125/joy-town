@@ -192,6 +192,6 @@ export const rules: TrayRules<State> = {
     s.exp -= need(s.level);
     s.level++;
     s.picks = choices(s, random);
-    return [...cues.slice(0, 2), ['great', '升級了', 240, 110]];
+    return [...cues.slice(0, 2), ['great']];
   },
 };

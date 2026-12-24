@@ -122,7 +122,7 @@ export default tray<State>(rules, {
     if (hand.hold && !s.picks.length && Math.hypot(hand.x - 240, hand.y - 240) > 14) p.arc(hand.x, hand.y, 17, 0, 6.3, '#ffffffb0', 5);
     if (!s.picks.length) return;
     p.box(-5, -5, 490, 490, 0, '#5b3a4880', 0);
-    p.label('挑一個', 240, 116, 30);
+    p.label('升級了，挑一個', 240, 116, 30);
     s.picks.forEach((k, i) => {
       const [c, skill] = [cardAt(i), skills[k]!];
       p.box(c.x, c.y, c.w, c.h, 18, '#fffdf8', 4);
