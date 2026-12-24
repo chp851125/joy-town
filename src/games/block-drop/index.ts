@@ -1,4 +1,3 @@
-import { mochi } from '../../art/characters';
 import { effects, inside, pen, type Button } from '../../game-kit/pen';
 import type { CreateGame } from '../../game-kit/types';
 import * as rules from './logic';
@@ -8,7 +7,6 @@ const colors = ['#ffb3c8', '#fffdf8', '#b9e8a8', '#f3c27a', '#e79a5c', '#c9a0f5'
 const create: CreateGame = async (kit) => {
   const p = pen(kit.ctx);
   const fx = effects(p);
-  const hero = await kit.sprite(mochi(), 52, 1.3);
   let s = rules.create(Math.random);
   let repeat = 0;
   let over = 0;
@@ -42,7 +40,7 @@ const create: CreateGame = async (kit) => {
     update(dt) {
       fx.update(dt);
       if (s.over) {
-        if ((over += dt) > 0.9) kit.end(s.score, '點心堆滿了', `收走 ${s.lines} 層。${s.lines > 40 ? '麻糬吃不下了，雖然它本來就是點心。' : '剩下的打包帶走。'}`);
+        if ((over += dt) > 0.9) kit.end(s.score, '點心堆滿了', `收走 ${s.lines} 層。${s.lines > 40 ? '已經可以開一間點心店了。' : '剩下的打包帶走。'}`);
         return;
       }
       if (drag) drag.t += dt;
@@ -76,7 +74,6 @@ const create: CreateGame = async (kit) => {
       p.text(rules.snacks[s.next]!.name, 552, 150, 18);
       p.button(turn);
       p.button(drop, true);
-      hero(88, 240, 1.15);
       p.text('← → 移動', 88, 330, 16);
       p.text('↑ 轉　空白鍵落下', 88, 354, 16);
       p.text('手機：左右拖、點一下轉', 88, 392, 13);

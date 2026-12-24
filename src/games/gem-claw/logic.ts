@@ -1,6 +1,6 @@
 import { between, type Random } from '../../game-kit/random';
 
-/** 噗通掉在溫泉池底的東西。夾子左右擺，點一下伸出去，越重拉得越慢。 */
+/** 撈起掉在水底的東西。夾子左右擺，點一下伸出去，越重拉得越慢。 */
 export const ORIGIN = { x: 320, y: 96 };
 export const kinds = {
   coin: { r: 13, value: 60, pull: 210 },

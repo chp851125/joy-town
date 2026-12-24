@@ -1,6 +1,6 @@
 import { between, type Random } from '../../game-kit/random';
 
-/** 噗通坐著木桶在夜空打瞌睡蟲。自動射擊，專心閃就好。 */
+/** 開著小火箭在夜空打瞌睡蟲。自動射擊，專心閃就好。 */
 export type Kind = 'puff' | 'dart' | 'spin' | 'boss';
 export interface Enemy { x: number; y: number; vx: number; vy: number; kind: Kind; hp: number; max: number; t: number; shoot: number; hit: number }
 export interface Shot { x: number; y: number; vx: number; vy: number }

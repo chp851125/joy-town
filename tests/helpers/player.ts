@@ -34,3 +34,29 @@ export const stats = (name: string, list: number[]) => {
   if (process.env.STATS) process.stdout.write(`${name}: 最低 ${list[0]!.toFixed(1)}　中間 ${median(list).toFixed(1)}　最高 ${list.at(-1)!.toFixed(1)}\n`);
   return list;
 };
+
+type Input = { x: number; y: number; hold: boolean; way: -1 | 0 | 1; keys: -1 | 0 | 1 };
+interface Simple<S> { create(random: () => number): S; step(s: S, dt: number, random: () => number, input: Input): unknown }
+/** 用 quick 外殼的遊戲：act 每格都會叫一次，可以按鍵或改 input。回傳每局的分數，並確定每局都會結束 */
+export const play = <S extends { score: number; over: boolean }>(name: string, rules: Simple<S>, seconds: number, make: (random: () => number) => (s: S, input: Input, time: number, dt: number) => void, value = (s: S, _time: number) => s.score) =>
+  stats(name, rounds(15, (random) => {
+    const s = rules.create(random);
+    const input: Input = { x: 320, y: 240, hold: false, way: 0, keys: 0 };
+    const act = make(random);
+    const time = run(seconds, (dt, now) => {
+      act(s, input, now, dt);
+      if (!s.over) rules.step(s, dt, random, input);
+      return s.over;
+    });
+    return value(s, time);
+  }));
+/** 看到時機到了，過一段反應時間才按下去 */
+export const late = (random: () => number, delay = 0.03) => {
+  let wait = -1;
+  let used: unknown;
+  return (key: unknown, ready: boolean, dt: number) => {
+    if (ready && key !== used) [used, wait] = [key, Math.max(0, delay + shake(random, delay * 2.4))];
+    if (wait < 0) return false;
+    return (wait -= dt) < 0;
+  };
+};

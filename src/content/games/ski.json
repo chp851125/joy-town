@@ -1,11 +1,10 @@
 {
-  "title": "麻糬滑雪",
-  "aliases": ["SkiFree", "滑雪"],
+  "title": "滑雪",
+  "aliases": ["SkiFree", "麻糬滑雪"],
   "description": "一路往下滑，樹不會讓你。",
   "categories": ["sports", "action", "reflex"],
   "controls": ["滑鼠", "鍵盤", "觸控"],
   "length": "3 分鐘內",
-  "series": "mochi",
   "added": "2026-12-24",
   "howTo": ["左右移動閃開樹和石頭，壓過旗門加分。", "撞到東西會少一顆心，越滑越快。"]
 }

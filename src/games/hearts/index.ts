@@ -3,14 +3,14 @@ import { trickTable } from '../../game-kit/trick-table';
 import type { CreateGame } from '../../game-kit/types';
 import * as rules from './logic';
 
-const names = ['你', '捲捲', '噗通', '小雞'];
+const names = ['你', '左家', '對家', '右家'];
 const create: CreateGame = async (kit) => {
   const table = await trickTable(kit);
   const { p } = table;
   let s = rules.create(Math.random);
   let wait = 0;
   const go: Button = { id: 'go', label: '', x: 240, y: 330, w: 160, h: 38 };
-  const hud = () => kit.hud(s.totals[0]! + s.points[0]!, s.phase === 'pass' ? '選三張傳給捲捲' : `第 ${s.rounds} 局，分數越低越好`);
+  const hud = () => kit.hud(s.totals[0]! + s.points[0]!, s.phase === 'pass' ? '選三張傳給左家' : `第 ${s.rounds} 局，分數越低越好`);
   const press = () => {
     if (s.phase === 'pass' && rules.pass(s)) kit.sound('good');
     else if (s.phase === 'round') rules.nextRound(s, Math.random);
@@ -52,7 +52,7 @@ const create: CreateGame = async (kit) => {
         tags: names.map((x, i) => `${x} ${s.totals[i]! + (s.phase === 'play' ? s.points[i]! : 0)}`), counts: s.hands.map((x) => x.length),
       });
       if (s.phase === 'pass') {
-        p.label('選三張不想要的牌，傳給左邊的捲捲', 320, 210, 22);
+        p.label('選三張不想要的牌，傳給左家', 320, 210, 22);
         p.button({ ...go, label: `傳牌 ${s.chosen.length}／3` }, true, s.chosen.length !== 3);
       } else if (s.phase === 'round') {
         p.box(170, 116, 300, 200, 20, '#fffdf8');

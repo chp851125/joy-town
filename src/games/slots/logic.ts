@@ -10,7 +10,7 @@ export const symbols = [
   { name: '蘋果', pays: 6, count: 3 },
   { name: '小雞', pays: 10, count: 2 },
   { name: '金魚', pays: 15, count: 2 },
-  { name: '麻糬', pays: 30, count: 1 },
+  { name: '星星', pays: 30, count: 1 },
 ] as const;
 export const STRIP = symbols.reduce((sum, x) => sum + x.count, 0);
 /** 每秒轉過幾格 */

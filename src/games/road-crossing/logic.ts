@@ -1,7 +1,7 @@
 import { steps, type Direction } from '../../game-kit/pen';
 import { between, int, pick, type Random } from '../../game-kit/random';
 
-/** 捲捲過馬路。一路往上走，躲車、踩浮板過河；停太久會被掃街車追上。 */
+/** 小雞過馬路。一路往上走，躲車、踩浮板過河；停太久會被掃街車追上。 */
 export const [W, C] = [13, 48];
 export const LEFT = 8;
 export type Kind = 'grass' | 'road' | 'river';

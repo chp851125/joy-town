@@ -54,7 +54,6 @@ export default versusGame('#ffc2d6', ({ kit, p, fx }) => {
         const t = (turned[i] = Math.max(0, turned[i]! - dt * 4));
         if (x) {
           p.oval(cx + C / 2, cy + C / 2, 22 * Math.abs(1 - 2 * t) + 2, 22, (t > 0.5 ? -x : x) > 0 ? '#fffdf8' : '#6b5570');
-          if (x > 0 && !t) p.face(cx + C / 2, cy + C / 2 - 2, 0.75, 'flat');
         }
         if (options.includes(i)) p.ball(cx + C / 2, cy + C / 2, 7, '#ffffffb0', 0);
       });

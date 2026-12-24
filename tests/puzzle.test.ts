@@ -44,7 +44,7 @@ describe('數獨', () => {
   });
 });
 
-describe('麻糬推箱子', () => {
+describe('推箱子', () => {
   it.each(crate.levels.map((_, i) => i))('第 %i 關解得開，箱子和目標一樣多', (i) => {
     const s = crate.create(i);
     expect(s.boxes.length).toBe(s.goals.length);

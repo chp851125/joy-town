@@ -16,7 +16,7 @@ const create: CreateGame = async (kit) => {
     if (s.phase === 'hold') {
       rules.swap(s);
       kit.sound(s.rank < 0 ? 'bad' : s.rank < 7 ? 'great' : 'good');
-    } else if (rules.isOver(s)) return kit.end(s.chips, s.chips < rules.BET ? '籌碼用完了' : '收桌了', `最後剩 ${s.chips} 個籌碼。${s.chips > rules.START ? '麻糬的撲克臉是天生的。' : '麻糬的表情完全沒變。'}`);
+    } else if (rules.isOver(s)) return kit.end(s.chips, s.chips < rules.BET ? '籌碼用完了' : '收桌了', `最後剩 ${s.chips} 個籌碼。${s.chips > rules.START ? '撲克臉練得不錯。' : '對面的表情完全沒變。'}`);
     else {
       if (s.phase === 'done') s.round++;
       rules.deal(s, Math.random);

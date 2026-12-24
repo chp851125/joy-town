@@ -3,7 +3,7 @@ import { trickTable } from '../../game-kit/trick-table';
 import type { CreateGame } from '../../game-kit/types';
 import * as rules from './logic';
 
-const names = ['你', '捲捲', '噗通', '小雞'];
+const names = ['你', '左家', '對家', '右家'];
 const create: CreateGame = async (kit) => {
   const table = await trickTable(kit);
   const { p } = table;
@@ -28,7 +28,7 @@ const create: CreateGame = async (kit) => {
       if (wait > 0) return;
       if (s.phase === 'over') {
         const [us, them] = s.totals;
-        return kit.end(Math.max(0, us + (us > them ? 100 : 0)), us > them ? '我們贏了' : us === them ? '平手' : '他們贏了', `最後 ${us} 比 ${them}。${us > them ? '噗通跟你擊了掌，有點濕。' : '噗通說沒關係，看起來有關係。'}`);
+        return kit.end(Math.max(0, us + (us > them ? 100 : 0)), us > them ? '我們贏了' : us === them ? '平手' : '他們贏了', `最後 ${us} 比 ${them}。${us > them ? '對家跟你擊了掌。' : '對家說沒關係，看起來有關係。'}`);
       }
       if (s.phase !== 'play') return;
       if (s.trick.length === 4) {

@@ -8,4 +8,4 @@ const spots: Spot[] = [
   ...[3, 4, 5, 6].map((i) => ({ x: x(i), y: 14, mark: 'A' })),
   ...[0, 1, 2, 3, 4, 5, 6].map((i) => ({ x: x(i), y: 114, fan: 24 })),
 ];
-export default patienceGame({ rules, spots, color: '#7fcf9a', won: '麻糬看完了全程，沒有眨眼。' });
+export default patienceGame({ rules, spots, color: '#7fcf9a', won: '五十二張牌都回家了。' });

@@ -2,16 +2,16 @@ import { describe, expect, it } from 'vitest';
 import * as apples from '../src/games/mochi-apples/logic';
 import * as brick from '../src/games/brick-breaker/logic';
 import * as cave from '../src/games/cave-flight/logic';
-import * as climb from '../src/games/mochi-climb/logic';
+import * as climb from '../src/games/stairs-up/logic';
 import * as drop from '../src/games/block-drop/logic';
-import * as glide from '../src/games/plop-glide/logic';
+import * as glide from '../src/games/mochi-glide/logic';
 import * as pinball from '../src/games/pinball/logic';
 import * as road from '../src/games/road-crossing/logic';
 import * as ski from '../src/games/ski/logic';
 import * as snake from '../src/games/snake/logic';
 import * as space from '../src/games/star-shooter/logic';
-import * as stairs from '../src/games/mochi-stairs/logic';
-import * as tennis from '../src/games/mochi-table-tennis/logic';
+import * as stairs from '../src/games/stairs-down/logic';
+import * as tennis from '../src/games/table-tennis/logic';
 import * as whack from '../src/games/whack/logic';
 import { seeded } from '../src/game-kit/random';
 import { human, median, rounds, run, shake, stats } from './helpers/player';
@@ -129,7 +129,7 @@ describe('點心落落', () => {
   });
 });
 
-describe('噗通夜空射擊', () => {
+describe('夜空射擊', () => {
   it('每五波一隻大瞌睡蟲', () => {
     expect(space.waveOf(5, seeded(1)).map((x) => x.kind)).toEqual(['boss']);
     expect(space.waveOf(4, seeded(1)).length).toBeGreaterThan(space.waveOf(1, seeded(1)).length);
@@ -155,7 +155,7 @@ describe('噗通夜空射擊', () => {
   });
 });
 
-describe('捲捲過馬路', () => {
+describe('過馬路', () => {
   it('草地一定留得出路', () => {
     const s = road.create(seeded(5));
     for (const lane of s.lanes) if (lane.kind === 'grass') expect(lane.trees.length).toBeLessThan(road.W);
@@ -196,7 +196,7 @@ describe('捲捲過馬路', () => {
   });
 });
 
-describe('麻糬下樓梯', () => {
+describe('下樓梯', () => {
   it('普通玩家能走到地下二十樓', () => {
     const list = stats('下樓梯樓層', rounds(20, (random) => {
       const s = stairs.create(random);
@@ -219,7 +219,7 @@ describe('麻糬下樓梯', () => {
   });
 });
 
-describe('麻糬上樓梯', () => {
+describe('上樓梯', () => {
   it('普通玩家能跳到二十樓以上', () => {
     const list = stats('上樓梯樓層', rounds(20, (random) => {
       const s = climb.create(random);
@@ -258,7 +258,7 @@ describe('小雞飛山洞', () => {
   });
 });
 
-describe('噗通滑翔', () => {
+describe('麻糬披風滑翔', () => {
   it('會抬頭比放著不管飛得遠', () => {
     const fly = (skill: boolean) => rounds(24, (random) => {
       const s = glide.create();
@@ -278,7 +278,7 @@ describe('噗通滑翔', () => {
   });
 });
 
-describe('麻糬滑雪', () => {
+describe('滑雪', () => {
   it('普通玩家能滑一分鐘左右', () => {
     const list = stats('滑雪秒數', rounds(20, (random) => {
       const s = ski.create();
@@ -318,7 +318,7 @@ describe('彈珠台', () => {
   });
 });
 
-describe('麻糬桌球', () => {
+describe('桌球', () => {
   it('普通玩家有輸有贏', () => {
     const list = stats('桌球得分差', rounds(24, (random) => {
       const s = tennis.create();
@@ -355,9 +355,9 @@ describe('麻糬接蘋果', () => {
 });
 
 describe('打地鼠', () => {
-  it('打到麻糬會扣分，但不會變負的', () => {
+  it('打到兔子會扣分，但不會變負的', () => {
     const s = whack.create();
-    Object.assign(s.holes[0]!, { kind: 'mochi', t: 0.4, stay: 1.3, hits: 1 });
+    Object.assign(s.holes[0]!, { kind: 'rabbit', t: 0.4, stay: 1.3, hits: 1 });
     expect(whack.whack(s, 0)?.points).toBe(-30);
     expect(s.score).toBe(0);
   });
@@ -368,7 +368,7 @@ describe('打地鼠', () => {
       run(61, (dt) => {
         whack.step(s, dt, random);
         if ((busy -= dt) > 0) return !s.time;
-        const i = s.holes.findIndex((h) => h.kind && !h.bonk && h.t > 0.35 && (h.kind !== 'mochi' || random() < 0.02));
+        const i = s.holes.findIndex((h) => h.kind && !h.bonk && h.t > 0.35 && (h.kind !== 'rabbit' || random() < 0.02));
         if (i >= 0) {
           whack.whack(s, i);
           busy = 0.32;

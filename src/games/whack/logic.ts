@@ -1,8 +1,8 @@
 import { pick, type Random } from '../../game-kit/random';
 
-/** 打地鼠。麻糬也會從洞裡探頭，不要打到。 */
+/** 打地鼠。兔子也會從洞裡探頭，不要打到。 */
 export const ROUND = 60;
-export type Kind = 'mole' | 'helmet' | 'gold' | 'mochi';
+export type Kind = 'mole' | 'helmet' | 'gold' | 'rabbit';
 export interface Hole { kind?: Kind; t: number; stay: number; hits: number; bonk: number }
 export interface State { holes: Hole[]; time: number; next: number; score: number; combo: number; hit: number; missed: number }
 export const create = (): State => ({ holes: Array.from({ length: 9 }, () => ({ t: 0, stay: 0, hits: 0, bonk: 0 })), time: ROUND, next: 0.6, score: 0, combo: 0, hit: 0, missed: 0 });
@@ -16,7 +16,7 @@ export const step = (s: State, dt: number, random: Random) => {
     if (h.bonk) {
       if ((h.bonk -= dt) <= 0) Object.assign(h, { kind: undefined, bonk: 0 });
     } else if ((h.t += dt) >= h.stay) {
-      if (h.kind !== 'mochi') {
+      if (h.kind !== 'rabbit') {
         s.missed++;
         s.combo = 0;
       }
@@ -28,14 +28,14 @@ export const step = (s: State, dt: number, random: Random) => {
   const free = s.holes.filter((h) => !h.kind);
   if (!free.length) return;
   const roll = random();
-  const kind: Kind = roll < 0.16 ? 'mochi' : roll < 0.24 ? 'gold' : roll < 0.24 + hard * 0.28 ? 'helmet' : 'mole';
+  const kind: Kind = roll < 0.16 ? 'rabbit' : roll < 0.24 ? 'gold' : roll < 0.24 + hard * 0.28 ? 'helmet' : 'mole';
   Object.assign(pick(free, random), { kind, t: 0, hits: kind === 'helmet' ? 2 : 1, bonk: 0, stay: (kind === 'gold' ? 0.75 : 1.35) - hard * 0.4 });
 };
 export const whack = (s: State, i: number): { kind: Kind; points: number } | undefined => {
   const h = s.holes[i];
   if (!h?.kind || h.bonk || height(h) < 0.3) return undefined;
   const { kind } = h;
-  if (kind === 'mochi') {
+  if (kind === 'rabbit') {
     h.bonk = 0.3;
     s.combo = 0;
     s.score = Math.max(0, s.score - 30);

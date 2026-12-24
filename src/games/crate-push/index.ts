@@ -1,4 +1,4 @@
-import { mochi } from '../../art/characters';
+import { person } from '../../art/props';
 import { O } from '../../art/draw';
 import { directionOf, effects, inside, pen, swiper, type Button, type Direction } from '../../game-kit/pen';
 import type { CreateGame } from '../../game-kit/types';
@@ -7,7 +7,7 @@ import * as rules from './logic';
 const create: CreateGame = async (kit) => {
   const p = pen(kit.ctx);
   const fx = effects(p);
-  const hero = await kit.sprite(mochi(), 52, 1.3);
+  const hero = await kit.sprite(person(), 52, 1.3);
   let level = 0;
   let s = rules.create(0);
   let done = new Set<number>();
@@ -63,7 +63,7 @@ const create: CreateGame = async (kit) => {
       fx.update(dt);
       if (!clear || (clear -= dt) > 0) return;
       clear = 0;
-      if (done.size === rules.levels.length) return kit.end(score, '倉庫整理好了', '每一箱點心都到位，麻糬決定偷吃一箱當工資。');
+      if (done.size === rules.levels.length) return kit.end(score, '倉庫整理好了', '每一箱點心都到位，可以下班了。');
       let next = level + 1;
       while (done.has(next % rules.levels.length)) next++;
       open(next);

@@ -1,16 +1,18 @@
 import { O, at, blush, bx, c, ci, el, k, ln, n, r, sh, t } from './draw';
 import { curly, curlyHead, mochi, plopHead, woolPile } from './characters';
 import { playThumbs } from './thumbs-play';
+import { seriesThumbs } from './thumbs-series';
 import { tableThumbs } from './thumbs-table';
-import { apple, card, chick, cloud, fish, lamp, star, tako } from './props';
+import { apple, card, chick, cloud, fish, person, star, tako } from './props';
 
 /**
  * 遊戲縮圖，畫布 160×120，鍵值就是遊戲的檔名。
- * 牌類和棋類在 thumbs-table.ts，動作、益智和療癒在 thumbs-play.ts。
+ * 牌類和棋類在 thumbs-table.ts，動作、益智和療癒在 thumbs-play.ts，麻糬和捲捲系列在 thumbs-series.ts。
  */
 export const thumbs: Record<string, string> = {
   ...tableThumbs,
   ...playThumbs,
+  ...seriesThumbs,
   /* 麻糬跳繩 */
   'mochi-jump-rope':
     r(0,0,160,120,'#bdeaff')+cloud(34,24,.9)+cloud(128,30,.7)+r(0,88,160,32,'#a5df94')+ln('M24 70Q80 134 136 70','#ff6f86',5)+chick(20,72)+chick(140,72)+at(80,56,1,mochi())+ln('M66 97H94','#7cbd6c',5),
@@ -58,15 +60,15 @@ export const thumbs: Record<string, string> = {
     r(0,0,160,120,'#b79a7c')+n(12,i=>bx(i%4*40+2,(i/4|0)*40+2,36,36,5,'#a98a6b'))+`<path d="M0 0H100Q112 34 86 58Q60 84 0 78Z" fill="#dff7fb"/>`+ln('M40 0V74M80 0V60M0 40H98','#a9dfe9',3)+star(24,22,1.3)+star(62,54,1)+star(70,18,.8)+at(24,100,.8,sh('M-18 6Q-22-10-6-10Q4-20 12-8Q24-4 16 8Q0 16-18 6Z','#7d6148')+c(-5,-1,2.2,'#fff')+c(5,-1,2.2,'#fff')+ln('M-4 6Q0 3 4 6','#fff',2))+ln('M126 98L86 40M126 98L100 32M126 98L74 54','#fff',5)+ln('M154 118L128 98',O,18)+ln('M154 118L128 98','#ff9a4a',11),
   /* 射泡泡 */
   'bubble-shooter':
-    r(0,0,160,120,'#a9b8ff')+n(17,i=>{const w=i<8?0:i<15?1:2,j=w==0?i:w==1?i-8:(i-15)*3+2;return ci(10+j*20+(w%2)*10,11+w*18,9.5,['#ff7f96','#ffd23f','#7ddc9a','#6fc9f5','#ff7f96','#ff7f96','#7ddc9a'][(i*3+w)%7])+c(7+j*20+(w%2)*10,8+w*18,2.5,'#fff')})+ln('M80 78L98 52','#fff',3)+ci(80,82,10,'#ffd23f')+at(80,112,.7,mochi(false)),
-  /* 麻糬下樓梯 */
-  'mochi-stairs':
-    r(0,0,160,120,'#8f86d6')+n(10,i=>sh(`M${i*16} 0H${i*16+16}L${i*16+8} 14Z`,'#e9e6ff'))+bx(8,56,56,10,5,'#7ddc9a')+bx(92,84,60,10,5,'#ffd23f')+bx(20,108,56,10,5,'#ff8fa3')+ln('M70 24v14M112 24v12M91 16v8','#c8c1ff',4)+at(94,60,.72,mochi()),
-  /* 麻糬桌球 */
-  'mochi-table-tennis':
-    r(0,0,160,120,'#ffd9a0')+at(32,40,.8,mochi(false))+at(128,38,.8,plopHead(false))+sh('M14 70H146L158 112H2Z','#4fb99f')+ln('M80 70V112','#fff')+bx(76,54,8,40,3,'#fff')+ln('M50 60l6 14',O,7)+ci(48,54,11,'#ff6f61')+ln('M110 60l-6 14',O,7)+ci(112,54,11,'#5aa9f0')+ci(94,40,6,'#fff')+ln('M74 34q8-6 13 0','#fff'),
+    r(0,0,160,120,'#a9b8ff')+n(17,i=>{const w=i<8?0:i<15?1:2,j=w==0?i:w==1?i-8:(i-15)*3+2;return ci(10+j*20+(w%2)*10,11+w*18,9.5,['#ff7f96','#ffd23f','#7ddc9a','#6fc9f5','#ff7f96','#ff7f96','#7ddc9a'][(i*3+w)%7])+c(7+j*20+(w%2)*10,8+w*18,2.5,'#fff')})+ln('M80 78L98 52','#fff',3)+ci(80,82,10,'#ffd23f')+sh('M66 120V108Q80 92 94 108V120Z','#8a7ad6'),
+  /* 下樓梯 */
+  'stairs-down':
+    r(0,0,160,120,'#8f86d6')+n(10,i=>sh(`M${i*16} 0H${i*16+16}L${i*16+8} 14Z`,'#e9e6ff'))+bx(8,56,56,10,5,'#7ddc9a')+bx(92,84,60,10,5,'#ffd23f')+bx(20,108,56,10,5,'#ff8fa3')+ln('M70 24v14M112 24v12M91 16v8','#c8c1ff',4)+at(94,58,.85,person()),
+  /* 桌球 */
+  'table-tennis':
+    r(0,0,160,120,'#ffd9a0')+sh('M14 70H146L158 112H2Z','#4fb99f')+ln('M80 70V112','#fff')+bx(76,54,8,40,3,'#fff')+ln('M50 60l6 14',O,7)+ci(48,54,11,'#ff6f61')+ln('M110 60l-6 14',O,7)+ci(112,54,11,'#5aa9f0')+ci(94,40,6,'#fff')+ln('M74 34q8-6 13 0','#fff'),
 };
 
-/** 首頁大圖：噗通的章魚燒攤 */
+/** 首頁大圖：章魚燒的烤盤 */
 export const hero =
-  r(0,0,160,120,'#4b4a8f')+star(20,54,.6)+star(146,60,.6)+n(6,i=>lamp(14+i*26,36,i%2 ?'#ffd23f':'#ff6f61'))+n(8,i=>`<path d="M${i*20} 0h20v12a10 9 0 0 1-20 0Z" fill="${i%2 ?'#fff':'#ff6f61'}" ${k}/>`)+at(80,62,1,plopHead(false))+sh('M56 38Q80 26 104 38L100 44Q80 36 60 44Z','#fff')+c(80,36,4,'#ff6f61')+r(0,96,160,24,'#ff8a7a')+bx(-4,90,168,10,4,'#e0a468')+[18,42,66,94,118,142].map((x,i)=>tako(x,86,.72,i%2 === 1)).join('');
+  r(0,0,160,120,'#4b4a8f')+n(8,i=>`<path d="M${i*20} 0h20v12a10 9 0 0 1-20 0Z" fill="${i%2 ?'#fff':'#ff6f61'}" ${k}/>`)+bx(6,30,148,84,12,'#75606c')+n(12,i=>c(28+i%4*35,48+(i/4|0)*25,12,'#554450'))+n(12,i=>i===2||i===7?'':i===5||i===10?ci(28+i%4*35,48+(i/4|0)*25,10,'#fff0bd')+c(28+i%4*35,48+(i/4|0)*25,3.5,'#ff8fa3'):tako(28+i%4*35,47+(i/4|0)*25,.76,i%3===0))+ln('M158 26L112 48',O,7)+ln('M158 26L122 43','#e9b77c',3);

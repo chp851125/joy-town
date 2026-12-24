@@ -239,7 +239,7 @@ describe('釣魚', () => {
   });
 });
 
-describe('噗通撈寶', () => {
+describe('撈寶石', () => {
   it('會挑值錢的東西夾，過得了前兩關', () => {
     const list = stats('撈寶 關卡', rounds(20, (random) => {
       let s = claw.create(random);

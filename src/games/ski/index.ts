@@ -1,4 +1,4 @@
-import { mochi, mochiFlat } from '../../art/characters';
+import { person } from '../../art/props';
 import { O } from '../../art/draw';
 import { effects, pen } from '../../game-kit/pen';
 import type { CreateGame } from '../../game-kit/types';
@@ -8,7 +8,7 @@ const ME = 150;
 const create: CreateGame = async (kit) => {
   const p = pen(kit.ctx);
   const fx = effects(p);
-  const [body, flat] = await Promise.all([kit.sprite(mochi(false), 48, 0.8), kit.sprite(mochiFlat(), 52, 0.8)]);
+  const [body, flat] = await Promise.all([kit.sprite(person('ski'), 40, 1), kit.sprite(person('jump'), 40, 1)]);
   let s = rules.create();
   let target = 320;
   let tracks: number[] = [];
@@ -26,7 +26,7 @@ const create: CreateGame = async (kit) => {
     update(dt) {
       fx.update(dt);
       if (s.hearts <= 0) {
-        if ((over += dt) > 0.8) kit.end(rules.score(s), s.chase <= 0 ? '被雪球追上了' : '摔太多次了', `滑了 ${Math.floor(s.y / 20)} 公尺。${s.chase <= 0 ? '麻糬現在是雪球的一部分。' : '麻糬全身都是雪，反正也看不出來。'}`);
+        if ((over += dt) > 0.8) kit.end(rules.score(s), s.chase <= 0 ? '被雪球追上了' : '摔太多次了', `滑了 ${Math.floor(s.y / 20)} 公尺。${s.chase <= 0 ? '現在是雪球的一部分了。' : '雪人看了都想幫忙拍一拍。'}`);
         return;
       }
       if (kit.held.has('ArrowLeft') || kit.held.has('KeyA')) target = s.x - 80;
@@ -57,7 +57,7 @@ const create: CreateGame = async (kit) => {
       const hero = () => {
         const lift = s.air > 0 ? Math.sin((1 - s.air / 0.9) * Math.PI) * 46 : 0;
         p.oval(s.x, ME + 20, 20 - lift / 8, 5, '#c8dff0', 0);
-        if (s.down > 0 || s.hearts <= 0) return flat(s.x, ME, 0.75);
+        if (s.down > 0 || s.hearts <= 0) return flat(s.x, ME + 10, 0.9, Math.PI / 2);
         if (s.safe && Math.floor(s.safe * 10) % 2) return;
         const tilt = s.vx / 900;
         p.at(s.x, ME - lift, () => {
@@ -65,7 +65,7 @@ const create: CreateGame = async (kit) => {
             p.line([x, 8, x, 34], O, 8);
             p.line([x, 8, x, 34], '#ff6f86', 4);
           }
-          body(0, 0, 0.72);
+          body(0, 0, 0.9);
         }, 1, -tilt);
       };
       let drawn = false;

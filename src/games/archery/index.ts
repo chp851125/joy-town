@@ -1,4 +1,4 @@
-import { curlyHead } from '../../art/characters';
+import { person } from '../../art/props';
 import { O } from '../../art/draw';
 import { effects, pen } from '../../game-kit/pen';
 import type { CreateGame } from '../../game-kit/types';
@@ -7,7 +7,7 @@ import * as rules from './logic';
 const create: CreateGame = async (kit) => {
   const p = pen(kit.ctx);
   const fx = effects(p);
-  const hero = await kit.sprite(curlyHead(), 48, 1);
+  const hero = await kit.sprite(person('aim'), 40, 1.5);
   let s = rules.create(Math.random);
   let drag: { x: number; y: number; dx: number; dy: number } | undefined;
   let over = 0;
@@ -37,7 +37,7 @@ const create: CreateGame = async (kit) => {
         fx.say(x - 20, y - 80, points === 100 ? '正中紅心 +100' : points ? `+${points}` : '飛走了');
       }
       hud();
-      if (!s.left && !s.arrow && (over += dt) > 1.2) kit.end(s.score, '箭射完了', `拿到 ${s.score} 分，紅心 ${s.bulls} 次。${s.bulls > 3 ? '捲捲的瀏海終於不擋視線了。' : '遠方的稻草人說它沒事。'}`);
+      if (!s.left && !s.arrow && (over += dt) > 1.2) kit.end(s.score, '箭射完了', `拿到 ${s.score} 分，紅心 ${s.bulls} 次。${s.bulls > 3 ? '靶子申請換一個新的。' : '遠方的稻草人說它沒事。'}`);
     },
     draw() {
       p.bg('#c9efff');
@@ -48,8 +48,7 @@ const create: CreateGame = async (kit) => {
       p.line([x + 4, y, x + 26, 440], '#b57a42', 9);
       for (const [r, color] of [[62, '#fff'], [42, '#6fc9f5'], [24, '#ffd23f'], [10, '#ff5d73']] as const) p.oval(x, y, r * 0.34, r, color, 3);
       for (const a of s.stuck) arrow(x, y + a.dy, 0);
-      hero(rules.BOW.x - 40, rules.BOW.y + 8, 0.95);
-      p.box(rules.BOW.x - 66, rules.BOW.y + 48, 52, 52, 22, '#fffdf8');
+      hero(rules.BOW.x - 36, rules.BOW.y + 17, 1.7);
       const { power, angle } = drag ? rules.pull(drag.dx, drag.dy) : { power: 0, angle: -0.1 };
       if (drag && power > 0.05) {
         const test = rules.launch(power, angle);

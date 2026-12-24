@@ -1,5 +1,4 @@
-import { curlyHead, mochi, plopHead } from '../art/characters';
-import { chick } from '../art/props';
+import { guests } from '../art/guests';
 import { cardPainter } from './card-art';
 import type { Card } from './cards';
 import { inside, pen } from './pen';
@@ -10,7 +9,7 @@ import type { Kit } from './types';
 export const trickTable = async (kit: Kit) => {
   const p = pen(kit.ctx);
   const art = await cardPainter(kit, p, 62, 86);
-  const faces = await Promise.all([mochi(false), curlyHead(), plopHead(false), chick(0, 0, 2)].map((x) => kit.sprite(x, 50, 1)));
+  const faces = await Promise.all(guests.slice(0, 4).map((x) => kit.sprite(x, 54, 1)));
   const seats = [[64, 298], [52, 170], [214, 50], [588, 170]] as const;
   const spots = [[289, 226], [214, 178], [289, 130], [364, 178]] as const;
   const handX = (count: number, i: number) => 320 - 31 + (i - (count - 1) / 2) * Math.min(44, 540 / Math.max(1, count));
