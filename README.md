@@ -26,7 +26,7 @@ npm run build    # 輸出到 dist/
 
 1. `src/content/games/<id>.json`：名稱、介紹、分類、操作方式、玩法。`categories` 可以填好幾個，第一次有遊戲的分類會自動出現在側欄。`aliases` 填別的叫法，搜尋時也找得到。
 2. `src/games/<id>/index.ts`：遊戲本體，`export default` 一個 `CreateGame`（定義在 `src/game-kit/types.ts`）。分數、最高分、暫停、音效、觸控和縮放都由 `game-kit` 處理。建議把規則放在旁邊的 `logic.ts`，並在 `tests/` 補測試。
-3. `src/art/thumbs*.ts`：縮圖，畫布 160×120。牌類和棋類放 `thumbs-table.ts`，麻糬和捲捲系列放 `thumbs-series.ts`，之後新增的依類型放 `thumbs-healing.ts`（療癒）、`thumbs-match.ts`（消除）、`thumbs-arcade.ts`（經典和動作）、`thumbs-more.ts`（`thumbs-play.ts` 是早一批的）。
+3. `src/art/thumbs*.ts`：縮圖，畫布 160×120。牌類和棋類放 `thumbs-table.ts`，麻糬和捲捲系列放 `thumbs-series.ts`，之後新增的依類型放 `thumbs-healing.ts`（療癒）、`thumbs-match.ts`（消除）、`thumbs-arcade.ts`（經典和動作）、`thumbs-little.ts`（桌遊、記憶、小品）、`thumbs-more.ts`（`thumbs-play.ts` 是早一批的）。
 
 少了任何一個，`npm run build` 會直接失敗並說明缺什麼。`tests/smoke.test.ts` 會自動把每款遊戲跑過一遍。
 
