@@ -1,10 +1,12 @@
 import type { GameInfo } from '../games';
 import { card, gameHref } from '../html';
-import { favorites, look, recent } from '../store';
+import { clearOldBest, favorites, look, recent } from '../store';
 import { gamesReady } from './data';
 
 const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector);
 const $$ = <T extends HTMLElement>(selector: string) => [...document.querySelectorAll<T>(selector)];
+
+clearOldBest();
 
 /* 收藏 */
 export const syncFavorites = () => {
