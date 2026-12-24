@@ -1,0 +1,10 @@
+{
+  "title": "墨水彈珠",
+  "aliases": ["InkBall"],
+  "description": "用筆畫線把球彈進同色的洞。線只能擋一次。",
+  "categories": ["puzzle", "reflex", "action"],
+  "controls": ["滑鼠", "觸控"],
+  "length": "5 到 10 分鐘",
+  "added": "2026-12-24",
+  "howTo": ["按住拖曳就能畫線，球碰到會彈開，線也會消失。", "讓球掉進同顏色的洞，進錯洞會少一顆心。"]
+}

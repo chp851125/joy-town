@@ -1,0 +1,10 @@
+{
+  "title": "彈珠台",
+  "aliases": ["Pinball", "三維彈球", "太空彈珠台"],
+  "description": "按住蓄力彈出去，別讓球掉到中間。",
+  "categories": ["windows", "classic", "reflex", "sports"],
+  "controls": ["滑鼠", "鍵盤", "觸控"],
+  "length": "3 分鐘內",
+  "added": "2026-12-24",
+  "howTo": ["按住空白鍵或下方蓄力，放開發射。", "左右方向鍵控制兩邊的擋板，手機點左右半邊。", "點亮牆上的三個燈，分數會加倍。"]
+}

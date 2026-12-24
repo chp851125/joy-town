@@ -1,0 +1,11 @@
+{
+  "title": "射泡泡",
+  "aliases": ["泡泡龍", "Bubble Shooter"],
+  "description": "三顆同色就會破，下面掛著的也會一起掉。",
+  "categories": ["classic", "match", "shooting"],
+  "controls": ["滑鼠", "鍵盤", "觸控"],
+  "length": "5 到 10 分鐘",
+  "series": "mochi",
+  "added": "2026-12-24",
+  "howTo": ["移動瞄準，放開就射出去，碰到牆會反彈。", "三顆以上同色連在一起就會破。", "射偏幾次，天花板會往下降。"]
+}

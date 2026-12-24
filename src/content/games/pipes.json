@@ -1,0 +1,10 @@
+{
+  "title": "接水管",
+  "aliases": ["水管工", "Pipe"],
+  "description": "水快來了，把水管轉到通，花才有水喝。",
+  "categories": ["puzzle", "reflex"],
+  "controls": ["滑鼠", "觸控"],
+  "length": "3 分鐘內",
+  "added": "2026-12-24",
+  "howTo": ["點水管轉方向，把水源一路接到花。", "時間內接好就過關，越後面格子越多。"]
+}

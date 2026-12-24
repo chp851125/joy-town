@@ -1,0 +1,10 @@
+{
+  "title": "西洋棋",
+  "aliases": ["Chess", "國際象棋"],
+  "description": "跟電腦下一盤，把對面的國王逼到無路可走。",
+  "categories": ["windows", "classic", "board", "strategy"],
+  "controls": ["滑鼠", "觸控"],
+  "length": "慢慢玩",
+  "added": "2026-12-24",
+  "howTo": ["你是白棋。點自己的棋子會顯示能走的位置。", "支援入堡和吃過路兵，兵走到底會變成皇后。", "電腦有難度可以選。"]
+}

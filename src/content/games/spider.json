@@ -1,0 +1,10 @@
+{
+  "title": "蜘蛛接龍",
+  "aliases": ["Spider Solitaire", "蜘蛛紙牌"],
+  "description": "同花色從 K 排到 A 就整串收走，收完八串過關。",
+  "categories": ["windows", "classic", "cards", "puzzle"],
+  "controls": ["滑鼠", "觸控"],
+  "length": "慢慢玩",
+  "added": "2026-12-24",
+  "howTo": ["牌可以放到任何大一點的牌上，但只有同花色的一串能一起搬。", "點發牌堆，每一欄會各發一張。", "先選難度：花色越多越難。"]
+}

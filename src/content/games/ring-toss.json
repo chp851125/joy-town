@@ -1,0 +1,10 @@
+{
+  "title": "套圈圈",
+  "aliases": ["套圈"],
+  "description": "力道剛好就是你的，差一點就是別人的。",
+  "categories": ["shooting", "reflex"],
+  "controls": ["滑鼠", "鍵盤", "觸控"],
+  "length": "3 分鐘內",
+  "added": "2026-12-24",
+  "howTo": ["移動瞄準，按住蓄力，放開丟出去。", "越遠的獎品分數越高。"]
+}

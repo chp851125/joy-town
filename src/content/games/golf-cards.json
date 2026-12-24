@@ -1,0 +1,10 @@
+{
+  "title": "高爾夫接龍",
+  "aliases": ["Golf Solitaire"],
+  "description": "七排牌，一張接一張往下清，剩越少越厲害。",
+  "categories": ["cards", "puzzle"],
+  "controls": ["滑鼠", "觸控"],
+  "length": "3 分鐘內",
+  "added": "2026-12-24",
+  "howTo": ["只能拿每排最下面那張，而且要比翻開的牌大一或小一。", "沒得接就翻一張新的，牌堆用完就結束。"]
+}

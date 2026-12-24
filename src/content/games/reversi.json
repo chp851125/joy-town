@@ -1,0 +1,10 @@
+{
+  "title": "黑白棋",
+  "aliases": ["Reversi", "Othello", "奧賽羅", "翻轉棋"],
+  "description": "夾住對手就把它翻成自己的，最後誰多誰贏。",
+  "categories": ["windows", "classic", "board", "strategy"],
+  "controls": ["滑鼠", "觸控"],
+  "length": "3 分鐘內",
+  "added": "2026-12-24",
+  "howTo": ["下在能夾住對手棋子的地方，被夾住的會全部翻面。", "有標記的格子才能下，沒得下就換對方。", "角落最值錢，搶到就翻不走了。"]
+}

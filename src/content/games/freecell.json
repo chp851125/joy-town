@@ -1,0 +1,10 @@
+{
+  "title": "新接龍",
+  "aliases": ["FreeCell", "自由接龍"],
+  "description": "所有牌一開始就看得到，靠四個暫放格把它們排好。",
+  "categories": ["windows", "classic", "cards", "puzzle"],
+  "controls": ["滑鼠", "觸控"],
+  "length": "5 到 10 分鐘",
+  "added": "2026-12-24",
+  "howTo": ["左上四格可以各暫放一張牌，右上四格從 A 收到 K。", "欄位裡要紅黑交錯、數字遞減。", "空的格子越多，一次能搬動的牌就越多。"]
+}
