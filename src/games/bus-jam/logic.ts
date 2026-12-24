@@ -1,4 +1,4 @@
-import { flood } from '../../game-kit/grid';
+import { flood, neighbors } from '../../game-kit/grid';
 import { int, pick, shuffle, type Random } from '../../game-kit/random';
 
 /** 塞車上公車。乘客擠成一團，走得出來的才能上車；顏色不對的先到長椅等，長椅坐滿就塞住了。 */
@@ -9,14 +9,13 @@ export const levels = [
 ];
 /** 格子裡是 -1 沒人、-2 花盆、0 以上是哪種動物 */
 export interface State { level: number; rows: number; grid: number[]; buses: number[]; seated: number; bench: number[]; left: number; answer: number[] }
-const canLeave = (grid: number[], i: number, rows: number) => {
-  if (grid[i]! < 0) return false;
-  if (i < COLS) return true;
+/** 走得到出口的乘客：最上面一排，或旁邊的空格連得到最上面 */
+const leavers = (grid: number[], rows: number) => {
   const outside = Array.from({ length: COLS }, (_, x) => x).filter((x) => grid[x] === -1);
-  const free = flood(outside, COLS, rows, (k) => grid[k] === -1);
-  return [i - COLS, i + COLS, i % COLS ? i - 1 : -1, i % COLS < COLS - 1 ? i + 1 : -1].some((k) => k >= 0 && free.has(k));
+  const open = flood(outside, COLS, rows, (k) => grid[k] === -1);
+  return grid.flatMap((k, i) => (k >= 0 && (i < COLS || neighbors(i, COLS, rows).some((j) => open.has(j))) ? [i] : []));
 };
-export const free = (s: State) => s.grid.flatMap((k, i) => (k >= 0 && canLeave(s.grid, i, s.rows) ? [i] : []));
+export const free = (s: State) => leavers(s.grid, s.rows);
 /** 新的車來了，長椅上同一種的先上 */
 const board = (s: State) => {
   let gone = 0;
@@ -34,7 +33,7 @@ const board = (s: State) => {
 export const isWon = (s: State) => !s.buses.length;
 export const isLost = (s: State) => !isWon(s) && s.bench.length >= BENCH && !free(s).some((i) => s.grid[i] === s.buses[0]);
 export const tap = (s: State, i: number): { bench: boolean; gone: number } | undefined => {
-  if (s.grid[i] === undefined || !canLeave(s.grid, i, s.rows)) return undefined;
+  if (!free(s).includes(i)) return undefined;
   const kind = s.grid[i]!;
   const bench = kind !== s.buses[0];
   if (bench && s.bench.length >= BENCH) return undefined;
@@ -71,7 +70,7 @@ const attempt = (level: number, random: Random): State => {
   const kindsAt: number[] = [...grid];
   const answer: number[] = [];
   for (const kind of order) {
-    const open = cells.filter((i) => canLeave(grid, i, rows));
+    const open = leavers(grid, rows);
     if (!open.length) break;
     const i = open[int(0, open.length - 1, random)]!;
     grid[i] = -1;
