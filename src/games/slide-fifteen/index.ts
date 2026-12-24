@@ -55,6 +55,7 @@ const create: CreateGame = async (kit) => {
       s.time += dt;
       hud();
     },
+    phone: () => (!s ? choose.view : undefined),
     draw() {
       p.bg('#b9e4d6');
       if (!s) return choose.draw();

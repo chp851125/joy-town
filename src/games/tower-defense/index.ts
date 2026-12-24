@@ -74,6 +74,7 @@ const create: CreateGame = async (kit) => {
       }
       hud();
     },
+    phone: () => (!ready ? choose.view : undefined),
     draw() {
       p.bg('#b7e8a8');
       for (let i = 0; i < W * H; i++) {

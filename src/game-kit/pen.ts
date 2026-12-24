@@ -181,6 +181,8 @@ export const menu = (p: Pen, heading: string, labels: string[]) => {
   const width = 260;
   const buttons = labels.map((label, i): Button => ({ id: String(i), label, x: 320 - width / 2, y: 190 + i * 66, w: width, h: 52 }));
   return {
+    /** 手機直拿時只看選單這一塊，遊戲的 phone() 在選單出現時回傳這個 */
+    view: [130, 80, 380, 150 + labels.length * 66] as const,
     draw() {
       p.box(150, 100, 340, 110 + labels.length * 66, 24, '#fffdf8', 4);
       p.text(heading, 320, 146, 30);
