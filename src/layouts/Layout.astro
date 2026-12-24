@@ -13,9 +13,11 @@ interface Props {
   current?: string;
   /** 遊戲頁不需要側欄 */
   sidebar?: boolean;
+  /** 遊戲頁：手機上遊戲佔滿整個螢幕，不放頁首 */
+  playing?: boolean;
   image?: string;
 }
-const { title, description = '童樂町是免安裝的網頁小遊戲站，打開就能玩。', current, sidebar = true, image } = Astro.props;
+const { title, description = '童樂町是免安裝的網頁小遊戲站，打開就能玩。', current, sidebar = true, playing = false, image } = Astro.props;
 const games = await allGames();
 const nav = [
   { path: '', label: '首頁', icon: icons.home },
@@ -49,14 +51,14 @@ const fullTitle = title ? `${title}｜童樂町` : '童樂町：打開就能玩�
       } catch {}
     </script>
   </head>
-  <body data-games={link('games.json')}>
+  <body data-games={link('games.json')} class={playing ? 'in-game' : 'site'}>
     <header class="top">
       <a class="logo" href={link()} aria-label="童樂町首頁"><Wordmark /></a>
       <form class="find" action={link('all/')} role="search">
         <Fragment set:html={icon(icons.search)} />
         <input id="q" name="q" type="search" placeholder="搜尋遊戲" aria-label="搜尋遊戲" autocomplete="off" />
       </form>
-      <button class="pill" id="random" type="button" aria-label="隨機玩"><Fragment set:html={icon(icons.shuffle)} />隨機玩</button>
+      <button class="pill" data-random type="button" aria-label="隨機玩"><Fragment set:html={icon(icons.shuffle)} />隨機玩</button>
       <div class="look">
         <button id="look" type="button" aria-expanded="false" aria-controls="menu" aria-label="外觀"><Fragment set:html={icon(icons.palette)} />外觀</button>
         <div id="menu" hidden>
@@ -94,6 +96,14 @@ const fullTitle = title ? `${title}｜童樂町` : '童樂町：打開就能玩�
       </div>
     ) : (
       <slot />
+    )}
+    {!playing && (
+      <nav class="dock" aria-label="快速選單">
+        <a href={link()} aria-current={current === '' ? 'page' : undefined}><Fragment set:html={icon(icons.home)} />首頁</a>
+        <a href={link('all/')} aria-current={current === 'all/' ? 'page' : undefined}><Fragment set:html={icon(icons.all)} />全部</a>
+        <button type="button" data-random><Fragment set:html={icon(icons.shuffle)} />隨機玩</button>
+        <a href={link('favorites/')} aria-current={current === 'favorites/' ? 'page' : undefined}><Fragment set:html={icon(icons.heart)} />收藏</a>
+      </nav>
     )}
     <script>
       import '../lib/client/site';

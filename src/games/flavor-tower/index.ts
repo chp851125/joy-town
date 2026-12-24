@@ -1,3 +1,4 @@
+import type { Layout } from '../../game-kit/arrange';
 import { O } from '../../art/draw';
 import { cellAt } from '../../game-kit/grid';
 import { clamp, effects, inside, pen, wrap, type Button, type Rect } from '../../game-kit/pen';
@@ -19,6 +20,8 @@ const autos = flavors.map((f, i): Button => ({ id: f, label: f, x: 324 + i * 61,
 const go: Button = { id: 'go', label: '出發！', x: 324, y: 420, w: 299, h: 50 };
 const less: Button = { id: 'less', label: '◀', x: 16, y: 20, w: 40, h: 48 };
 const more: Button = { id: 'more', label: '▶', x: 196, y: 20, w: 40, h: 48 };
+/** 手機直拿的戰鬥畫面：上面戰鬥、中間轉珠盤、下面兩側 */
+const battle: Layout = [[0, 0, 640, 222], [164, 220, 312, 260], [[0, 226, 164, 254], [476, 226, 164, 254]]];
 const use: Button = { id: 'use', label: '使用', x: 488, y: 432, w: 136, h: 40 };
 
 const create: CreateGame = async (kit) => {
@@ -143,6 +146,7 @@ const create: CreateGame = async (kit) => {
   const near = (n: number, to: number, speed: number, dt: number) => (Math.abs(to - n) < 1 ? to : n + (to - n) * Math.min(1, dt * speed));
 
   return {
+    phone: () => (phase === 'team' ? undefined : battle),
     start() {
       load();
       from = open;

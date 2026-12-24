@@ -33,7 +33,8 @@ export const pen = (ctx: CanvasRenderingContext2D) => {
     ctx,
     bg(color: string) {
       ctx.fillStyle = color;
-      ctx.fillRect(0, 0, 640, 480);
+      /* 直式畫面比較高，一次塗滿 */
+      ctx.fillRect(0, 0, 640, 720);
     },
     box(x: number, y: number, w: number, h: number, r: number, fill: string, lw = 3) {
       ctx.beginPath();
@@ -145,11 +146,11 @@ export const pen = (ctx: CanvasRenderingContext2D) => {
 export type Pen = ReturnType<typeof pen>;
 
 /** 往上飄的字和彈開的小點，每款遊戲都能用 */
-export const effects = (p: Pen) => {
+export const effects = (p: Pen, w = 640, h = 480) => {
   let items: { x: number; y: number; vx: number; vy: number; age: number; life: number; text?: string; color: string; r: number }[] = [];
   return {
     say: (x: number, y: number, text: string, color = O) =>
-      void items.push({ x: clamp(x, 50, 590), y: clamp(y, 50, 460), vx: 0, vy: -36, age: 0, life: 1, text, color, r: 26 }),
+      void items.push({ x: clamp(x, 50, w - 50), y: clamp(y, 50, h - 20), vx: 0, vy: -36, age: 0, life: 1, text, color, r: 26 }),
     pop(x: number, y: number, color: string, count = 8, speed = 120) {
       for (let i = 0; i < count; i++) {
         const a = (i / count) * Math.PI * 2 + 0.4;

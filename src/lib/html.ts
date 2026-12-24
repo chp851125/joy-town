@@ -18,6 +18,7 @@ export const icons = {
   palette: 'M12 3a9 9 0 1 0 0 18c2 0 2-1 1.5-2.5S14 16 16 16h2a3 3 0 0 0 3-3c0-6-4-10-9-10ZM7.5 12h.1M10 7.5h.1M15 7.5h.1',
   pause: 'M8 5v14M16 5v14',
   sound: 'M4 9v6h4l5 4V5L8 9ZM17 9a4 4 0 0 1 0 6',
+  turn: 'M8 3h8v10H8ZM4 12v6a3 3 0 0 0 3 3h9M13 18l3 3-3 3',
   mute: 'M4 9v6h4l5 4V5L8 9ZM17 10l4 4M21 10l-4 4',
 };
 
