@@ -1,9 +1,12 @@
+import type { Layout } from '../../game-kit/arrange';
 import { O } from '../../art/draw';
 import { effects, inside, menu, pen, type Button } from '../../game-kit/pen';
 import type { CreateGame, Point } from '../../game-kit/types';
 import * as rules from './logic';
 
 const colors = ['', '#4a7de0', '#3ba56a', '#e8506a', '#7a55c9', '#b0632f', '#2b9aa5', O, '#8a6f86'];
+/** 手機直拿：9×9 把兩邊空白裁掉 */
+const small: Layout = [[108, 0, 424, 428], [182, 428, 458, 52]];
 const create: CreateGame = async (kit) => {
   const p = pen(kit.ctx);
   const fx = effects(p);
@@ -43,6 +46,7 @@ const create: CreateGame = async (kit) => {
     hud();
   };
   return {
+    phone: () => (level < 0 ? choose.view : s.w < 12 ? small : undefined),
     start() {
       level = -1;
       s = rules.create(9, 9, 10);

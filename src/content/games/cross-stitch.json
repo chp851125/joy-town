@@ -1,0 +1,14 @@
+{
+  "title": "十字繡",
+  "aliases": ["數字填色", "Color by Number", "Cross Stitch"],
+  "description": "照著號碼一格一格繡，繡完是一張可愛的圖。",
+  "categories": ["healing", "puzzle"],
+  "controls": ["滑鼠", "觸控"],
+  "length": "慢慢玩",
+  "added": "2026-12-24",
+  "howTo": [
+    "選一個顏色，亮起來的格子就是那個號碼。",
+    "按住一路滑過去，只有號碼對的格子會繡上。",
+    "同一個顏色繡完會自動換下一色，每局兩張。"
+  ]
+}

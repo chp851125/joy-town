@@ -1,9 +1,12 @@
+import type { Layout } from '../../game-kit/arrange';
 import { O } from '../../art/draw';
 import { cellAt } from '../../game-kit/grid';
 import { effects, pen } from '../../game-kit/pen';
 import type { CreateGame } from '../../game-kit/types';
 import * as rules from './logic';
 
+/** 手機直拿：格子少的關卡把兩邊空白裁掉 */
+const [small, middle]: Layout[] = [[80, 0, 480, 480], [40, 0, 560, 480]];
 const create: CreateGame = async (kit) => {
   const p = pen(kit.ctx);
   const fx = effects(p);
@@ -17,6 +20,7 @@ const create: CreateGame = async (kit) => {
   };
   const hud = () => kit.hud(s.score, `第 ${s.level} 關　剩 ${Math.ceil(s.time)} 秒`);
   return {
+    phone: () => (s.w < 6 ? small : s.w < 7 ? middle : undefined),
     start() {
       s = rules.create(Math.random);
       spin.clear();

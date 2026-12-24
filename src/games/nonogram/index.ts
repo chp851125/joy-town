@@ -66,6 +66,7 @@ const create: CreateGame = async (kit) => {
       else if ((done -= dt) <= 0) return kit.end(rules.score(s), `塗出了${s.name}`, `花了 ${Math.floor(s.time)} 秒，用了 ${s.hints} 次提示。${s.hints ? '有問有答，也是一種解法。' : '每一格都是自己推出來的。'}`);
       hud();
     },
+    phone: () => (!s ? choose.view : undefined),
     draw() {
       p.bg('#cfe8f5');
       if (!s) return choose.draw();

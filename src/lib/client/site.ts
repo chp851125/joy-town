@@ -56,12 +56,12 @@ document.addEventListener('keydown', (event) => {
 });
 applyLook();
 
-/* 首頁每一排只留一列，放不下的藏起來 */
+/* 首頁每一排只留一列，放不下的藏起來；手機可以左右滑，所以全部留著 */
 const fitRows = () => {
   for (const grid of $$('[data-one-row]')) {
     const mobile = innerWidth <= 600;
     const columns = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
-    [...grid.children].forEach((x, i) => ((x as HTMLElement).hidden = i >= (mobile ? 4 : columns)));
+    [...grid.children].forEach((x, i) => ((x as HTMLElement).hidden = !mobile && i >= columns));
   }
 };
 addEventListener('resize', fitRows);
@@ -69,11 +69,12 @@ fitRows();
 
 /* 需要遊戲清單的功能 */
 let games: GameInfo[] = [];
-$('#random')!.addEventListener('click', () => {
-  const others = games.filter((x) => !location.pathname.includes(`/play/${x.id}/`));
-  const game = others[Math.floor(Math.random() * others.length)];
-  if (game) window.open(gameHref(game), '_blank', 'noopener');
-});
+for (const button of $$('[data-random]'))
+  button.addEventListener('click', () => {
+    const others = games.filter((x) => !location.pathname.includes(`/play/${x.id}/`));
+    const game = others[Math.floor(Math.random() * others.length)];
+    if (game) window.open(gameHref(game), '_blank', 'noopener');
+  });
 const showRecent = () => {
   const section = $('#recent');
   if (!section) return;

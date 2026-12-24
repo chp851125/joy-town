@@ -17,6 +17,8 @@ export async function getStaticPaths() {
 }
 const { game } = Astro.props;
 const { howTo } = (await getEntry('games', game.id))!.data;
+/* 手機上沒有鍵盤，開場只說觸控怎麼玩 */
+const touchHint = howTo.find((x) => !/鍵|Esc/.test(x)) ?? game.description;
 const others = (await allGames()).filter((x) => x.id !== game.id);
 /* 同系列、共同分類越多的排越前面 */
 const closeness = (x: (typeof others)[number]) =>
@@ -24,7 +26,7 @@ const closeness = (x: (typeof others)[number]) =>
 const related = others.sort((a, b) => closeness(b) - closeness(a)).slice(0, 6);
 ---
 
-<Layout title={game.title} description={game.description} sidebar={false}>
+<Layout title={game.title} description={game.description} sidebar={false} playing>
   <main class="playing">
     <div class="title">
       <h1 class="display">{game.title}</h1>
@@ -33,9 +35,11 @@ const related = others.sort((a, b) => closeness(b) - closeness(a)).slice(0, 6);
     </div>
     <section id="stage" data-game={game.id} aria-label="遊戲畫面">
       <div class="hud">
+        <a class="home" href={link()} aria-label="回首頁"><Fragment set:html={icon(icons.home)} /></a>
         <p>分數 <b data-score>0</b></p>
         <p data-status></p>
         <p>最高 <b data-best>0</b></p>
+        <button type="button" data-turn aria-label="轉成橫的" aria-pressed="false" hidden><Fragment set:html={icon(icons.turn)} /></button>
         <button type="button" data-mute aria-label="靜音"></button>
         <button type="button" data-pause aria-label="暫停" disabled><Fragment set:html={icon(icons.pause)} /></button>
       </div>
@@ -44,7 +48,7 @@ const related = others.sort((a, b) => closeness(b) - closeness(a)).slice(0, 6);
         <div class="overlay" data-overlay>
           <div>
             <h2 class="display" data-title>{game.title}</h2>
-            <p data-message>{howTo[0] ?? game.description}</p>
+            <p data-message data-touch={touchHint}>{howTo[0] ?? game.description}</p>
             <p class="acts"><button class="pill" type="button" data-action disabled>載入中</button><button class="pill" type="button" data-restart hidden>重新開始</button></p>
           </div>
         </div>
@@ -66,13 +70,14 @@ const related = others.sort((a, b) => closeness(b) - closeness(a)).slice(0, 6);
 <script>
   import { mountStage } from '../../game-kit/stage';
   import type { CreateGame } from '../../game-kit/types';
+  import { phone } from '../../lib/phone';
   import { recent } from '../../lib/store';
 
-  const games = import.meta.glob<{ default: CreateGame }>('../../games/*/index.ts');
+  const games = import.meta.glob<{ default: CreateGame; tall?: boolean }>('../../games/*/index.ts');
   const stage = document.querySelector<HTMLElement>('#stage')!;
   const id = stage.dataset.game!;
   games[`../../games/${id}/index.ts`]!()
-    .then((x) => mountStage(stage, id, x.default))
+    .then((x) => mountStage(stage, id, x, phone[id]))
     .then(() => recent.add(id))
     .catch(() => {
       stage.querySelector('[data-message]')!.textContent = '遊戲載入失敗，請重新整理再試一次。';

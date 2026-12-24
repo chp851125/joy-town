@@ -98,6 +98,7 @@ export const patienceGame = (table: Table): CreateGame => async (kit) => {
       done -= dt;
       if (done <= 0) kit.end(score() + 500 + Math.max(0, 300 - s.moves), '全部收完了', `用了 ${s.moves} 步。${table.won}`);
     },
+    phone: () => (choosing ? levels!.view : undefined),
     draw() {
       p.bg(table.color);
       if (choosing) return levels!.draw();

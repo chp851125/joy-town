@@ -58,6 +58,7 @@ export const versusGame = (color: string, make: (tools: Tools) => Promise<Versus
       }
       hud();
     },
+    phone: () => (level < 0 ? levels.view : undefined),
     draw() {
       p.bg(color);
       if (level < 0) return levels.draw();

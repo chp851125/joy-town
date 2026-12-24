@@ -1,7 +1,8 @@
 import { icon, icons } from '../lib/html';
 import { best, muted } from '../lib/store';
 import { playSound } from './sound';
-import { H, W, type CreateGame, type Point, type Sprite } from './types';
+import { FULL, arrange, locate, type Layout, type Placed } from './arrange';
+import { H, TALL, W, type CreateGame, type Point, type Sprite } from './types';
 
 const loadImage = (svg: string) =>
   new Promise<HTMLImageElement>((resolve, reject) => {
@@ -15,7 +16,7 @@ const loadImage = (svg: string) =>
  * 每款遊戲共用的外殼：畫布縮放、主迴圈、滑鼠／觸控／鍵盤、
  * 暫停、音效開關、最高分，以及開始和結束畫面。
  */
-export const mountStage = async (root: HTMLElement, id: string, create: CreateGame) => {
+export const mountStage = async (root: HTMLElement, id: string, module: { default: CreateGame; tall?: boolean }, layout?: Layout) => {
   const find = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-${name}]`)!;
   const canvas = root.querySelector('canvas')!;
   const ctx = canvas.getContext('2d')!;
@@ -23,6 +24,7 @@ export const mountStage = async (root: HTMLElement, id: string, create: CreateGa
   const [title, message, action] = [find('title'), find('message'), find<HTMLButtonElement>('action')];
   const [scoreText, statusText, bestText] = [find('score'), find('status'), find('best')];
   const restart = find<HTMLButtonElement>('restart');
+  const turnButton = find<HTMLButtonElement>('turn');
   const [pauseButton, muteButton] = [find<HTMLButtonElement>('pause'), find<HTMLButtonElement>('mute')];
 
   let state: 'ready' | 'playing' | 'paused' | 'over' = 'ready';
@@ -44,8 +46,14 @@ export const mountStage = async (root: HTMLElement, id: string, create: CreateGa
     }, 450);
   };
 
-  const game = await create({
+  /** 手機直拿時遊戲佔滿整個螢幕，見 play.css */
+  const upright = matchMedia('(max-width: 700px) and (orientation: portrait)');
+  const tall = Boolean(module.tall && upright.matches);
+  const game = await module.default({
     ctx,
+    tall,
+    w: tall ? TALL.w : W,
+    h: tall ? TALL.h : H,
     async sprite(svg, half, scale) {
       const size = half * 2;
       const pixels = Math.ceil(size * scale * 2);
@@ -115,16 +123,34 @@ export const mountStage = async (root: HTMLElement, id: string, create: CreateGa
   showMute();
   showBest();
 
+  /** 畫面分成哪幾塊、各放在哪裡（單位是畫布的 CSS 像素） */
+  let parts: Placed[] = [];
+  let used: Layout | undefined;
+  let turned = false;
+  const whole: Layout = tall ? [0, 0, TALL.w, TALL.h] : FULL;
+  const wanted = () => (upright.matches && !tall && !turned ? (game.phone?.() ?? layout ?? whole) : whole);
+  const place = () => {
+    const [w, h] = [canvas.clientWidth, canvas.clientHeight];
+    showTurn();
+    used = wanted();
+    parts = arrange(used, turned ? h : w, turned ? w : h);
+  };
   const point = (event: PointerEvent): Point => {
     const box = canvas.getBoundingClientRect();
-    return {
-      x: ((event.clientX - box.left) / box.width) * W,
-      y: ((event.clientY - box.top) / box.height) * H,
-      touch: event.pointerType === 'touch',
-    };
+    const [x, y] = [event.clientX - box.left, event.clientY - box.top];
+    return { ...(turned ? locate(parts, y, box.width - x) : locate(parts, x, y)), touch: event.pointerType === 'touch' };
+  };
+  const fingers = new Map<number, Point>();
+  const touch = (event: PointerEvent, down: boolean) => {
+    if (!game.fingers) return;
+    if (down) fingers.set(event.pointerId, point(event));
+    else fingers.delete(event.pointerId);
+    if (state === 'playing') game.fingers([...fingers.values()]);
   };
   canvas.addEventListener('pointerdown', (event) => {
-    if (state !== 'playing' || !event.isPrimary) return;
+    if (state !== 'playing') return;
+    if (!event.button) touch(event, true);
+    if (!event.isPrimary) return;
     if (event.button === 2) game.alt?.(point(event));
     if (event.button) return;
     canvas.setPointerCapture(event.pointerId);
@@ -135,6 +161,7 @@ export const mountStage = async (root: HTMLElement, id: string, create: CreateGa
   });
   for (const type of ['pointerup', 'pointercancel'] as const)
     canvas.addEventListener(type, (event) => {
+      touch(event, false);
       if (state === 'playing' && event.isPrimary) game.up?.(point(event));
     });
   /* 整個遊戲視窗都不跳右鍵選單、不反白、不能拖曳，玩到一半才不會被打斷 */
@@ -153,19 +180,77 @@ export const mountStage = async (root: HTMLElement, id: string, create: CreateGa
   document.addEventListener('keyup', (event) => held.delete(event.code));
   addEventListener('blur', () => held.clear());
 
-  const resize = () => {
-    const width = Math.round(canvas.clientWidth * Math.min(devicePixelRatio || 1, 2));
-    if (!width) return;
-    canvas.width = width;
-    canvas.height = Math.round((width * H) / W);
-    ctx.setTransform(width / W, 0, 0, width / W, 0, 0);
-    game.draw();
+  /** 遊戲畫面上下剩下的地方，塗成緊鄰那一邊的顏色，看起來就像天空和地板延伸出去 */
+  let [above, below] = ['', ''];
+  let sampled = 0;
+  const dot = document.createElement('canvas');
+  dot.width = dot.height = 1;
+  const probe = dot.getContext('2d', { willReadFrequently: true })!;
+  const colorAt = (x: number, y: number) => {
+    probe.drawImage(canvas, Math.round(x), Math.round(y), 1, 1, 0, 0, 1, 1);
+    const [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
+    return `rgb(${r} ${g} ${b})`;
   };
+  const paint = () => {
+    if (!canvas.width || !canvas.clientWidth) return;
+    if (used !== wanted()) place();
+    const dpr = canvas.width / canvas.clientWidth;
+    const [w, h] = turned ? [canvas.clientHeight, canvas.clientWidth] : [canvas.clientWidth, canvas.clientHeight];
+    const base = () => (turned ? ctx.setTransform(0, dpr, -dpr, 0, canvas.width, 0) : ctx.setTransform(dpr, 0, 0, dpr, 0, 0));
+    base();
+    ctx.globalAlpha = 1;
+    const [top, last] = [parts[0]!, parts.at(-1)!];
+    const [start, end] = [top.y, last.y + last.piece[3] * last.scale];
+    const roomy = start > 1 || w - top.piece[2] * top.scale > 2;
+    if (roomy) {
+      ctx.fillStyle = above || '#8886';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = below || '#8886';
+      ctx.fillRect(0, (start + end) / 2, w, h);
+    }
+    for (const { piece: [x, y, pw, ph], x: left, y: at, scale } of parts) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(left, at, pw * scale + 0.5, ph * scale + 0.5);
+      ctx.clip();
+      ctx.translate(left - x * scale, at - y * scale);
+      ctx.scale(scale, scale);
+      game.draw();
+      ctx.restore();
+    }
+    if (roomy && !turned && performance.now() - sampled > 400) {
+      sampled = performance.now();
+      const seen = [above, below].join();
+      above = colorAt((top.x + 8) * dpr, (start + 3) * dpr);
+      below = colorAt((last.x + 8) * dpr, (end - 4) * dpr);
+      if (seen !== [above, below].join()) paint();
+    }
+  };
+  const resize = () => {
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    const [w, h] = [Math.round(canvas.clientWidth * ratio), Math.round(canvas.clientHeight * ratio)];
+    if (!w || !h) return;
+    canvas.width = w;
+    canvas.height = h;
+    place();
+    sampled = 0;
+    paint();
+  };
+  const showTurn = () => {
+    turnButton.hidden = !upright.matches || tall || Boolean(layout ?? game.phone?.());
+    if (turnButton.hidden) turned = false;
+    turnButton.setAttribute('aria-pressed', String(turned));
+  };
+  turnButton.addEventListener('click', () => {
+    turned = !turned;
+    resize();
+  });
+  upright.addEventListener('change', resize);
   new ResizeObserver(resize).observe(canvas);
 
   game.start();
   resize();
-  showOverlay(title.textContent!, message.textContent!, '開始玩');
+  showOverlay(title.textContent!, upright.matches ? message.dataset.touch! : message.textContent!, '開始玩');
 
   let last = performance.now();
   const frame = (now: number) => {
@@ -174,7 +259,7 @@ export const mountStage = async (root: HTMLElement, id: string, create: CreateGa
     last = now;
     if (state === 'playing') {
       game.update(dt);
-      game.draw();
+      paint();
     }
     requestAnimationFrame(frame);
   };
