@@ -1,4 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import * as apple from '../src/games/apple-peel/logic';
+import * as carpet from '../src/games/carpet-wash/logic';
+import * as egg from '../src/games/egg-peel/logic';
+import * as film from '../src/games/screen-film/logic';
+import * as pottery from '../src/games/pottery/logic';
+import * as squishy from '../src/games/squishy/logic';
+import { median, play, shake } from './helpers/player';
 import * as bubbles from '../src/games/bubble-wrap/logic';
 import * as dish from '../src/games/dish-wash/logic';
 import * as garden from '../src/games/sand-garden/logic';
@@ -85,11 +92,13 @@ describe('剃羊毛', () => {
 });
 
 describe('切香皂', () => {
-  it('上面壓著的切不到，由上往下切得完', () => {
+  it('外皮切完才看得到圖，再切一次才切得完', () => {
     const s = soap.create();
     const at = (x: number, y: number) => ({ x: soap.X + (x + 0.5) * soap.C, y: soap.Y + (y + 0.5) * soap.C });
     expect(soap.cut(s, at(3, 2))).toBe(-1);
-    for (let y = 0; y < soap.ROWS; y++) for (let x = 0; x < soap.COLS; x++) expect(soap.cut(s, at(x, y))).toBeGreaterThanOrEqual(0);
+    expect(soap.cut(s, at(0, 0))).toBe(0);
+    expect(soap.cut(s, at(0, 0))).toBe(-1);
+    for (let n = 0; n < 2; n++) for (let y = 0; y < soap.ROWS; y++) for (let x = 0; x < soap.COLS; x++) if (n || x || y) expect(soap.cut(s, at(x, y))).toBeGreaterThanOrEqual(0);
     expect(soap.left(s)).toBe(0);
   });
 });
@@ -142,9 +151,93 @@ describe('收拾房間', () => {
       for (const item of s.items) {
         const free = s.items.filter((q) => !q.done && q.kind === item.kind).at(-1)!;
         Object.assign(item, { x: free.home.x + 10, y: free.home.y });
+        if (tidy.rooms[room]!.turn) {
+          expect(tidy.drop(s, item)).toBe(false);
+          for (let n = 0; n < 4 && Math.abs(Math.sin(item.a / 2)) > 0.01; n++) tidy.rotate(item);
+        }
         expect(tidy.drop(s, item)).toBe(true);
       }
       expect(tidy.isClear(s)).toBe(true);
+    }
+  });
+});
+
+describe('療癒第二批', () => {
+  it('洗碗：有焦塊的盤子要多刷一次', () => {
+    const s = dish.create(seeded(2), 3);
+    const run = (gap: number, word: string) => sweep(dish.R * 2, dish.R * 2, gap, (a, b) => dish.stroke(s, a, b) === word);
+    const seconds = run(40, 'scrubbed') + run(20, 'scoured') + run(70, 'clean');
+    expect(seconds).toBeLessThan(35);
+  });
+  it('擦窗戶：有貼紙的窗戶撕完才能抹泡泡', () => {
+    const s = windows.create(3);
+    expect(windows.stroke(s, { x: 0, y: 0 }, { x: 90, y: 90 })).toBe('');
+    for (const q of [...s.stickers]) windows.peel(s, q);
+    expect(s.step).toBe('soap');
+  });
+  it('洗地毯：四步都做完，一張不到一分鐘', () => {
+    const s = carpet.create();
+    let seconds = 0;
+    for (const x of carpet.steps) seconds += sweep(carpet.W, carpet.H, x.r * 1.5, (a, b) => carpet.stroke(s, a, b));
+    expect(carpet.isClean(s)).toBe(true);
+    expect(seconds).toBeLessThan(60);
+  });
+  it('剝茶葉蛋：每片殼都敲得到、剝得掉', () => {
+    for (let n = 0; n < egg.EGGS; n++) {
+      const s = egg.create(n);
+      for (const q of s.pieces) expect(egg.pieceAt(s, egg.center(q))).toBe(q);
+      for (const q of s.pieces) egg.crack(s, egg.center(q));
+      expect(s.step).toBe('peel');
+      expect(s.taps).toBeLessThan(s.pieces.length);
+      for (const q of s.pieces) expect(egg.peel(s, q)).toBe(true);
+      expect(s.step).toBe('done');
+    }
+  });
+  it('削水果皮：跟得有點慢的玩家，四顆都削得完', () => {
+    const list = play('削水果皮', apple, 200, (random) => {
+      let to = 200;
+      let next = 0;
+      return (s, input, time) => {
+        if (time >= next) [to, next] = [s.want + shake(random, 18), time + 0.18];
+        input.y += (to - input.y) * 0.15;
+        input.hold = true;
+      };
+    });
+    expect(median(list)).toBeGreaterThan(260);
+  });
+  it('貼手機膜：沒對準不能貼，氣泡推得完', () => {
+    const s = film.create(seeded(4));
+    sweep(film.W, film.H, 40, (a, b) => film.wipe(s, a, b));
+    expect(s.step).toBe('align');
+    expect(film.stick(s)).toBeUndefined();
+    s.film = { x: 4, y: -3 };
+    expect(film.stick(s)).toBeCloseTo(5);
+    for (let n = 0; n < 40 && s.step === 'push'; n++) {
+      const q = s.bubbles[0]!;
+      for (let i = 0, y = q.y; i < 40; i++, y += 12) film.push(s, { x: q.x, y }, { x: q.x, y: y + 12 });
+    }
+    expect(s.step).toBe('done');
+  });
+  it('捏捏樂：脆皮先裂再掉，掉光才開始揉', () => {
+    const s = squishy.create();
+    const at = (c: squishy.Cell) => ({ x: squishy.BODY.x + c.x, y: squishy.BODY.y + c.y });
+    expect(squishy.squeeze(s, at(s.cells[0]!))!.fell).toHaveLength(0);
+    expect(squishy.squeeze(s, at(s.cells[0]!))!.fell.length).toBeGreaterThan(0);
+    let taps = 0;
+    for (const c of s.cells) while (c.hp > 0 && taps++ < 200) squishy.squeeze(s, at(c));
+    expect(squishy.left(s)).toBe(0);
+    expect(taps).toBeLessThan(90);
+  });
+  it('轉盤陶藝：照著虛線捏，很快就會像', () => {
+    for (let n = 0; n < pottery.goals.length; n++) {
+      const s = pottery.create(n);
+      const before = pottery.likeness(s);
+      for (let i = 0; i < 60 * 25; i++) {
+        const row = Math.floor(i / 15) % pottery.N;
+        pottery.press(s, pottery.CX + pottery.goals[n]!.want[row]!, pottery.TOP + row * pottery.STEP, 1 / 60);
+      }
+      expect(before).toBeLessThan(0.6);
+      expect(pottery.likeness(s)).toBeGreaterThan(0.8);
     }
   });
 });

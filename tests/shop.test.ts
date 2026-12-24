@@ -260,20 +260,20 @@ describe('撈寶石', () => {
 describe('守住點心桌', () => {
   it('路上不能蓋塔，錢不夠也不行', () => {
     const s = tower.create();
-    expect(tower.build(s, 0, [...tower.road][3]!)).toBe(false);
+    expect(tower.build(s, 0, [...tower.maps[0]!.road][3]!)).toBe(false);
     s.gold = 10;
     expect(tower.build(s, 0, 0)).toBe(false);
   });
-  const defend = (skill: boolean) => rounds(8, (random) => {
-    const s = tower.create();
-    const near = (at: number) => [...tower.road].filter((r) => Math.hypot((r % tower.W) - (at % tower.W), Math.floor(r / tower.W) - Math.floor(at / tower.W)) < 2.6).length;
+  const defend = (skill: boolean, map = 0) => rounds(8, (random) => {
+    const s = tower.create(map);
+    const near = (at: number) => [...tower.maps[map]!.road].filter((r) => Math.hypot((r % tower.W) - (at % tower.W), Math.floor(r / tower.W) - Math.floor(at / tower.W)) < 2.6).length;
     const spots = Array.from({ length: tower.W * tower.H }, (_, i) => i).filter((i) => tower.canBuild(s, i)).sort((a, b) => near(b) - near(a) + (random() - 0.5) * 4);
     run(900, (dt) => {
       if (tower.isIdle(s)) {
         for (let n = 0; n < 20 && (skill || s.towers.length < 2); n++) {
           const weak = s.towers.find((t) => t.level < 3);
           if (s.towers.length > 4 && weak && tower.upgrade(s, weak)) continue;
-          if (!tower.build(s, [0, 2, 1][s.towers.length % 3]!, spots[s.towers.length]!)) break;
+          if (!tower.build(s, [0, 2, 1, 4, 3][s.towers.length % 5]!, spots[s.towers.length]!)) break;
         }
         tower.nextWave(s);
       }
@@ -285,5 +285,14 @@ describe('守住點心桌', () => {
   it('會蓋塔又升級就守得住，只蓋兩座會輸', () => {
     expect(median(stats('塔防（會玩）', defend(true)))).toBeGreaterThan(8);
     expect(median(stats('塔防（兩座）', defend(false)))).toBeLessThan(12);
+  });
+  it.each([1, 2])('第 %i 張地圖會玩也守得住，只蓋兩座會輸', (map) => {
+    expect(median(stats(`塔防地圖 ${map}（會玩）`, defend(true, map)))).toBeGreaterThan(8);
+    expect(median(stats(`塔防地圖 ${map}（兩座）`, defend(false, map)))).toBeLessThan(12);
+  });
+  it('硬殼會擋掉一部分傷害，但不會完全打不動', () => {
+    expect(tower.hurt(3, 9)).toBeLessThan(9);
+    expect(tower.hurt(3, 5)).toBeGreaterThan(0);
+    expect(tower.hurt(0, 9)).toBe(9);
   });
 });

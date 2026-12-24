@@ -222,3 +222,21 @@ export const swiper = (go: (direction: Direction) => void, tap?: (p: { x: number
     },
   };
 };
+
+/** 畫布上的長文字換行。size 是一行幾個全形字，英數算半個，標點不會單獨掉到下一行。 */
+export const wrap = (text: string, size: number) => {
+  const rows: string[] = [];
+  let row = '';
+  let used = 0;
+  for (const c of text) {
+    const w = c.charCodeAt(0) < 0x2000 ? 0.55 : 1;
+    if (used + w > size && !'，。；、）！？ '.includes(c)) {
+      rows.push(row);
+      row = '';
+      used = 0;
+    }
+    row += c;
+    used += w;
+  }
+  return row ? [...rows, row] : rows;
+};

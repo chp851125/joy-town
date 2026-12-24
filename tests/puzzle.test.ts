@@ -134,6 +134,29 @@ describe('水果三連', () => {
       expect(s.gems.filter((g) => g?.power).map((g) => g!.power)).toEqual([power]);
     }
   });
+  it('過關模式：會看目標的玩家大多過得了，而且不會太簡單', () => {
+    const wins = match.levels.map((_, level) => rounds(12, (random) => {
+      const s = match.openLevel(level, 0, random);
+      while (!match.isWon(s) && !match.isLost(s)) {
+        if (!match.moves(s).length) match.remix(s, random);
+        /* 只看這一步消掉的，挑最接近目標的；有時候沒看到 */
+        const worth = (m: [number, number]) => {
+          const t: match.State = structuredClone(s);
+          const need = () => t.goal!.want.reduce((a, b) => a + b) + t.goal!.ice.filter(Boolean).length * 2;
+          const before = need();
+          match.play(t, ...m);
+          return before - need() + random() * 3;
+        };
+        const best = match.moves(s).map((m) => ({ m, v: worth(m) })).sort((a, b) => b.v - a.v)[0]!;
+        match.play(s, ...best.m);
+        do match.fall(s, random);
+        while (match.clear(s));
+      }
+      return Number(match.isWon(s));
+    }).reduce((a, b) => a + b));
+    stats('三連 每關過幾次（12 次）', wins);
+    expect(Math.min(...wins)).toBeGreaterThanOrEqual(3);
+  }, 20000);
   it('連著玩不會卡住', () => {
     const list = stats('三連 分數', rounds(10, (random) => {
       const s = match.create(random);
