@@ -1,30 +1,15 @@
 import type { GameInfo } from '../games';
-import { card, gameHref } from '../html';
-import { clearOldBest, favorites, look, recent } from '../store';
+import { gameHref } from '../html';
+import { clearOldData } from '../store';
 import { gamesReady } from './data';
 
 const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector);
 const $$ = <T extends HTMLElement>(selector: string) => [...document.querySelectorAll<T>(selector)];
 
-clearOldBest();
+clearOldData();
 
-/* 收藏 */
-export const syncFavorites = () => {
-  const ids = favorites.all();
-  for (const button of $$('[data-fav]')) button.setAttribute('aria-pressed', String(ids.includes(button.dataset.fav!)));
-  const count = $('[data-fav-count]');
-  if (count) count.textContent = String(ids.length);
-};
-document.addEventListener('click', (event) => {
-  const button = (event.target as Element).closest<HTMLElement>('[data-fav]');
-  if (!button) return;
-  favorites.toggle(button.dataset.fav!);
-  syncFavorites();
-  document.dispatchEvent(new Event('favorites'));
-});
-syncFavorites();
-
-/* 外觀選單 */
+/* 外觀選單，只影響這一頁 */
+const look = { mode: 'auto', style: document.documentElement.dataset.style ?? 'std' };
 const menu = $('#menu')!;
 const lookButton = $('#look')!;
 const openMenu = (open: boolean) => {
@@ -32,7 +17,7 @@ const openMenu = (open: boolean) => {
   lookButton.setAttribute('aria-expanded', String(open));
 };
 const applyLook = () => {
-  const { mode, style } = look.get();
+  const { mode, style } = look;
   const root = document.documentElement;
   root.dataset.style = style;
   if (mode === 'auto') delete root.dataset.mode;
@@ -43,8 +28,8 @@ const applyLook = () => {
 lookButton.addEventListener('click', () => openMenu(Boolean(menu.hidden)));
 menu.addEventListener('click', (event) => {
   const { mode, style } = (event.target as Element).closest('button')?.dataset ?? {};
-  if (mode) look.set({ ...look.get(), mode });
-  if (style) look.set({ ...look.get(), style });
+  if (mode) look.mode = mode;
+  if (style) look.style = style;
   applyLook();
 });
 document.addEventListener('click', (event) => {
@@ -77,23 +62,6 @@ for (const button of $$('[data-random]'))
     const game = others[Math.floor(Math.random() * others.length)];
     if (game) window.open(gameHref(game), '_blank', 'noopener');
   });
-const showRecent = () => {
-  const section = $('#recent');
-  if (!section) return;
-  const played = recent.all().flatMap((id) => games.find((x) => x.id === id) ?? []);
-  section.hidden = !played.length;
-  section.querySelector('ul')!.innerHTML = played.map((x) => card(x)).join('');
-  syncFavorites();
-  fitRows();
-};
 void gamesReady.then((list) => {
   games = list;
-  showRecent();
-});
-/* 遊戲開在新分頁，切回來時更新 */
-addEventListener('storage', () => {
-  applyLook();
-  syncFavorites();
-  showRecent();
-  document.dispatchEvent(new Event('favorites'));
 });

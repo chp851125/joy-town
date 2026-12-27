@@ -2,11 +2,7 @@
 .playing .title { display: flex; align-items: center; gap: 4px; height: 44px; margin-bottom: 10px; }
 .playing h1 { font-size: 30px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .playing .title p { display: flex; gap: 8px; margin-left: auto; flex: none; }
-.playing .fav { flex: none; }
 .playing .title a { background: var(--soft); border-radius: 18px; padding: 6px 14px; font-size: 15px; }
-.playing .fav { position: static; opacity: 1; }
-.playing .title .fav span { background: var(--soft); color: var(--ink); }
-.playing .title .fav[aria-pressed='true'] span { color: var(--red); }
 /*
  * 遊戲視窗的大小只看瀏覽器視窗，不看內容：
  * 分數變長、狀態文字換掉、結果視窗的字數不同，都不能讓畫面變大變小或移動。

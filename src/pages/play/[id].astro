@@ -3,7 +3,7 @@ import { getEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { allGames } from '../../lib/catalog';
 import { categoryName } from '../../lib/categories';
-import { card, favButton, icon, icons, link } from '../../lib/html';
+import { card, icon, icons, link } from '../../lib/html';
 import '../../styles/play.css';
 
 export async function getStaticPaths() {
@@ -30,7 +30,6 @@ const related = others.sort((a, b) => closeness(b) - closeness(a)).slice(0, 6);
   <main class="playing">
     <div class="title">
       <h1 class="display">{game.title}</h1>
-      <Fragment set:html={favButton(game)} />
       <p>{game.categories.map((x) => <a href={link(`category/${x}/`)}>{categoryName(x)}</a>)}</p>
     </div>
     <section id="stage" data-game={game.id} aria-label="遊戲畫面">
@@ -71,14 +70,12 @@ const related = others.sort((a, b) => closeness(b) - closeness(a)).slice(0, 6);
   import { mountStage } from '../../game-kit/stage';
   import type { CreateGame } from '../../game-kit/types';
   import { phone } from '../../lib/phone';
-  import { recent } from '../../lib/store';
 
   const games = import.meta.glob<{ default: CreateGame; tall?: boolean }>('../../games/*/index.ts');
   const stage = document.querySelector<HTMLElement>('#stage')!;
   const id = stage.dataset.game!;
   games[`../../games/${id}/index.ts`]!()
     .then((x) => mountStage(stage, id, x, phone[id]))
-    .then(() => recent.add(id))
     .catch(() => {
       stage.querySelector('[data-message]')!.textContent = '遊戲載入失敗，請重新整理再試一次。';
       stage.querySelector('[data-action]')!.textContent = '無法開始';

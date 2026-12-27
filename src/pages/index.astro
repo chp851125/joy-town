@@ -53,10 +53,5 @@ const cast = series.map((x) => ({ ...x, count: games.filter((g) => g.series === 
     </div>
   </section>
 
-  <section id="recent" hidden>
-    <div class="hd"><h2>最近玩過</h2></div>
-    <ul class="grid" data-one-row></ul>
-  </section>
-
   {shownCategories(games).map((x) => <Row heading={x.name} games={x.games} path={`category/${x.slug}/`} empty="準備開張，自製遊戲之後會放在這裡。" />)}
 </Layout>

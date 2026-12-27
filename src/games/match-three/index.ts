@@ -2,7 +2,6 @@ import { cellAt } from '../../game-kit/grid';
 import { candy, effects, menu, pen } from '../../game-kit/pen';
 import { snacks } from '../../game-kit/snacks';
 import type { CreateGame } from '../../game-kit/types';
-import { progress } from '../../lib/store';
 import * as rules from './logic';
 
 const [C, X, Y] = [55, 100, 20];
@@ -11,10 +10,8 @@ const tints = ['#ffe3e3', '#fff0f6', '#ffedd9', '#e5f8e0', '#e0f3ff', '#eee4fb']
 const create: CreateGame = async (kit) => {
   const p = pen(kit.ctx);
   const fx = effects(p);
-  const saved = () => {
-    const value = progress.get('match-three');
-    return typeof value === 'number' && Number.isInteger(value) && value > 0 && value < rules.levels.length ? value : 0;
-  };
+  /** 過關模式玩到第幾關，只留在這一頁 */
+  let reached = 0;
   let choose = menu(p, '選一種玩法', ['九十秒衝分', '過關模式']);
   let ready = false;
   let won = 0;
@@ -29,7 +26,7 @@ const create: CreateGame = async (kit) => {
   const hud = () => !ready ? kit.hud(0, '選一種玩法') : s.goal ? kit.hud(s.score, `第 ${s.goal.level + 1}／${rules.levels.length} 關　還能換 ${s.goal.moves} 次`) : kit.hud(s.score, `剩 ${Math.ceil(s.time)} 秒，最高連鎖 ${s.best}`);
   const begin = (i: number) => {
     if (i < 0) return;
-    s = i ? rules.openLevel(saved(), 0, Math.random) : rules.create(Math.random);
+    s = i ? rules.openLevel(reached, 0, Math.random) : rules.create(Math.random);
     ready = true;
     kit.sound('good');
     hud();
@@ -52,7 +49,7 @@ const create: CreateGame = async (kit) => {
   return {
     start() {
       s = rules.create(Math.random);
-      choose = menu(p, '選一種玩法', ['九十秒衝分', `過關模式（第 ${saved() + 1} 關）`]);
+      choose = menu(p, '選一種玩法', ['九十秒衝分', `過關模式（第 ${reached + 1} 關）`]);
       ready = false;
       won = 0;
       phase = 'idle';
@@ -87,7 +84,7 @@ const create: CreateGame = async (kit) => {
           if ((won -= dt) > 0) return;
           won = 0;
           const next = s.goal!.level + 1;
-          progress.set('match-three', next % rules.levels.length);
+          reached = next % rules.levels.length;
           if (next >= rules.levels.length) return kit.end(s.score, '全部過關', '水果都收進籃子裡了。冰箱終於關得起來。');
           s = rules.openLevel(next, s.score, Math.random);
           idle = 0;
@@ -97,7 +94,7 @@ const create: CreateGame = async (kit) => {
           won = 1.6;
           kit.sound('great');
           fx.say(320, 230, `過關 +${extra}`);
-        } else if (rules.isLost(s)) kit.end(s.score, `停在第 ${s.goal!.level + 1} 關`, '差一點點。進度有記住，下次從這一關開始。');
+        } else if (rules.isLost(s)) kit.end(s.score, `停在第 ${s.goal!.level + 1} 關`, '差一點點。再玩一次就從這一關開始。');
         else if (!s.time) kit.end(s.score, '時間到', `拿到 ${s.score} 分，最高 ${s.best} 連鎖。水果們排隊排得很累。`);
       }
     },

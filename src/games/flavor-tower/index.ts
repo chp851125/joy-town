@@ -3,7 +3,6 @@ import { O } from '../../art/draw';
 import { cellAt } from '../../game-kit/grid';
 import { clamp, effects, inside, pen, wrap, type Button, type Rect } from '../../game-kit/pen';
 import type { CreateGame } from '../../game-kit/types';
-import { progress } from '../../lib/store';
 import { hats, heads, thieves } from './art';
 import { flavors, heroes, roles, traitText } from './heroes';
 import * as rules from './logic';
@@ -51,12 +50,6 @@ const create: CreateGame = async (kit) => {
   let bump: number[] = [];
   let events: rules.Event[] = [];
 
-  const save = () => progress.set('flavor-tower', { open, team });
-  const load = () => {
-    const x = progress.get('flavor-tower') as { open?: unknown; team?: unknown } | undefined;
-    if (Number.isInteger(x?.open)) open = clamp(x!.open as number, 1, TOP - PART + 1);
-    if (rules.isTeam(x?.team)) team = x.team;
-  };
   const seat = (i: number) => {
     const n = s.enemies.length;
     return [320 + (i - (n - 1) / 2) * 190, 62] as const;
@@ -74,7 +67,6 @@ const create: CreateGame = async (kit) => {
     look = 0;
     shown = { hp: s.hp, enemies: s.enemies.map((e) => e.hp) };
     bump = [];
-    save();
     kit.sound('good');
     fx.say(320, 110, `第 ${s.floor} 層`);
     hud();
@@ -127,8 +119,7 @@ const create: CreateGame = async (kit) => {
     if (s.floor >= TOP) return kit.end(TOP, '登上塔頂了', '一百層的點心都追回來了。百味大王說下次會先問過再吃。');
     from = s.floor + 1;
     open = Math.max(open, from);
-    save();
-    fx.say(320, 250, '過關！進度存好了');
+    fx.say(320, 250, '過關！可以換隊員再上去');
     toTeam();
   };
   const cast = (who: number) => {
@@ -148,7 +139,6 @@ const create: CreateGame = async (kit) => {
   return {
     phone: () => (phase === 'team' ? undefined : battle),
     start() {
-      load();
       from = open;
       fx.clear();
       toTeam();
