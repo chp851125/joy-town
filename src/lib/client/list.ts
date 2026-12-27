@@ -1,7 +1,6 @@
 import { categoryName } from '../categories';
 import { countTags, matches, pageNumbers, paginate, search, sortGames, tagGroups, type GameInfo, type Picked, type Sort, type TagGroup } from '../games';
 import { card, escape } from '../html';
-import { favorites } from '../store';
 import { gamesReady } from './data';
 
 /** 列表頁的搜尋、標籤篩選、排序和分頁。狀態存在網址，重新整理或分享都還在。 */
@@ -26,10 +25,6 @@ let more = Boolean(picked['操作'] || picked['時間']);
 let games: GameInfo[] = [];
 
 const scoped = () => {
-  if (kind === 'favorites') {
-    const ids = favorites.all();
-    return games.filter((x) => ids.includes(x.id));
-  }
   if (kind === 'category') return games.filter((x) => x.categories.includes(slug));
   if (kind === 'series') return games.filter((x) => x.series === slug);
   return search(games, query);
@@ -73,12 +68,11 @@ const draw = () => {
        <p>找到 ${found.length} 款${view.pages > 1 ? `，第 ${page}／${view.pages} 頁` : ''}</p></div>`
     : '';
 
-  const favs = favorites.all();
   const empty = base.length ? '沒有同時符合這些標籤的遊戲，拿掉一個標籤試試。' : query ? '找不到這款遊戲，換個關鍵字試試。' : root.dataset.empty!;
   const button = (to: number, label: string, current = false) =>
     `<button type="button" data-page="${to}"${current ? ' aria-current="page"' : ''} aria-label="${label === String(to) ? `第 ${to} 頁` : label}">${label}</button>`;
   out.innerHTML = found.length
-    ? `<ul class="grid">${view.items.map((x) => card(x, favs.includes(x.id))).join('')}</ul>` +
+    ? `<ul class="grid">${view.items.map((x) => card(x)).join('')}</ul>` +
       (view.pages > 1
         ? `<nav class="pg" aria-label="分頁">${page > 1 ? button(page - 1, '上一頁') : ''}${pageNumbers(page, view.pages)
             .map((x) => (x ? button(x, String(x), x === page) : '<span>…</span>'))
@@ -90,7 +84,7 @@ const draw = () => {
 
 root.addEventListener('click', (event) => {
   const button = (event.target as Element).closest('button');
-  if (!button || button.dataset.fav) return;
+  if (!button) return;
   const { group, tag, page: to } = button.dataset;
   if (group && tag) {
     const list = picked[group as TagGroup] ?? [];
@@ -130,9 +124,6 @@ if (kind === 'all') {
   });
   input.form!.addEventListener('submit', (event) => event.preventDefault());
 }
-document.addEventListener('favorites', () => {
-  if (kind === 'favorites') draw();
-});
 let width = innerWidth;
 addEventListener('resize', () => {
   if (innerWidth !== width) {

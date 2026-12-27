@@ -19,22 +19,28 @@ const fakeStorage = (saved: Record<string, string>) => {
   return storage;
 };
 
-it('最高分只留在這次瀏覽，不存進瀏覽器', async () => {
+it('最高分和靜音只留在這一頁，不存進瀏覽器', async () => {
   const storage = fakeStorage({});
-  const { best } = await import('../src/lib/store');
+  const { best, muted } = await import('../src/lib/store');
   best.set('snake', 30);
-  expect(best.get('snake')).toBe(30);
-  expect(best.get('goldfish')).toBe(0);
+  muted.set(true);
+  expect([best.get('snake'), best.get('goldfish'), muted.get()]).toEqual([30, 0, true]);
   expect(Object.keys(storage)).toEqual([]);
 
   vi.resetModules();
-  expect((await import('../src/lib/store')).best.get('snake')).toBe(0);
+  const fresh = await import('../src/lib/store');
+  expect([fresh.best.get('snake'), fresh.muted.get()]).toEqual([0, false]);
 });
 
-it('清掉以前存的最高分，其他資料留著', async () => {
-  const storage = fakeStorage({ 'joytown-best-snake': '30', 'joytown-best-mochi-rope': '5', 'joytown-fav': '["snake"]', 'joytown-save-match-three': '2' });
-  const { clearOldBest, favorites } = await import('../src/lib/store');
-  clearOldBest();
-  expect(Object.keys(storage)).toEqual(['joytown-fav', 'joytown-save-match-three']);
-  expect(favorites.all()).toEqual(['snake']);
+it('清掉以前存的資料，不動同網址下其他專案的', async () => {
+  const storage = fakeStorage({ 'joytown-best-snake': '30', 'joytown-fav': '["snake"]', 'joytown-look': '{}', 'joytown-save-match-three': '2', 'other-app': '1' });
+  (await import('../src/lib/store')).clearOldData();
+  expect(Object.keys(storage)).toEqual(['other-app']);
+});
+
+it('整站的程式都不寫入瀏覽器儲存', () => {
+  const files = import.meta.glob<string>('../src/**/*.{ts,astro}', { query: '?raw', import: 'default', eager: true });
+  expect(Object.keys(files).length).toBeGreaterThan(200);
+  const saves = /localStorage\s*(\.setItem|\[)|sessionStorage|document\.cookie|cookieStore|indexedDB/;
+  expect(Object.keys(files).filter((x) => saves.test(files[x]!))).toEqual([]);
 });

@@ -22,7 +22,6 @@ const games = await allGames();
 const nav = [
   { path: '', label: '首頁', icon: icons.home },
   { path: 'all/', label: '全部遊戲', icon: icons.all, count: games.length },
-  { path: 'favorites/', label: '我的收藏', icon: icons.heart, count: 0 },
 ];
 const cats = shownCategories(games).map((x) => ({ path: `category/${x.slug}/`, label: x.name, icon: x.icon, count: x.games.length }));
 const fullTitle = title ? `${title}｜童樂町` : '童樂町：打開就能玩的小遊戲';
@@ -42,14 +41,6 @@ const fullTitle = title ? `${title}｜童樂町` : '童樂町：打開就能玩�
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" />
-    <script is:inline>
-      // 在畫面出現前套用佈景，避免閃一下
-      try {
-        const look = JSON.parse(localStorage.getItem('joytown-look') || '{}');
-        if (look.style) document.documentElement.dataset.style = look.style;
-        if (look.mode && look.mode !== 'auto') document.documentElement.dataset.mode = look.mode;
-      } catch {}
-    </script>
   </head>
   <body data-games={link('games.json')} class={playing ? 'in-game' : 'site'}>
     <header class="top">
@@ -82,7 +73,7 @@ const fullTitle = title ? `${title}｜童樂町` : '童樂町：打開就能玩�
         <nav class="side" aria-label="遊戲分類">
           {nav.map((x) => (
             <a href={link(x.path)} aria-current={current === x.path ? 'page' : undefined}>
-              <Fragment set:html={icon(x.icon)} />{x.label}{x.count !== undefined && <small data-fav-count={x.path === 'favorites/' ? '' : undefined}>{x.count}</small>}
+              <Fragment set:html={icon(x.icon)} />{x.label}{x.count !== undefined && <small>{x.count}</small>}
             </a>
           ))}
           <hr />
@@ -102,7 +93,6 @@ const fullTitle = title ? `${title}｜童樂町` : '童樂町：打開就能玩�
         <a href={link()} aria-current={current === '' ? 'page' : undefined}><Fragment set:html={icon(icons.home)} />首頁</a>
         <a href={link('all/')} aria-current={current === 'all/' ? 'page' : undefined}><Fragment set:html={icon(icons.all)} />全部</a>
         <button type="button" data-random><Fragment set:html={icon(icons.shuffle)} />隨機玩</button>
-        <a href={link('favorites/')} aria-current={current === 'favorites/' ? 'page' : undefined}><Fragment set:html={icon(icons.heart)} />收藏</a>
       </nav>
     )}
     <script>
